@@ -215,7 +215,7 @@ export default function StartExaminationPage() {
         ...prev,
         {
           id: "warn-1",
-          tag: "Beat #2 â€¢ ST-Segment",
+          tag: "Beat #2 • ST-Segment",
           text: "Abnormal ST-segment elevation detected in precordial cycle #2.",
         },
       ]);
@@ -238,7 +238,7 @@ export default function StartExaminationPage() {
         ...prev,
         {
           id: "warn-2",
-          tag: "Beat #3 â€¢ T-Wave",
+          tag: "Beat #3 • T-Wave",
           text: "Secondary T-wave repolarization anomaly flagged in cycle #3.",
         },
       ]);
@@ -298,7 +298,7 @@ export default function StartExaminationPage() {
       <div className="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <label className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e]">
-            Step 1 â€¢ Select or Register Patient
+            Step 1 • Select or Register Patient
           </label>
           {activePatient ? (
             <span className="text-[11px] font-bold text-slate-400">
@@ -306,7 +306,7 @@ export default function StartExaminationPage() {
               <strong className="text-[#052e6e]">
                 {activePatient.patientId}
               </strong>{" "}
-              â€¢ {activePatient.phoneNumber}
+              • {activePatient.phoneNumber}
             </span>
           ) : (
             <span className="text-[11px] font-bold text-amber-600">
@@ -423,7 +423,7 @@ export default function StartExaminationPage() {
                               {p.fullName}
                             </p>
                             <p className="text-[11px] text-slate-500 truncate">
-                              {p.patientId} â€¢ {p.phoneNumber} â€¢ {p.age} yrs
+                              {p.patientId} • {p.phoneNumber} • {p.age} yrs
                             </p>
                           </div>
                         </div>
