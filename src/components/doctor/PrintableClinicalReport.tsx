@@ -1,3 +1,5 @@
+import { formatClinicalMetric } from "../../utils/ecgMeasurementValidator";
+import { formatClinicalDate } from "../../utils/dateFormatters";
 import { createPortal } from "react-dom";
 import {
   Printer,
@@ -140,7 +142,7 @@ export default function PrintableClinicalReport({
             <Calendar className="w-3.5 h-3.5" /> Examination Date & Time
           </span>
           <p className="font-extrabold text-[#052e6e] text-sm">
-            {new Date(exam.performedAt).toLocaleDateString()}
+            {formatClinicalDate(exam.performedAt)}
           </p>
           <p className="text-slate-600 flex items-center gap-1">
             <Clock className="w-3 h-3" />
@@ -154,12 +156,10 @@ export default function PrintableClinicalReport({
             <Activity className="w-3.5 h-3.5" /> ECG Telemetry Metrics
           </span>
           <p className="font-extrabold text-[#052e6e] text-sm">
-            HR: {exam.aiAnalysis?.measurements.heartRateBpm ?? 74} bpm • QTc:{" "}
-            {exam.aiAnalysis?.measurements.qtcMs ?? 418} ms
+            HR: {formatClinicalMetric(exam.aiAnalysis?.measurements.heartRateBpm, "bpm", "N/A")} • QTc:{" "}{formatClinicalMetric(exam.aiAnalysis?.measurements.qtcMs, "ms", "N/A")}
           </p>
           <p className="text-slate-600">
-            PR: {exam.aiAnalysis?.measurements.prIntervalMs ?? 160} ms • QRS:{" "}
-            {exam.aiAnalysis?.measurements.qrsDurationMs ?? 92} ms
+            PR: {formatClinicalMetric(exam.aiAnalysis?.measurements.prIntervalMs, "ms", "N/A")} • QRS:{" "}{formatClinicalMetric(exam.aiAnalysis?.measurements.qrsDurationMs, "ms", "N/A")}
           </p>
         </div>
       </div>

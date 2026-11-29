@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Search,
   UserPlus,
@@ -19,7 +18,7 @@ import { createPortal } from "react-dom";
 import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
 import PatientFormModal from "../../components/doctor/PatientFormModal";
-import { clinicalService } from "../../services/clinicalMockService";
+import { usePatients, useDeletePatient } from "../../hooks/usePatients";
 import type {
   PatientDto,
   PatientProfileStatus,
@@ -39,7 +38,6 @@ const STATUS_BADGE: Record<PatientProfileStatus, string> = {
 };
 
 export default function PatientsPage() {
-  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<
     PatientProfileStatus | "All"
@@ -57,32 +55,44 @@ export default function PatientsPage() {
   );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
-    queryKey: [
-      "patients",
-      { search, statusFilter, riskFilter, page, pageSize },
-    ],
-    queryFn: () =>
-      clinicalService.getPatients({
-        search,
-        status: statusFilter,
-        risk: riskFilter,
-        page,
-        pageSize,
-      }),
+  const { data: rawData, isLoading, isError, error, refetch, isFetching } = usePatients({
+    search,
+    status: statusFilter,
+    risk: riskFilter,
+    page,
+    pageSize,
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: (patientId: string) => clinicalService.deletePatient(patientId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
-      handleToast(
-        `Deleted patient "${deletingPatient?.fullName}" and all linked ECG records.`,
-      );
-      setDeletingPatient(null);
-    },
-  });
+  
+  const data = rawData
+    ? Array.isArray(rawData)
+      ? {
+          items: rawData.slice((page - 1) * pageSize, page * pageSize),
+          totalCount: rawData.length,
+          page,
+          totalPages: Math.max(1, Math.ceil(rawData.length / pageSize)),
+        }
+      : {
+          items: rawData.items ?? [],
+          totalCount: rawData.totalCount ?? (rawData.items?.length ?? 0),
+          page: rawData.page ?? page,
+          totalPages: rawData.totalPages ?? 1,
+        }
+    : null;
+
+  const baseDeleteMutation = useDeletePatient();
+  const deleteMutation = {
+    ...baseDeleteMutation,
+    mutate: (patientId: string) =>
+      baseDeleteMutation.mutate(patientId, {
+        onSuccess: () => {
+          handleToast(
+            `Deleted patient "${deletingPatient?.fullName}" and all linked ECG records.`,
+          );
+          setDeletingPatient(null);
+        },
+      }),
+  };
 
   const handleOpenCreate = () => {
     setEditingPatient(null);
@@ -94,7 +104,7 @@ export default function PatientsPage() {
     setModalOpen(true);
   };
 
-  const handleToast = (msg: string) => {
+  function handleToast(msg: string) {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 4000);
   };

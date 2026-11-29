@@ -1,6 +1,6 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { UserPlus, UserCog, X, AlertCircle } from "lucide-react";
 import Button from "../common/Button";
 import {
@@ -8,7 +8,7 @@ import {
   BLOOD_TYPES,
   type PatientFormValues,
 } from "../../schemas/patient.schema";
-import { clinicalService } from "../../services/clinicalMockService";
+import { useCreatePatient, useUpdatePatient } from "../../hooks/usePatients";
 import { COUNTRIES_AND_GOVERNORATES } from "../../data/locations";
 import type { PatientDto } from "../../types/ecg.types";
 
@@ -93,31 +93,34 @@ export default function PatientFormModal({
     }
   }, [isOpen, editingPatient]);
 
-  const mutation = useMutation({
-    mutationFn: async (values: PatientFormValues) => {
+  const createPatientMutation = useCreatePatient();
+  const updatePatientMutation = useUpdatePatient();
+  const isSubmitting = createPatientMutation.isPending || updatePatientMutation.isPending;
+  const mutation = {
+    isPending: isSubmitting,
+    mutate: (values: PatientFormValues) => {
+      const callbacks = {
+        onSuccess: (saved: PatientDto) => {
+          queryClient.invalidateQueries({ queryKey: ["notifications"] });
+          onPatientSaved?.(saved);
+          onSuccessMessage?.(
+            editingPatient
+              ? `Updated patient profile for ${saved.fullName}.`
+              : `Registered new patient: ${saved.fullName} (${saved.patientId}).`,
+          );
+          onClose();
+        },
+        onError: (err: Error) => {
+          setServerError(err.message || "Failed to save patient record.");
+        },
+      };
       if (editingPatient) {
-        return clinicalService.updatePatient(editingPatient.patientId, values);
+        updatePatientMutation.mutate({ patientId: editingPatient.patientId, values }, callbacks);
+      } else {
+        createPatientMutation.mutate(values, callbacks);
       }
-      return clinicalService.createPatient(values);
     },
-    onSuccess: (saved) => {
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
-      queryClient.invalidateQueries({
-        queryKey: ["patient", saved.patientId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      onPatientSaved?.(saved);
-      onSuccessMessage?.(
-        editingPatient
-          ? `Updated patient profile for ${saved.fullName}.`
-          : `Registered new patient: ${saved.fullName} (${saved.patientId}).`,
-      );
-      onClose();
-    },
-    onError: (err: Error) => {
-      setServerError(err.message || "Failed to save patient record.");
-    },
-  });
+  };
 
   if (!isOpen) return null;
 

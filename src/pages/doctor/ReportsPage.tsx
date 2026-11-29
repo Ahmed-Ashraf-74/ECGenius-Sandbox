@@ -1,10 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { Search, FileText, UserCheck, ArrowUpRight } from "lucide-react";
 import PrintableClinicalReport from "../../components/doctor/PrintableClinicalReport";
 import PatientAvatar from "../../components/common/PatientAvatar";
-import { clinicalService } from "../../services/clinicalMockService";
+import { useExaminations } from "../../hooks/useExaminations";
 
 export default function ReportsPage() {
   const [selectedExamId, setSelectedExamId] = useState<string>("exam-5001");
@@ -13,13 +12,10 @@ export default function ReportsPage() {
     "All" | "Finalized" | "Draft"
   >("All");
 
-  const { data: exams = [], isLoading } = useQuery({
-    queryKey: ["examinations"],
-    queryFn: () => clinicalService.getExaminations(),
-  });
+  const { data: exams = [], isLoading } = useExaminations();
 
   const q = searchQuery.trim().toLowerCase();
-  const filteredExams = exams.filter((ex) => {
+  const filteredExams = useMemo(() => exams.filter((ex) => {
     const reportTitle = (
       ex.report?.reportTitle ||
       ex.aiAnalysis?.predictedResult ||
@@ -39,7 +35,7 @@ export default function ReportsPage() {
       (statusFilter === "Draft" && !isFinalized);
 
     return matchesQuery && matchesStatus;
-  });
+  }), [exams, q, statusFilter]);
 
   const activeExam =
     filteredExams.find((e) => e.examinationId === selectedExamId) ||

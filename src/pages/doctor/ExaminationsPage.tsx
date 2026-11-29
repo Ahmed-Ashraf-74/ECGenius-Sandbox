@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { Search, Activity, ArrowRight, Calendar } from "lucide-react";
-import { clinicalService } from "../../services/clinicalMockService";
+import { useExaminations } from "../../hooks/useExaminations";
 import type { ClinicalRiskLevel } from "../../types/ecg.types";
 
 function parseRiskParam(value: string | null): ClinicalRiskLevel | "All" {
@@ -32,21 +31,20 @@ export default function ExaminationsPage() {
     }
   };
 
-  const { data: examinations = [], isLoading } = useQuery({
-    queryKey: ["examinations"],
-    queryFn: () => clinicalService.getExaminations(),
-  });
+  const { data: examinations = [], isLoading } = useExaminations();
 
-  const filtered = examinations.filter((exam) => {
+  const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const matchQ =
-      !q ||
-      exam.patientName.toLowerCase().includes(q) ||
-      exam.examinationId.toLowerCase().includes(q) ||
-      (exam.aiAnalysis?.predictedResult || "").toLowerCase().includes(q);
-    const matchRisk = riskFilter === "All" || exam.riskLevel === riskFilter;
-    return matchQ && matchRisk;
-  });
+    return examinations.filter((exam) => {
+      const matchQ =
+        !q ||
+        exam.patientName.toLowerCase().includes(q) ||
+        exam.examinationId.toLowerCase().includes(q) ||
+        (exam.aiAnalysis?.predictedResult || "").toLowerCase().includes(q);
+      const matchRisk = riskFilter === "All" || exam.riskLevel === riskFilter;
+      return matchQ && matchRisk;
+    });
+  }, [examinations, search, riskFilter]);
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto animate-dash-card">

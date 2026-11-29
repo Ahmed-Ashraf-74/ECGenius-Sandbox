@@ -1,51 +1,22 @@
-import { useState, useEffect, useRef, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+﻿import { useState, useReducer, useEffect, useRef, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
-  Cpu,
-  UploadCloud,
   CheckCircle2,
-  Activity,
-  Sparkles,
-  Image as ImageIcon,
-  ArrowRight,
-  Radio,
   Search,
   UserPlus,
-  AlertTriangle,
   UserCheck,
   X,
 } from "lucide-react";
 import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
 import PatientFormModal from "../../components/doctor/PatientFormModal";
-import { clinicalService } from "../../services/clinicalMockService";
+import AcquisitionSourceSelector, { type AcquisitionMode } from "../../components/doctor/AcquisitionSourceSelector";
+import LiveEcgSimulationMonitor, { ECG_TIMELINE_STEPS, type ActiveBoxState, type LoggedWarning } from "../../components/doctor/LiveEcgSimulationMonitor";
+import { usePatients } from "../../hooks/usePatients";
+import { useCreateExamination } from "../../hooks/useExaminations";
 import type { PatientDto } from "../../types/ecg.types";
 
-const TIMELINE_STEPS = [
-  {
-    step: "01",
-    title: "Signal / ECG Image Ingestion",
-    desc: "Calibrating 500Hz grid & digitizing 12-lead trace contours",
-  },
-  {
-    step: "02",
-    title: "Baseline Drift & R-Peak Extraction",
-    desc: "Isolating P-QRS-T complexes and scanning beat regularity",
-  },
-  {
-    step: "03",
-    title: "ResNet1D-XAI Inference & Saliency",
-    desc: "Detecting ST-segment & T-wave abnormalities across leads",
-  },
-  {
-    step: "04",
-    title: "Patient Record & Report Sync",
-    desc: "Full 12-lead diagnostic signal mapped with all detected anomalies",
-  },
-];
-
-// خط استاندباي هادئ قبل بدء الفحص (No active ECG recording)
+// Ø®Ø· Ø§Ø³ØªØ§Ù†Ø¯Ø¨Ø§ÙŠ Ù‡Ø§Ø¯Ø¦ Ù‚Ø¨Ù„ Ø¨Ø¯Ø¡ Ø§Ù„ÙØ­Øµ (No active ECG recording)
 const IDLE_FLATLINE_PATH =
   "M0 32 L65 32 L72 30 L78 34 L84 32 L155 32 L162 30 L168 34 L174 32 L245 32 L252 30 L258 34 L264 32 L300 32";
 
@@ -55,25 +26,46 @@ const NORMAL_WAVE_PATH =
 const ABNORMAL_WAVE_PATH =
   "M0 30 L20 30 Q28 20 35 30 L42 37 L49 6 L56 47 L63 23 Q74 13 85 30 L115 30 Q123 20 130 30 L137 37 L144 6 L151 47 L158 23 Q169 13 180 30 L210 30 Q218 20 225 30 L232 37 L239 6 L246 47 L253 23 Q264 13 275 30 L300 30";
 
-interface ActiveBoxState {
-  active: boolean;
-  boxX: number;
-  boxLabel: string;
+
+interface PipelineState {
+  runningStep: number;
+  createdExamId: string | null;
+  toastMsg: string | null;
+  wavePaused: boolean;
+  activeBox: ActiveBoxState;
+  detectedWarnings: LoggedWarning[];
 }
 
-interface LoggedWarning {
-  id: string;
-  tag: string;
-  text: string;
+type PipelineAction =
+  | { type: "SET_STEP"; step: number }
+  | { type: "SET_CREATED_EXAM"; examId: string | null }
+  | { type: "SET_TOAST"; msg: string | null }
+  | { type: "SET_WAVE_PAUSED"; paused: boolean }
+  | { type: "SET_ACTIVE_BOX"; box: ActiveBoxState }
+  | { type: "SET_WARNINGS"; warnings: LoggedWarning[] };
+
+function pipelineReducer(state: PipelineState, action: PipelineAction): PipelineState {
+  switch (action.type) {
+    case "SET_STEP":
+      return { ...state, runningStep: action.step };
+    case "SET_CREATED_EXAM":
+      return { ...state, createdExamId: action.examId };
+    case "SET_TOAST":
+      return { ...state, toastMsg: action.msg };
+    case "SET_WAVE_PAUSED":
+      return { ...state, wavePaused: action.paused };
+    case "SET_ACTIVE_BOX":
+      return { ...state, activeBox: action.box };
+    case "SET_WARNINGS":
+      return { ...state, detectedWarnings: action.warnings };
+  }
 }
 
 export default function StartExaminationPage() {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const preselectedPatientId = searchParams.get("patientId");
-  const queryClient = useQueryClient();
 
-  const [mode, setMode] = useState<"image" | "device" | "file">("image");
+  const [mode, setMode] = useState<AcquisitionMode>("image");
   const [patientSearch, setPatientSearch] = useState("");
   const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
   const [selectedPatient, setSelectedPatient] = useState<PatientDto | null>(
@@ -86,18 +78,34 @@ export default function StartExaminationPage() {
   const [uploadedName, setUploadedName] = useState("");
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
 
-  const [runningStep, setRunningStep] = useState<number>(-1);
-  const [createdExamId, setCreatedExamId] = useState<string | null>(null);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
-
-  const monitorRef = useRef<HTMLDivElement | null>(null);
-  const [wavePaused, setWavePaused] = useState(false);
-  const [activeBox, setActiveBox] = useState<ActiveBoxState>({
-    active: false,
-    boxX: 112,
-    boxLabel: "ST-Anomaly",
+  const [pipeline, dispatchPipeline] = useReducer(pipelineReducer, {
+    runningStep: -1,
+    createdExamId: null,
+    toastMsg: null,
+    wavePaused: false,
+    activeBox: { active: false, boxX: 112, boxLabel: "ST-Anomaly" },
+    detectedWarnings: [],
   });
-  const [detectedWarnings, setDetectedWarnings] = useState<LoggedWarning[]>([]);
+  const { runningStep, createdExamId, toastMsg, wavePaused, activeBox, detectedWarnings } = pipeline;
+  const setRunningStep = (step: number) => dispatchPipeline({ type: "SET_STEP", step });
+  const setCreatedExamId = (examId: string | null) =>
+    dispatchPipeline({ type: "SET_CREATED_EXAM", examId });
+  const setToastMsg = (msg: string | null) => dispatchPipeline({ type: "SET_TOAST", msg });
+  const setWavePaused = (val: boolean | ((prev: boolean) => boolean)) =>
+    dispatchPipeline({
+      type: "SET_WAVE_PAUSED",
+      paused: typeof val === "function" ? val(pipeline.wavePaused) : val,
+    });
+  const setActiveBox = (val: ActiveBoxState | ((prev: ActiveBoxState) => ActiveBoxState)) =>
+    dispatchPipeline({
+      type: "SET_ACTIVE_BOX",
+      box: typeof val === "function" ? val(pipeline.activeBox) : val,
+    });
+  const setDetectedWarnings = (val: LoggedWarning[] | ((prev: LoggedWarning[]) => LoggedWarning[])) =>
+    dispatchPipeline({
+      type: "SET_WARNINGS",
+      warnings: typeof val === "function" ? val(pipeline.detectedWarnings) : val,
+    });
 
   const timeoutsRef = useRef<number[]>([]);
   const searchContainerRef = useRef<HTMLDivElement | null>(null);
@@ -109,7 +117,6 @@ export default function StartExaminationPage() {
 
   useEffect(() => {
     return () => clearPipelineTimers();
-    setTimeout(() => monitorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
   }, []);
 
   useEffect(() => {
@@ -125,11 +132,8 @@ export default function StartExaminationPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const { data: patientsPage } = useQuery({
-    queryKey: ["patients", { search: patientSearch, pageSize: 50 }],
-    queryFn: () =>
-      clinicalService.getPatients({ search: patientSearch, pageSize: 50 }),
-  });
+  const createExamMutation = useCreateExamination();
+  const { data: patientsPage } = usePatients({ search: patientSearch, pageSize: 50 });
 
   const matchingPatients = patientsPage?.items || [];
 
@@ -172,9 +176,11 @@ export default function StartExaminationPage() {
     if (!file) return;
     setUploadedName(file.name);
     if (file.type.startsWith("image/")) {
+      if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
       const url = URL.createObjectURL(file);
       setImagePreviewUrl(url);
     } else {
+      if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
       setImagePreviewUrl(null);
     }
   };
@@ -211,7 +217,7 @@ export default function StartExaminationPage() {
         ...prev,
         {
           id: "warn-1",
-          tag: "Beat #2 • ST-Segment",
+          tag: "Beat #2 â€¢ ST-Segment",
           text: "Abnormal ST-segment elevation detected in precordial cycle #2.",
         },
       ]);
@@ -234,7 +240,7 @@ export default function StartExaminationPage() {
         ...prev,
         {
           id: "warn-2",
-          tag: "Beat #3 • T-Wave",
+          tag: "Beat #3 â€¢ T-Wave",
           text: "Secondary T-wave repolarization anomaly flagged in cycle #3.",
         },
       ]);
@@ -248,7 +254,7 @@ export default function StartExaminationPage() {
 
     scheduleStep(8600, async () => {
       setWavePaused(true);
-      setRunningStep(TIMELINE_STEPS.length);
+      setRunningStep(ECG_TIMELINE_STEPS.length);
 
       const sourceLabel =
         mode === "device"
@@ -257,16 +263,10 @@ export default function StartExaminationPage() {
             ? `ECG Image (${uploadedName || "12lead_scan.png"})`
             : `WFDB File (${uploadedName || "record_500hz.dat"})`;
 
-      const created = await clinicalService.createExamination({
+      const created = await createExamMutation.mutateAsync({
         patientId: activePatient.patientId,
         sourceLabel,
       });
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
-      queryClient.invalidateQueries({
-        queryKey: ["patient", activePatient.patientId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
       setCreatedExamId(created.examinationId);
     });
   };
@@ -296,11 +296,11 @@ export default function StartExaminationPage() {
         </p>
       </div>
 
-      {/* 1. شريط البحث مع إمكانية إزالة المريض المختار + زر إضافة مريض جديد */}
+      {/* 1. Ø´Ø±ÙŠØ· Ø§Ù„Ø¨Ø­Ø« Ù…Ø¹ Ø¥Ù…ÙƒØ§Ù†ÙŠØ© Ø¥Ø²Ø§Ù„Ø© Ø§Ù„Ù…Ø±ÙŠØ¶ Ø§Ù„Ù…Ø®ØªØ§Ø± + Ø²Ø± Ø¥Ø¶Ø§ÙØ© Ù…Ø±ÙŠØ¶ Ø¬Ø¯ÙŠØ¯ */}
       <div className="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <label className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e]">
-            Step 1 • Select or Register Patient
+            Step 1 â€¢ Select or Register Patient
           </label>
           {activePatient ? (
             <span className="text-[11px] font-bold text-slate-400">
@@ -308,7 +308,7 @@ export default function StartExaminationPage() {
               <strong className="text-[#052e6e]">
                 {activePatient.patientId}
               </strong>{" "}
-              • {activePatient.phoneNumber}
+              â€¢ {activePatient.phoneNumber}
             </span>
           ) : (
             <span className="text-[11px] font-bold text-amber-600">
@@ -329,7 +329,7 @@ export default function StartExaminationPage() {
             >
               <Search className="w-4 h-4 text-[#0284c7] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
 
-              {/* شارة المريض الملونة مع زر إزالة المريض (X) */}
+              {/* Ø´Ø§Ø±Ø© Ø§Ù„Ù…Ø±ÙŠØ¶ Ø§Ù„Ù…Ù„ÙˆÙ†Ø© Ù…Ø¹ Ø²Ø± Ø¥Ø²Ø§Ù„Ø© Ø§Ù„Ù…Ø±ÙŠØ¶ (X) */}
               {activePatient && (
                 <span className="btn-landing-gradient inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full text-xs font-extrabold text-white shadow-2xs">
                   <UserCheck className="w-3.5 h-3.5 text-sky-200" />
@@ -425,7 +425,7 @@ export default function StartExaminationPage() {
                               {p.fullName}
                             </p>
                             <p className="text-[11px] text-slate-500 truncate">
-                              {p.patientId} • {p.phoneNumber} • {p.age} yrs
+                              {p.patientId} â€¢ {p.phoneNumber} â€¢ {p.age} yrs
                             </p>
                           </div>
                         </div>
@@ -459,425 +459,33 @@ export default function StartExaminationPage() {
         </div>
       </div>
 
-      {/* 2. طريقة الفحص */}
-      <form
+      {/* 2. Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„ÙØ­Øµ */}
+      <AcquisitionSourceSelector
+        mode={mode}
+        uploadedName={uploadedName}
+        imagePreviewUrl={imagePreviewUrl}
+        deviceId={deviceId}
+        activePatient={activePatient}
+        isRunning={isRunning}
+        isAnomalyPaused={activeBox.active}
+        runningStep={runningStep}
+        onModeChange={setMode}
+        onFileSelect={handleImageSelect}
+        onDeviceChange={setDeviceId}
         onSubmit={handleRunPipeline}
-        className="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e]">
-            Step 2 • Choose ECG Acquisition Method
-          </label>
+      />
 
-          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80">
-            <button
-              type="button"
-              onClick={() => setMode("image")}
-              className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                mode === "image"
-                  ? "btn-landing-gradient text-white shadow-xs"
-                  : "text-slate-600 hover:text-[#052e6e]"
-              }`}
-            >
-              <ImageIcon className="w-3.5 h-3.5" />
-              ECG Image Upload
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("device")}
-              className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                mode === "device"
-                  ? "btn-landing-gradient text-white shadow-xs"
-                  : "text-slate-600 hover:text-[#052e6e]"
-              }`}
-            >
-              <Radio className="w-3.5 h-3.5" />
-              Device Sync
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("file")}
-              className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                mode === "file"
-                  ? "btn-landing-gradient text-white shadow-xs"
-                  : "text-slate-600 hover:text-[#052e6e]"
-              }`}
-            >
-              <UploadCloud className="w-3.5 h-3.5" />
-              WFDB / CSV File
-            </button>
-          </div>
-        </div>
-
-        {mode === "image" && (
-          <div className="grid md:grid-cols-12 gap-4 items-center">
-            <label
-              className={`${
-                imagePreviewUrl ? "md:col-span-7" : "md:col-span-12"
-              } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[#f8fbff] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center`}
-            >
-              <ImageIcon className="w-9 h-9 text-[#0284c7] mb-2" />
-              <span className="text-sm font-extrabold text-[#052e6e]">
-                {uploadedName || "Upload 12-Lead ECG Image (PNG, JPG, WEBP)"}
-              </span>
-              <span className="text-xs text-slate-400 mt-1">
-                AI waveform digitizer extracts all 12 leads automatically
-              </span>
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => handleImageSelect(e.target.files?.[0])}
-              />
-            </label>
-
-            {imagePreviewUrl && (
-              <div className="md:col-span-5 rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 p-2.5">
-                <img
-                  src={imagePreviewUrl}
-                  alt="Uploaded ECG preview"
-                  className="w-full max-h-40 object-contain rounded-xl"
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {mode === "device" && (
-          <div className="grid md:grid-cols-2 gap-4 items-center">
-            <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1.5">
-                Connected 12-Lead ECG Hardware Unit
-              </label>
-              <select
-                value={deviceId}
-                onChange={(e) => setDeviceId(e.target.value)}
-                className="w-full px-4 py-3 rounded-2xl bg-slate-100/80 text-xs sm:text-sm font-semibold text-slate-800"
-              >
-                <option>ECG-500HZ-04 (CardioLink Pro • Online)</option>
-                <option>ECG-500HZ-02 (Ward B Mobile Cart • Online)</option>
-                <option>ECG-500HZ-07 (ICU Telemetry Station • Online)</option>
-              </select>
-            </div>
-            <div className="rounded-2xl bg-[#eef4fb] border border-sky-200 p-4 flex items-center gap-3">
-              <Cpu className="w-6 h-6 text-[#0284c7] shrink-0" />
-              <div className="text-xs">
-                <p className="font-extrabold text-[#052e6e]">
-                  12/12 Electrodes Calibrated at 500Hz
-                </p>
-                <p className="text-slate-500 mt-0.5">
-                  Low-noise baseline filter active • Ready for direct capture
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {mode === "file" && (
-          <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[#f8fbff] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center">
-            <UploadCloud className="w-9 h-9 text-[#0284c7] mb-2" />
-            <span className="text-sm font-extrabold text-[#052e6e]">
-              {uploadedName || "Select WFDB (.dat/.hea) or Raw CSV Signal File"}
-            </span>
-            <span className="text-xs text-slate-400 mt-1">
-              Supports PhysioNet PTB-XL / MIT-BIH 12-lead digital signal formats
-            </span>
-            <input
-              type="file"
-              accept=".dat,.hea,.csv,.json"
-              className="hidden"
-              onChange={(e) => handleImageSelect(e.target.files?.[0])}
-            />
-          </label>
-        )}
-
-        <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-slate-500">
-            Target Patient:{" "}
-            <strong className="text-[#052e6e]">
-              {activePatient?.fullName || "Please select a patient above"}
-            </strong>
-          </span>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            disabled={!activePatient || isRunning}
-          >
-            <Sparkles className="w-4 h-4 text-sky-200" />
-            {isRunning
-              ? activeBox.active
-                ? "Inspecting Flagged Beat..."
-                : `Scanning Waveforms (${Math.min(runningStep + 1, 4)}/4)...`
-              : activePatient
-                ? `Run AI Analysis for ${activePatient.fullName.split(" ")[0]}`
-                : "Select a Patient to Start"}
-          </Button>
-        </div>
-      </form>
-
-      {/* 3. AI Diagnostic Journey بالعرض الكامل (Idle baseline -> Live ECG Simulation) */}
-      <div className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-xs space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="text-base sm:text-lg font-extrabold text-[#052e6e]">
-              AI Diagnostic Journey
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              {isIdle
-                ? "Standby baseline • Waiting for ECG acquisition to begin waveform simulation"
-                : isCompleted
-                  ? "Analysis Complete • Full signal & anomalies mapped and saved to patient record"
-                  : activeBox.active
-                    ? "Signal paused • Anomaly detected on waveform"
-                    : "Scanning continuous 12-lead ECG stream..."}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
-                isIdle
-                  ? "bg-slate-100 text-slate-500 border border-slate-200"
-                  : activeBox.active
-                    ? "bg-rose-50 text-[#e11d48] border border-rose-200"
-                    : isCompleted
-                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                      : "bg-sky-50 text-[#0284c7] border border-sky-200"
-              }`}
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  isIdle
-                    ? "bg-slate-400"
-                    : activeBox.active
-                      ? "bg-[#e11d48] animate-ping"
-                      : isCompleted
-                        ? "bg-emerald-600"
-                        : "bg-[#0284c7] animate-ping"
-                }`}
-              />
-              {isIdle
-                ? "Standby • No Active ECG"
-                : activeBox.active
-                  ? "Paused on Anomaly"
-                  : isCompleted
-                    ? "Completed & Saved"
-                    : "Live ECG Simulation"}
-            </span>
-
-            {createdExamId && (
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() =>
-                  navigate(`/doctor/examinations/${createdExamId}`)
-                }
-              >
-                Inspect 12-Lead XAI
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* شريط الموجة */}
-        <div
-          className={`rounded-2xl bg-ecg-grid border p-4 overflow-hidden transition-colors duration-300 ${
-            activeBox.active
-              ? "border-[#e11d48] shadow-sm"
-              : isIdle
-                ? "border-slate-200/80"
-                : "border-rose-200/80"
-          }`}
-        >
-          <svg viewBox="0 0 300 64" className="w-full h-24 overflow-visible">
-            {activeBox.active && !isCompleted && (
-              <g className="animate-dash-card">
-                <rect
-                  x={activeBox.boxX}
-                  y="3"
-                  width="66"
-                  height="56"
-                  rx="7"
-                  fill="rgba(225, 29, 72, 0.16)"
-                  stroke="#e11d48"
-                  strokeWidth="1.9"
-                  strokeDasharray="4 2"
-                />
-                <text
-                  x={activeBox.boxX + 5}
-                  y="12"
-                  fontSize="7.2"
-                  fontWeight="bold"
-                  fill="#e11d48"
-                >
-                  {activeBox.boxLabel}
-                </text>
-              </g>
-            )}
-
-            {isCompleted && (
-              <g>
-                <rect
-                  x="112"
-                  y="3"
-                  width="66"
-                  height="56"
-                  rx="6"
-                  fill="rgba(225, 29, 72, 0.14)"
-                  stroke="#e11d48"
-                  strokeWidth="1.6"
-                  strokeDasharray="3 2"
-                />
-                <text
-                  x="116"
-                  y="12"
-                  fontSize="6.8"
-                  fontWeight="bold"
-                  fill="#e11d48"
-                >
-                  ST-Elevation
-                </text>
-
-                <rect
-                  x="206"
-                  y="3"
-                  width="66"
-                  height="56"
-                  rx="6"
-                  fill="rgba(225, 29, 72, 0.14)"
-                  stroke="#e11d48"
-                  strokeWidth="1.6"
-                  strokeDasharray="3 2"
-                />
-                <text
-                  x="210"
-                  y="12"
-                  fontSize="6.8"
-                  fontWeight="bold"
-                  fill="#e11d48"
-                >
-                  T-Wave Alert
-                </text>
-              </g>
-            )}
-
-            <path
-              d={currentWavePath}
-              fill="none"
-              stroke={
-                isIdle
-                  ? "#94a3b8"
-                  : activeBox.active
-                    ? "#e11d48"
-                    : isCompleted
-                      ? "#052e6e"
-                      : "#0284c7"
-              }
-              strokeWidth={isIdle ? "1.8" : "2.2"}
-              strokeLinecap="round"
-              style={{
-                animationPlayState:
-                  wavePaused || isCompleted ? "paused" : "running",
-                transition: "stroke 0.35s ease",
-              }}
-              className={isCompleted ? "" : "animate-ecg-loop"}
-            />
-          </svg>
-        </div>
-
-        {/* سجل التحذيرات */}
-        {detectedWarnings.length > 0 && (
-          <div className="grid md:grid-cols-2 gap-2.5">
-            {detectedWarnings.map((warn) => (
-              <div
-                key={warn.id}
-                className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-start gap-2.5 text-xs text-[#e11d48] animate-dash-card"
-              >
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-extrabold block text-[11px] uppercase tracking-wide">
-                    {warn.tag}
-                  </span>
-                  <span className="font-semibold">{warn.text}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* التايم لاين الأفقي */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-          {TIMELINE_STEPS.map((st, idx) => {
-            const isDone = runningStep > idx || isCompleted;
-            const isCurrent = runningStep === idx && !isCompleted;
-            return (
-              <div
-                key={st.step}
-                className={`p-4 rounded-2xl border transition-all relative ${
-                  isDone
-                    ? "bg-emerald-50/60 border-emerald-200"
-                    : isCurrent
-                      ? "bg-[#eef4fb] border-[#0284c7] shadow-xs"
-                      : "bg-slate-50/70 border-slate-200/70"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 mb-2">
-                  <span
-                    className={`w-7 h-7 rounded-full text-[11px] font-black flex items-center justify-center border-2 transition-all ${
-                      isDone
-                        ? "btn-landing-gradient text-white border-white"
-                        : isCurrent
-                          ? "bg-white text-[#0284c7] border-[#0284c7]"
-                          : "bg-white text-slate-400 border-slate-200"
-                    }`}
-                  >
-                    {isDone ? "✓" : st.step}
-                  </span>
-                  <p className="text-xs font-extrabold text-[#052e6e]">
-                    {st.title}
-                  </p>
-                </div>
-                <p className="text-[11px] text-slate-500 leading-relaxed">
-                  {st.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        {createdExamId && (
-          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-              <Activity className="w-4 h-4" />
-              Saved permanently to {activePatient?.fullName} ({createdExamId})
-            </span>
-            <div className="flex items-center gap-2.5">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() =>
-                  navigate(`/doctor/patients/${activePatient?.patientId}`)
-                }
-              >
-                Open Patient Profile
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() =>
-                  navigate(`/doctor/examinations/${createdExamId}`)
-                }
-              >
-                Inspect & Finalize Report
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
+      <LiveEcgSimulationMonitor
+        isIdle={isIdle}
+        isCompleted={isCompleted}
+        wavePaused={wavePaused}
+        activeBox={activeBox}
+        currentWavePath={currentWavePath}
+        detectedWarnings={detectedWarnings}
+        runningStep={runningStep}
+        createdExamId={createdExamId}
+        activePatient={activePatient}
+      />
 
       <PatientFormModal
         isOpen={newPatientModalOpen}

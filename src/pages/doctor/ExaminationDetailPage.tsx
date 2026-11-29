@@ -1,58 +1,25 @@
 ﻿import { useState, useEffect, type FormEvent } from "react";
 import { useParams, Link } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
-  SlidersHorizontal,
-  ZoomIn,
-  ZoomOut,
-  Pin,
-  Columns2,
-  Stethoscope,
   CheckCircle2,
-  Trash2,
 } from "lucide-react";
-import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
 import PrintableClinicalReport from "../../components/doctor/PrintableClinicalReport";
-import { clinicalService } from "../../services/clinicalMockService";
+import EcgViewerToolbar from "../../components/doctor/EcgViewerToolbar";
+import LeadAnnotationDrawer from "../../components/doctor/LeadAnnotationDrawer";
+import DoctorSignOffPanel from "../../components/doctor/DoctorSignOffPanel";
+import { useExaminations, useSubmitDoctorReview } from "../../hooks/useExaminations";
+import { buildEcgLeadPath } from "../../utils/ecgWaveformEngine";
 import {
   ECG_LEAD_ORDER,
   type DoctorReviewDecision,
   type EcgLeadName,
 } from "../../types/ecg.types";
 
-function buildWaveform(
-  lead: EcgLeadName,
-  abnormal: boolean,
-  gain: number,
-): string {
-  const idx = ECG_LEAD_ORDER.indexOf(lead) + 1;
-  const amp =
-    (abnormal && ["V2", "V3", "V4", "II", "V1"].includes(lead) ? 1.25 : 0.85) *
-    gain;
-  const stShift = abnormal && ["V2", "V3", "V4"].includes(lead) ? -6 * gain : 0;
 
-  const pts: string[] = ["M 0 28"];
-  const step = 55;
-  for (let c = 0; c < 4; c++) {
-    const x = c * step;
-    const j = ((idx * (c + 2)) % 4) - 1.5;
-    pts.push(`L ${x + 8} 28`);
-    pts.push(`Q ${x + 12} ${23 + j * 0.3}, ${x + 16} 28`);
-    pts.push(`L ${x + 21} ${31}`);
-    pts.push(`L ${x + 25} ${Math.max(3, 28 - 20 * amp)}`);
-    pts.push(`L ${x + 29} ${Math.min(52, 34 + 6 * amp)}`);
-    pts.push(`L ${x + 34} ${28 + stShift}`);
-    pts.push(`Q ${x + 42} ${20 + stShift}, ${x + 49} 28`);
-    pts.push(`L ${x + step} 28`);
-  }
-  return pts.join(" ");
-}
 
 export default function ExaminationDetailPage() {
   const { examinationId = "exam-5001" } = useParams();
-  const queryClient = useQueryClient();
 
   const [showXai, setShowXai] = useState(true);
   const [gainScale, setGainScale] = useState<number>(1);
@@ -73,10 +40,7 @@ export default function ExaminationDetailPage() {
   const [doctorNotes, setDoctorNotes] = useState("");
   const [savedBanner, setSavedBanner] = useState<string | null>(null);
 
-  const { data: exams = [], isLoading } = useQuery({
-    queryKey: ["examinations"],
-    queryFn: () => clinicalService.getExaminations(),
-  });
+  const { data: exams = [], isLoading } = useExaminations();
 
   const exam = exams.find((e) => e.examinationId === examinationId) || exams[0];
 
@@ -90,31 +54,26 @@ export default function ExaminationDetailPage() {
     }
   }, [exam]);
 
-  const signOffMutation = useMutation({
-    mutationFn: () =>
-      clinicalService.submitDoctorReview({
-        examinationId: exam!.examinationId,
-        decision,
-        reportTitle,
-        reportContent,
-        doctorNotes,
-      }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["examination", examinationId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
-      if (exam?.patientId) {
-        queryClient.invalidateQueries({
-          queryKey: ["patient", exam.patientId],
-        });
-      }
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      setSavedBanner("Report synced & saved to patient history!");
-      setTimeout(() => setSavedBanner(null), 4000);
-    },
-  });
+  const baseSignOff = useSubmitDoctorReview();
+  const signOffMutation = {
+    ...baseSignOff,
+    mutate: () =>
+      baseSignOff.mutate(
+        {
+          examinationId: exam!.examinationId,
+          decision,
+          reportTitle,
+          reportContent,
+          doctorNotes,
+        },
+        {
+          onSuccess: () => {
+            setSavedBanner("Report synced & saved to patient history!");
+            setTimeout(() => setSavedBanner(null), 4000);
+          },
+        },
+      ),
+  };
 
   if (isLoading || !exam) {
     return <div className="h-96 rounded-3xl bg-white animate-pulse" />;
@@ -151,68 +110,19 @@ export default function ExaminationDetailPage() {
         </div>
       )}
 
-      {/* Top Navigation & Waveform Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to="/doctor/examinations"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#052e6e] hover:text-[#0284c7]"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Examinations
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              setGainScale((g) => Math.max(0.5, Number((g - 0.25).toFixed(2))))
-            }
-            className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#052e6e] inline-flex items-center gap-1 cursor-pointer"
-          >
-            <ZoomOut className="w-3.5 h-3.5" />
-            Scale -
-          </button>
-          <span className="text-xs font-mono font-bold text-[#052e6e] px-1">
-            {Math.round(gainScale * 10)} mm/mV
-          </span>
-          <button
-            type="button"
-            onClick={() =>
-              setGainScale((g) => Math.min(2.5, Number((g + 0.25).toFixed(2))))
-            }
-            className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#052e6e] inline-flex items-center gap-1 cursor-pointer"
-          >
-            <ZoomIn className="w-3.5 h-3.5" />
-            Scale +
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCompareBaseline((c) => !c)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              compareBaseline
-                ? "btn-landing-gradient text-white"
-                : "bg-white border border-slate-200 text-[#052e6e]"
-            }`}
-          >
-            <Columns2 className="w-3.5 h-3.5" />
-            Side-by-Side Baseline
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowXai((s) => !s)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              showXai
-                ? "btn-landing-gradient text-white"
-                : "bg-white border border-slate-200 text-[#052e6e]"
-            }`}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            {showXai ? "XAI Overlay: ON" : "XAI Overlay: OFF"}
-          </button>
-        </div>
-      </div>
+      <EcgViewerToolbar
+        gainScale={gainScale}
+        compareBaseline={compareBaseline}
+        showXai={showXai}
+        onZoomOut={() =>
+          setGainScale((g) => Math.max(0.5, Number((g - 0.25).toFixed(2))))
+        }
+        onZoomIn={() =>
+          setGainScale((g) => Math.min(2.5, Number((g + 0.25).toFixed(2))))
+        }
+        onToggleBaseline={() => setCompareBaseline((c) => !c)}
+        onToggleXai={() => setShowXai((s) => !s)}
+      />
 
       {/* Main Split: 12-Lead Matrix + Per-Lead Isolated Pins (8 Cols) & Sign-Off (4 Cols) */}
       <div className="grid lg:grid-cols-12 gap-6">
@@ -293,7 +203,7 @@ export default function ExaminationDetailPage() {
                     >
                       {compareBaseline && (
                         <path
-                          d={buildWaveform(lead, false, gainScale)}
+                          d={buildEcgLeadPath(lead, false, gainScale)}
                           fill="none"
                           stroke="#94a3b8"
                           strokeWidth="1.4"
@@ -301,7 +211,7 @@ export default function ExaminationDetailPage() {
                         />
                       )}
                       <path
-                        d={buildWaveform(
+                        d={buildEcgLeadPath(
                           lead,
                           exam.riskLevel !== "Normal",
                           gainScale,
@@ -317,153 +227,28 @@ export default function ExaminationDetailPage() {
             </div>
           </div>
 
-          {/* Isolated Per-Lead Manual Annotation Tool with Delete Action */}
-          <div className="rounded-3xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-[#052e6e] flex items-center gap-2">
-                <Pin className="w-4 h-4 text-[#0284c7]" />
-                Lead {selectedLead} Pinned Notes ({currentLeadNotes.length})
-              </h3>
-              <span className="text-[11px] text-slate-400">
-                Click any lead card above to switch channel notes
-              </span>
-            </div>
-
-            <form onSubmit={handleAddAnnotation} className="flex gap-2">
-              <input
-                type="text"
-                value={newMarkerNote}
-                onChange={(e) => setNewMarkerNote(e.target.value)}
-                placeholder={`Pin a clinical note specifically on Lead ${selectedLead}...`}
-                className="flex-1 px-4 py-2 rounded-full bg-slate-100/80 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
-              />
-              <Button type="submit" variant="primary" size="sm">
-                Pin to {selectedLead}
-              </Button>
-            </form>
-
-            {currentLeadNotes.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-2">
-                No pinned annotations on Lead {selectedLead} yet.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {currentLeadNotes.map((pin) => (
-                  <div
-                    key={pin.id}
-                    className="px-4 py-2.5 rounded-2xl bg-[#f8fbff] border border-slate-200/80 text-xs flex items-center justify-between gap-3"
-                  >
-                    <span>
-                      <strong className="text-[#0284c7]">
-                        [{selectedLead}]
-                      </strong>{" "}
-                      {pin.note}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleRemoveAnnotation(selectedLead, pin.id)
-                      }
-                      title="Remove pin"
-                      className="p-1.5 rounded-xl text-slate-400 hover:text-[#e11d48] hover:bg-rose-50 transition cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <LeadAnnotationDrawer
+            selectedLead={selectedLead}
+            notes={currentLeadNotes}
+            newMarkerNote={newMarkerNote}
+            onNoteInputChange={setNewMarkerNote}
+            onAddAnnotation={handleAddAnnotation}
+            onRemoveAnnotation={handleRemoveAnnotation}
+          />
         </div>
 
-        {/* Right 4 Cols: Doctor Review & Sign-Off Form */}
-        <div className="lg:col-span-4 rounded-3xl bg-white border border-slate-200/80 p-6 shadow-xs">
-          <form
-            onSubmit={(e: FormEvent) => {
-              e.preventDefault();
-              signOffMutation.mutate();
-            }}
-            className="space-y-4"
-          >
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <Stethoscope className="w-5 h-5 text-[#0284c7]" />
-              <h3 className="text-base font-extrabold text-[#052e6e]">
-                Doctor Review & Sign-off
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-3 gap-1.5">
-              {(
-                [
-                  "Approved",
-                  "Modified",
-                  "NeedsReRecording",
-                ] as DoctorReviewDecision[]
-              ).map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => setDecision(opt)}
-                  className={`py-2 rounded-full text-[11px] font-extrabold transition cursor-pointer ${
-                    decision === opt
-                      ? "btn-landing-gradient text-white"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {opt === "NeedsReRecording" ? "Re-Record" : opt}
-                </button>
-              ))}
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
-                Report Title
-              </label>
-              <input
-                type="text"
-                value={reportTitle}
-                onChange={(e) => setReportTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 text-xs font-semibold text-slate-800"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
-                Clinical Interpretation
-              </label>
-              <textarea
-                rows={4}
-                value={reportContent}
-                onChange={(e) => setReportContent(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 text-xs text-slate-800"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
-                Medical Notes & Follow-up Plan
-              </label>
-              <textarea
-                rows={3}
-                value={doctorNotes}
-                onChange={(e) => setDoctorNotes(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 text-xs text-slate-800"
-              />
-            </div>
-
-            <Button
-              type="submit"
-              variant="primary"
-              size="md"
-              disabled={signOffMutation.isPending}
-              className="w-full"
-            >
-              {signOffMutation.isPending
-                ? "Saving..."
-                : "Finalize & Sync to Patient"}
-            </Button>
-          </form>
-        </div>
+        <DoctorSignOffPanel
+          decision={decision}
+          reportTitle={reportTitle}
+          reportContent={reportContent}
+          doctorNotes={doctorNotes}
+          isPending={signOffMutation.isPending}
+          onDecisionChange={setDecision}
+          onReportTitleChange={setReportTitle}
+          onReportContentChange={setReportContent}
+          onDoctorNotesChange={setDoctorNotes}
+          onSubmit={() => signOffMutation.mutate()}
+        />
       </div>
 
       {/* Live Unified Report Preview & PDF Export (Matches Reports & Patient Profile) */}

@@ -1,69 +1,21 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+﻿import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+import {
+  AuthSessionSchema,
+  SESSION_STORAGE_KEY,
+  type AuthSession,
+  type LoginPayload,
+  type RegisterPayload,
+  type UserRole,
+} from "../types/auth.types";
+
+export type { UserRole, AuthSession, LoginPayload, RegisterPayload };
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5255/api";
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api";
 
 export const APP_NAME = import.meta.env.VITE_APP_NAME || "ECGenius";
 
-export async function apiRequest<T>(
-  endpoint: string,
-  options: RequestInit = {},
-): Promise<T> {
-  const headers = new Headers(options.headers);
-
-  if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
-    headers.set("Content-Type", "application/json");
-  }
-
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
-
-  if (!response.ok) {
-    const errorMessage = await response.text();
-
-    throw new Error(
-      errorMessage || `API Error: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json() as Promise<T>;
-}
-
-export type UserRole = "patient" | "doctor" | "admin";
-
-export interface AuthSession {
-  role: UserRole;
-  email: string;
-  fullName?: string;
-  token: string;
-  verified2FA: boolean;
-  loggedInAt: string;
-}
-
-export interface LoginPayload {
-  role: UserRole;
-  email: string;
-  password: string;
-}
-
-export interface RegisterPayload {
-  role: "patient" | "doctor";
-  fullName: string;
-  email: string;
-  phone?: string;
-  password: string;
-  medicalLicense?: string;
-  hospitalName?: string;
-}
-
-const SESSION_STORAGE_KEY = "ecgenius_session";
-const USE_MOCK_API = true;
+export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK !== "false";
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -77,8 +29,15 @@ export function getStoredSession(): AuthSession | null {
   const raw = localStorage.getItem(SESSION_STORAGE_KEY);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as AuthSession;
+    const parsed = JSON.parse(raw);
+    const result = AuthSessionSchema.safeParse(parsed);
+    if (!result.success) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      return null;
+    }
+    return result.data;
   } catch {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
     return null;
   }
 }
@@ -114,6 +73,12 @@ apiClient.interceptors.response.use(
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function resolveDefaultDisplayName(role: UserRole): string {
+  if (role === "doctor") return "Dr. Ahmed Ashraf";
+  if (role === "admin") return "System Admin";
+  return "Mahmoud Abdel-Rahman";
+}
+
 export const authService = {
   async login(payload: LoginPayload): Promise<{
     requires2FA: boolean;
@@ -125,7 +90,7 @@ export const authService = {
       return data;
     }
 
-    await delay(450);
+    await delay(400);
 
     if (payload.email.toLowerCase().includes("deactivated")) {
       return { requires2FA: false, accountStatus: "deactivated" };
@@ -142,6 +107,7 @@ export const authService = {
     const session: AuthSession = {
       role: payload.role,
       email: payload.email.trim(),
+      fullName: resolveDefaultDisplayName(payload.role),
       token: `mock-jwt-${payload.role}-${Date.now()}`,
       verified2FA: !requires2FA,
       loggedInAt: new Date().toISOString(),
@@ -165,10 +131,11 @@ export const authService = {
       return data.session;
     }
 
-    await delay(450);
+    await delay(400);
     const session: AuthSession = {
       role: params.role,
       email: params.email.trim(),
+      fullName: resolveDefaultDisplayName(params.role),
       token: `mock-2fa-jwt-${params.role}-${Date.now()}`,
       verified2FA: true,
       loggedInAt: new Date().toISOString(),
@@ -187,7 +154,7 @@ export const authService = {
       return data;
     }
 
-    await delay(500);
+    await delay(450);
 
     if (payload.role === "doctor") {
       return { status: "pending_approval" };
@@ -211,7 +178,7 @@ export const authService = {
       return data;
     }
 
-    await delay(400);
+    await delay(350);
     return { sent: true };
   },
 

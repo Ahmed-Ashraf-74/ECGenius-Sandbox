@@ -22,8 +22,10 @@ import {
   MailCheck,
 } from "lucide-react";
 import Button from "../../components/common/Button";
+import { authService } from "../../services/api";
+import { loginSchema, forgotPasswordSchema } from "../../schemas/auth.schema";
+import type { UserRole } from "../../types/auth.types";
 
-type UserRole = "patient" | "doctor" | "admin";
 type AuthView = "signin" | "2fa" | "forgot" | "pending";
 
 interface StepCard {
@@ -160,59 +162,46 @@ export default function LoginPage() {
   };
 
   const handleFillDemo = () => {
+    if (!import.meta.env.DEV) return;
     setEmail(roleThemes[role].demoEmail);
     setPassword("ECGenius2026!");
     setError(null);
   };
 
-  const completeLoginSession = () => {
-    localStorage.setItem(
-      "ecgenius_session",
-      JSON.stringify({
-        role,
-        email: email.trim() || roleThemes[role].demoEmail,
-        verified2FA: roleThemes[role].requires2FA,
-        loggedInAt: new Date().toISOString(),
-      }),
-    );
-    navigate(roleThemes[role].redirectPath);
-  };
-
-  const handleSignInSubmit = (e: FormEvent) => {
+  const handleSignInSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (!email.trim() || !email.includes("@")) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (password.trim().length < 6) {
-      setError("Password must be at least 6 characters long.");
-      return;
-    }
-
-    if (email.toLowerCase().includes("deactivated")) {
-      setError(
-        "This account has been deactivated by an Administrator. Contact system governance to restore access.",
-      );
-      return;
-    }
-
-    if (role === "doctor" && email.toLowerCase().includes("pending")) {
-      setView("pending");
+    const parsed = loginSchema.safeParse({ role, email, password });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || "Invalid credentials.");
       return;
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      if (roleThemes[role].requires2FA) {
+    try {
+      const res = await authService.login(parsed.data);
+      if (res.accountStatus === "deactivated") {
+        setError(
+          "This account has been deactivated by an Administrator. Contact system governance to restore access.",
+        );
+        return;
+      }
+      if (res.accountStatus === "pending") {
+        setView("pending");
+        return;
+      }
+      if (res.requires2FA) {
         setOtpDigits(["", "", "", "", "", ""]);
         setView("2fa");
       } else {
-        completeLoginSession();
+        navigate(roleThemes[role].redirectPath);
       }
-    }, 450);
+    } catch {
+      setError("Unable to complete sign-in. Please verify your credentials.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleOtpChange = (index: number, value: string) => {
@@ -236,11 +225,12 @@ export default function LoginPage() {
   };
 
   const handleFillOtp = () => {
+    if (!import.meta.env.DEV) return;
     setOtpDigits(["4", "8", "2", "9", "1", "6"]);
     setError(null);
   };
 
-  const handleVerify2FA = (e: FormEvent) => {
+  const handleVerify2FA = async (e: FormEvent) => {
     e.preventDefault();
     const code = otpDigits.join("");
     if (code.length < 6) {
@@ -248,19 +238,29 @@ export default function LoginPage() {
       return;
     }
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      await authService.verifyTwoFactor({
+        role,
+        email: email.trim() || roleThemes[role].demoEmail,
+        code,
+      });
+      navigate(roleThemes[role].redirectPath);
+    } catch {
+      setError("Verification failed. Please check the 6-digit code.");
+    } finally {
       setIsSubmitting(false);
-      completeLoginSession();
-    }, 450);
+    }
   };
 
-  const handleForgotSubmit = (e: FormEvent) => {
+  const handleForgotSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!resetEmail.trim() || !resetEmail.includes("@")) {
-      setError("Please enter the email address associated with your account.");
+    const parsed = forgotPasswordSchema.safeParse({ email: resetEmail });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || "Please enter a valid email.");
       return;
     }
+    await authService.requestPasswordReset(parsed.data.email);
     setResetSent(true);
   };
 

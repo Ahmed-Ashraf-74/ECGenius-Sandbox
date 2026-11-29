@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Users,
@@ -20,7 +20,8 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { clearSession, getStoredSession } from "../services/api";
-import { clinicalService } from "../services/clinicalMockService";
+import { useConsultationThreads, getThreadUnreadCount } from "../hooks/useConsultations";
+import { useNotifications } from "../hooks/useNotifications";
 
 export default function DashboardLayout() {
   const location = useLocation();
@@ -33,17 +34,8 @@ export default function DashboardLayout() {
   const isDoctor = location.pathname.startsWith("/doctor");
   const isAdmin = location.pathname.startsWith("/admin");
 
-  const { data: threads = [] } = useQuery({
-    queryKey: ["consultation-threads"],
-    queryFn: () => clinicalService.getConsultationThreads(),
-    refetchInterval: 2000,
-  });
-
-  const { data: notifications = [] } = useQuery({
-    queryKey: ["notifications"],
-    queryFn: () => clinicalService.getNotifications(),
-    refetchInterval: 3000,
-  });
+  const { data: threads = [] } = useConsultationThreads();
+  const { data: notifications = [] } = useNotifications();
 
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
@@ -56,14 +48,8 @@ export default function DashboardLayout() {
     return () => window.removeEventListener("storage", onStorage);
   }, [queryClient]);
 
-  const doctorUnreadChatCount = threads.reduce(
-    (sum, t) => sum + (t.doctorUnreadCount ?? t.unreadCount ?? 0),
-    0,
-  );
-  const patientUnreadChatCount = threads.reduce(
-    (sum, t) => sum + (t.patientUnreadCount ?? 0),
-    0,
-  );
+  const doctorUnreadChatCount = threads.reduce((sum, t) => sum + getThreadUnreadCount(t, "doctor"), 0);
+  const patientUnreadChatCount = threads.reduce((sum, t) => sum + getThreadUnreadCount(t, "patient"), 0);
   const unreadNotifCount = notifications.filter((n) => !n.read).length;
 
   const handleLogout = () => {

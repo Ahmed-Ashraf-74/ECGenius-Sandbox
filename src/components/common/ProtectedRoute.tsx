@@ -1,20 +1,13 @@
-import { type ReactNode } from "react";
-import { Navigate, Link, useLocation } from "react-router-dom";
+﻿import { type ReactNode } from "react";
+import { Navigate, Link, useLocation, Outlet } from "react-router-dom";
 import { ShieldAlert, ArrowLeft } from "lucide-react";
 import Button from "./Button";
-
-export type UserRole = "patient" | "doctor" | "admin";
+import { getStoredSession, clearSession } from "../../services/api";
+import type { UserRole } from "../../types/auth.types";
 
 interface ProtectedRouteProps {
   allowedRoles: UserRole[];
-  children: ReactNode;
-}
-
-interface StoredSession {
-  role: UserRole;
-  email: string;
-  verified2FA?: boolean;
-  loggedInAt: string;
+  children?: ReactNode;
 }
 
 const ROLE_HOME: Record<UserRole, string> = {
@@ -28,9 +21,9 @@ export default function ProtectedRoute({
   children,
 }: ProtectedRouteProps) {
   const location = useLocation();
-  const rawSession = localStorage.getItem("ecgenius_session");
+  const session = getStoredSession();
 
-  if (!rawSession) {
+  if (!session) {
     const preferredRole = allowedRoles[0] || "patient";
     return (
       <Navigate
@@ -41,12 +34,16 @@ export default function ProtectedRoute({
     );
   }
 
-  let session: StoredSession | null = null;
-  try {
-    session = JSON.parse(rawSession) as StoredSession;
-  } catch {
-    localStorage.removeItem("ecgenius_session");
-    return <Navigate to="/login" replace />;
+  const requires2FA = session.role === "doctor" || session.role === "admin";
+  if (requires2FA && !session.verified2FA) {
+    clearSession();
+    return (
+      <Navigate
+        to={`/login?role=${session.role}&reason=2fa_required`}
+        state={{ from: location.pathname }}
+        replace
+      />
+    );
   }
 
   if (!allowedRoles.includes(session.role)) {
@@ -89,5 +86,5 @@ export default function ProtectedRoute({
     );
   }
 
-  return <>{children}</>;
+  return children ? <>{children}</> : <Outlet />;
 }

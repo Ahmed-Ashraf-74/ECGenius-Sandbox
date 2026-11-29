@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNotifications, useMarkNotificationRead, useMarkAllNotificationsRead } from "../../hooks/useNotifications";
 import {
   AlertTriangle,
   Activity,
@@ -10,22 +10,10 @@ import {
   Bell,
 } from "lucide-react";
 import {
-  clinicalService,
   type ClinicalNotificationDto,
 } from "../../services/clinicalMockService";
 
-function formatRelativeTime(iso: string): string {
-  const diffSec = Math.max(
-    1,
-    Math.floor((Date.now() - new Date(iso).getTime()) / 1000),
-  );
-  if (diffSec < 60) return "Just now";
-  const mins = Math.floor(diffSec / 60);
-  if (mins < 60) return `${mins} min${mins > 1 ? "s" : ""} ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs} hour${hrs > 1 ? "s" : ""} ago`;
-  return new Date(iso).toLocaleDateString();
-}
+import { formatRelativeTime } from "../../utils/dateFormatters";
 
 function getCategoryStyle(category: ClinicalNotificationDto["category"]) {
   switch (category) {
@@ -53,27 +41,9 @@ function getCategoryStyle(category: ClinicalNotificationDto["category"]) {
 }
 
 export default function NotificationsPage() {
-  const queryClient = useQueryClient();
-
-  const { data: alerts = [], isLoading } = useQuery({
-    queryKey: ["notifications"],
-    queryFn: () => clinicalService.getNotifications(),
-  });
-
-  const markReadMutation = useMutation({
-    mutationFn: (id: string) => clinicalService.markNotificationRead(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    },
-  });
-
-  const markAllMutation = useMutation({
-    mutationFn: () => clinicalService.markAllNotificationsRead(),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    },
-  });
-
+  const { data: alerts = [], isLoading } = useNotifications();
+  const markReadMutation = useMarkNotificationRead();
+  const markAllMutation = useMarkAllNotificationsRead();
   const unreadCount = alerts.filter((a) => !a.read).length;
 
   return (

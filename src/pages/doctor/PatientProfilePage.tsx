@@ -1,3 +1,5 @@
+import { formatClinicalMetric } from "../../utils/ecgMeasurementValidator";
+import { formatClinicalDate } from "../../utils/dateFormatters";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -6,7 +8,7 @@ import {
   useNavigate,
   Link,
 } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Edit3,
@@ -31,7 +33,8 @@ import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
 import PatientFormModal from "../../components/doctor/PatientFormModal";
 import PrintableClinicalReport from "../../components/doctor/PrintableClinicalReport";
-import { clinicalService } from "../../services/clinicalMockService";
+import { usePatient, useDeletePatient } from "../../hooks/usePatients";
+import { useSubmitDoctorReview } from "../../hooks/useExaminations";
 
 export default function PatientProfilePage() {
   const { patientId = "" } = useParams();
@@ -50,11 +53,7 @@ export default function PatientProfilePage() {
   const [compareLeftId, setCompareLeftId] = useState<string>("");
   const [compareRightId, setCompareRightId] = useState<string>("");
 
-  const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ["patient", patientId],
-    queryFn: () => clinicalService.getPatientById(patientId),
-    enabled: Boolean(patientId),
-  });
+  const { data, isLoading, isError, error, refetch } = usePatient(patientId);
 
   useEffect(() => {
     if (
@@ -71,41 +70,48 @@ export default function PatientProfilePage() {
     }
   }, [targetReportId, data]);
 
-  const approveDraftMutation = useMutation({
-    mutationFn: (examId: string) => {
+  const baseApproveMutation = useSubmitDoctorReview();
+  const approveDraftMutation = {
+    ...baseApproveMutation,
+    mutate: (examId: string) => {
       const target = data?.examinations.find((e) => e.examinationId === examId);
-      return clinicalService.submitDoctorReview({
-        examinationId: examId,
-        decision: "Approved",
-        reportTitle:
-          target?.report?.reportTitle || "12-Lead Clinical ECG Report",
-        reportContent:
-          target?.report?.reportContent ||
-          target?.aiAnalysis?.predictedResult ||
-          "Approved clinical ECG interpretation.",
-        doctorNotes:
-          target?.report?.doctorNotes ||
-          "Reviewed and signed off from patient history.",
-      });
+      baseApproveMutation.mutate(
+        {
+          examinationId: examId,
+          decision: "Approved",
+          reportTitle:
+            target?.report?.reportTitle || "12-Lead Clinical ECG Report",
+          reportContent:
+            target?.report?.reportContent ||
+            target?.aiAnalysis?.predictedResult ||
+            "Approved clinical ECG interpretation.",
+          doctorNotes:
+            target?.report?.doctorNotes ||
+            "Reviewed and signed off from patient history.",
+        },
+        {
+          onSuccess: () => {
+            setToastMsg("Draft report converted to Signed & Approved!");
+            setTimeout(() => setToastMsg(null), 4000);
+          },
+        },
+      );
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["patient", patientId] });
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      setToastMsg("Draft report converted to Signed & Approved!");
-      setTimeout(() => setToastMsg(null), 4000);
-    },
-  });
+  };
 
-  const deletePatientMutation = useMutation({
-    mutationFn: () => clinicalService.deletePatient(patientId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
+  const baseDeletePatient = useDeletePatient();
+  const deletePatientMutation = {
+    ...baseDeletePatient,
+    mutate: () =>
+      baseDeletePatient.mutate(patientId, {
+        onSuccess: () => {
+          navigate("/doctor/patients");
+        },
+      }),
+  };
       queryClient.invalidateQueries({ queryKey: ["examinations"] });
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       navigate("/doctor/patients");
-    },
-  });
 
   if (isLoading) {
     return (
@@ -165,125 +171,7 @@ export default function PatientProfilePage() {
   // طباعة تقرير المقارنة بين فحصين في نافذة PDF نظيفة
   const handlePrintComparison = () => {
     if (!leftCompareExam || !rightCompareExam) return;
-    const mA = leftCompareExam.aiAnalysis?.measurements;
-    const mB = rightCompareExam.aiAnalysis?.measurements;
-
-    const printWin = window.open("", "_blank", "width=960,height=780");
-    if (!printWin) return;
-
-    const html = `
-      <!doctype html>
-      <html>
-        <head>
-          <meta charset="utf-8" />
-          <title>ECGenius Comparative ECG Report - ${patient.fullName}</title>
-          <style>
-            * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-            body { margin: 28px; color: #0f172a; background: #fff; }
-            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #052e6e; padding-bottom: 14px; margin-bottom: 20px; }
-            .brand { font-size: 22px; font-weight: 800; color: #052e6e; }
-            .brand span { color: #0284c7; }
-            .meta { font-size: 12px; color: #475569; text-align: right; }
-            .patient-box { background: #f1f5f9; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-size: 13px; display: flex; justify-content: space-between; }
-            table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-            th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
-            th { background: #052e6e; color: #fff; font-weight: 700; }
-            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-            .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; }
-            .card h3 { margin: 0 0 6px 0; font-size: 15px; color: #052e6e; }
-            .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e0f2fe; color: #0284c7; margin-bottom: 8px; }
-            .section-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-top: 10px; }
-            p { margin: 4px 0 0 0; font-size: 12.5px; line-height: 1.5; }
-            @media print { body { margin: 14px; } }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <div>
-              <div class="brand">ECG<span>enius</span> Clinical Comparison</div>
-              <div style="font-size:12px;color:#64748b;">Serial 12-Lead ECG & Diagnostic Report Audit</div>
-            </div>
-            <div class="meta">
-              Generated: ${new Date().toLocaleString()}<br/>
-              Patient ID: <strong>${patient.patientId}</strong>
-            </div>
-          </div>
-
-          <div class="patient-box">
-            <div><strong>Patient:</strong> ${patient.fullName} (${patient.age} yrs, ${patient.gender})</div>
-            <div><strong>Blood Type:</strong> ${patient.bloodType || "N/A"} | <strong>Phone:</strong> ${patient.phoneNumber}</div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th>ECG Parameter</th>
-                <th>Report A (${leftCompareExam.examinationId.toUpperCase()})</th>
-                <th>Report B (${rightCompareExam.examinationId.toUpperCase()})</th>
-                <th>Delta (B - A)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Heart Rate (HR)</td>
-                <td>${mA?.heartRateBpm ?? "--"} bpm</td>
-                <td>${mB?.heartRateBpm ?? "--"} bpm</td>
-                <td>${mA && mB ? (mB.heartRateBpm - mA.heartRateBpm >= 0 ? "+" : "") + (mB.heartRateBpm - mA.heartRateBpm) + " bpm" : "--"}</td>
-              </tr>
-              <tr>
-                <td>PR Interval</td>
-                <td>${mA?.prIntervalMs ?? "--"} ms</td>
-                <td>${mB?.prIntervalMs ?? "--"} ms</td>
-                <td>${mA && mB ? (mB.prIntervalMs - mA.prIntervalMs >= 0 ? "+" : "") + (mB.prIntervalMs - mA.prIntervalMs) + " ms" : "--"}</td>
-              </tr>
-              <tr>
-                <td>QRS Duration</td>
-                <td>${mA?.qrsDurationMs ?? "--"} ms</td>
-                <td>${mB?.qrsDurationMs ?? "--"} ms</td>
-                <td>${mA && mB ? (mB.qrsDurationMs - mA.qrsDurationMs >= 0 ? "+" : "") + (mB.qrsDurationMs - mA.qrsDurationMs) + " ms" : "--"}</td>
-              </tr>
-              <tr>
-                <td>Corrected QTc</td>
-                <td>${mA?.qtcMs ?? "--"} ms</td>
-                <td>${mB?.qtcMs ?? "--"} ms</td>
-                <td>${mA && mB ? (mB.qtcMs - mA.qtcMs >= 0 ? "+" : "") + (mB.qtcMs - mA.qtcMs) + " ms" : "--"}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="grid">
-            <div class="card">
-              <span class="tag">Report A • ${new Date(leftCompareExam.performedAt).toLocaleDateString()}</span>
-              <h3>${leftCompareExam.report?.reportTitle || "12-Lead ECG Report"}</h3>
-              <div class="section-label">AI Classification</div>
-              <p><strong>${leftCompareExam.aiAnalysis?.predictedResult || "N/A"}</strong> (${leftCompareExam.aiAnalysis?.confidenceScore ?? 95}%)</p>
-              <div class="section-label">Clinical Findings</div>
-              <p>${leftCompareExam.report?.reportContent || leftCompareExam.aiAnalysis?.clinicalRationale || ""}</p>
-              <div class="section-label">Physician Notes</div>
-              <p>${leftCompareExam.report?.doctorNotes || "None"}</p>
-            </div>
-
-            <div class="card">
-              <span class="tag">Report B • ${new Date(rightCompareExam.performedAt).toLocaleDateString()}</span>
-              <h3>${rightCompareExam.report?.reportTitle || "12-Lead ECG Report"}</h3>
-              <div class="section-label">AI Classification</div>
-              <p><strong>${rightCompareExam.aiAnalysis?.predictedResult || "N/A"}</strong> (${rightCompareExam.aiAnalysis?.confidenceScore ?? 95}%)</p>
-              <div class="section-label">Clinical Findings</div>
-              <p>${rightCompareExam.report?.reportContent || rightCompareExam.aiAnalysis?.clinicalRationale || ""}</p>
-              <div class="section-label">Physician Notes</div>
-              <p>${rightCompareExam.report?.doctorNotes || "None"}</p>
-            </div>
-          </div>
-          <script>
-            window.onload = function() { window.print(); };
-          </script>
-        </body>
-      </html>
-    `;
-
-    printWin.document.open();
-    printWin.document.write(html);
-    printWin.document.close();
+    window.print();
   };
 
   return (
@@ -354,7 +242,7 @@ export default function PatientProfilePage() {
               </div>
               <p className="text-sm text-slate-500 mt-1">
                 {patient.age} years old • {patient.gender} • Registered{" "}
-                {new Date(patient.createdAt).toLocaleDateString()}
+                {formatClinicalDate(patient.createdAt)}
               </p>
             </div>
           </div>
@@ -454,7 +342,7 @@ export default function PatientProfilePage() {
                     {examinations.map((ex) => (
                       <option key={ex.examinationId} value={ex.examinationId}>
                         Report A: {ex.report?.reportTitle || ex.examinationId} (
-                        {new Date(ex.performedAt).toLocaleDateString()})
+                        {formatClinicalDate(ex.performedAt)})
                       </option>
                     ))}
                   </select>
@@ -467,7 +355,7 @@ export default function PatientProfilePage() {
                     {examinations.map((ex) => (
                       <option key={ex.examinationId} value={ex.examinationId}>
                         Report B: {ex.report?.reportTitle || ex.examinationId} (
-                        {new Date(ex.performedAt).toLocaleDateString()})
+                        {formatClinicalDate(ex.performedAt)})
                       </option>
                     ))}
                   </select>
@@ -715,9 +603,7 @@ export default function PatientProfilePage() {
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Activity className="w-3.5 h-3.5" />
-                        HR: {exam.aiAnalysis?.measurements.heartRateBpm ??
-                          "--"}{" "}
-                        bpm
+                        HR: {formatClinicalMetric(exam.aiAnalysis?.measurements.heartRateBpm, "bpm", "N/A")}
                       </span>
                     </div>
                   </div>

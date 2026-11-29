@@ -10,6 +10,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import Button from "../../components/common/Button";
+import { authService } from "../../services/api";
+import { registerSchema } from "../../schemas/auth.schema";
 
 type RegisterRole = "patient" | "doctor";
 
@@ -56,40 +58,33 @@ export default function RegisterPage() {
     setSearchParams({ role: newRole });
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (fullName.trim().length < 3) {
-      setError("Please enter your full name.");
-      return;
-    }
-    if (!email.trim() || !email.includes("@")) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (role === "doctor" && medicalLicense.trim().length < 4) {
-      setError("Please enter your valid Medical Syndicate / License ID.");
-      return;
-    }
-    if (password.trim().length < 8) {
-      setError("Password must be at least 8 characters long.");
+    const parsed = registerSchema.safeParse({
+      role,
+      fullName,
+      email,
+      phone,
+      medicalLicense,
+      hospitalName,
+      password,
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || "Please check your inputs.");
       return;
     }
 
-    if (role === "doctor") {
-      setSubmittedSuccess(true);
-    } else {
-      localStorage.setItem(
-        "ecgenius_session",
-        JSON.stringify({
-          role: "patient",
-          fullName: fullName.trim(),
-          email: email.trim(),
-          loggedInAt: new Date().toISOString(),
-        }),
-      );
-      navigate("/patient");
+    try {
+      const res = await authService.register(parsed.data);
+      if (res.status === "pending_approval") {
+        setSubmittedSuccess(true);
+      } else {
+        navigate("/patient");
+      }
+    } catch {
+      setError("Registration failed. Please try again.");
     }
   };
 

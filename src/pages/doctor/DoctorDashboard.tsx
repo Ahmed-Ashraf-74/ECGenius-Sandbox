@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
   Activity,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
-import { clinicalService } from "../../services/clinicalMockService";
+import { useExaminations } from "../../hooks/useExaminations";
 
 function AnimatedNumber({
   target,
@@ -75,15 +74,7 @@ export default function DoctorDashboard() {
   const [period, setPeriod] = useState<"Week" | "Month">("Week");
   const [liveStreamActive, setLiveStreamActive] = useState(false);
 
-  const {
-    data: examinations = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
-    queryKey: ["examinations"],
-    queryFn: () => clinicalService.getExaminations(),
-  });
+  const { data: examinations = [], isLoading, isError, refetch } = useExaminations();
 
   const criticalExams = examinations.filter(
     (e) => e.riskLevel === "Critical" && e.status !== "Reviewed",
