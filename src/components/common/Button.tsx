@@ -19,11 +19,11 @@ export default function Button({
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
     primary: "btn-landing-gradient text-white",
     secondary:
-      "bg-white text-[#052e6e] border border-slate-200 hover:bg-sky-50 shadow-2xs",
+      "bg-white text-[var(--color-brand-navy)] border border-slate-200 hover:bg-sky-50 shadow-2xs",
     outline:
-      "bg-transparent text-[#052e6e] border border-[#052e6e]/30 hover:border-[#0284c7] hover:text-[#0284c7]",
+      "bg-transparent text-[var(--color-brand-navy)] border border-[var(--color-brand-navy)]/30 hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)]",
     ghost: "bg-slate-100 text-slate-700 hover:bg-slate-200",
-    danger: "bg-[#e11d48] text-white hover:bg-rose-700",
+    danger: "bg-[var(--color-brand-pulse)] text-white hover:bg-rose-700",
   };
 
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {

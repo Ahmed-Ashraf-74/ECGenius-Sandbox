@@ -1,4 +1,4 @@
-﻿import { apiClient, USE_MOCK_API } from "../api";
+import { apiClient, USE_MOCK_API } from "../api";
 import {
   clinicalService,
   type ClinicalNotificationDto,

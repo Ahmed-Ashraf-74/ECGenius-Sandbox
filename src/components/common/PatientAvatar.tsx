@@ -27,12 +27,12 @@ export default function PatientAvatar({
     <div
       className={`${sizeMap[size]} rounded-full bg-gradient-to-br ${
         isFemale
-          ? "from-[#052e6e] via-[#0284c7] to-[#e11d48]"
-          : "from-[#02183b] via-[#052e6e] to-[#0284c7]"
+          ? "from-[var(--color-brand-navy)] via-[var(--color-brand-blue)] to-[var(--color-brand-pulse)]"
+          : "from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)]"
       } p-[2px] shrink-0 shadow-xs relative select-none`}
       title={`${name} (${gender})`}
     >
-      <div className="w-full h-full rounded-full bg-[#f4f8ff] flex items-center justify-center text-[#052e6e]">
+      <div className="w-full h-full rounded-full bg-[#f4f8ff] flex items-center justify-center text-[var(--color-brand-navy)]">
         {isFemale ? (
           <svg
             viewBox="0 0 24 24"
@@ -41,7 +41,7 @@ export default function PatientAvatar({
             strokeWidth="1.9"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={`${iconSizeMap[size]} text-[#052e6e]`}
+            className={`${iconSizeMap[size]} text-[var(--color-brand-navy)]`}
           >
             <circle cx="12" cy="8" r="3.5" />
             <path d="M8.5 8.5c0 2.5-1 4-2 5" />
@@ -56,7 +56,7 @@ export default function PatientAvatar({
             strokeWidth="1.9"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={`${iconSizeMap[size]} text-[#052e6e]`}
+            className={`${iconSizeMap[size]} text-[var(--color-brand-navy)]`}
           >
             <circle cx="12" cy="8" r="3.8" />
             <path d="M6 20a6 6 0 0 1 12 0" />
@@ -68,7 +68,7 @@ export default function PatientAvatar({
       <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-white flex items-center justify-center shadow-2xs">
         <span
           className={`w-2 h-2 rounded-full ${
-            isFemale ? "bg-[#e11d48]" : "bg-[#0284c7]"
+            isFemale ? "bg-[var(--color-brand-pulse)]" : "bg-[var(--color-brand-blue)]"
           }`}
         />
       </span>

@@ -361,7 +361,7 @@ export default function UnifiedConsultationWorkspace({
             <button
               type="button"
               onClick={() => setGuestSimulation((g) => !g)}
-              className="text-xs font-bold text-[#0284c7] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[var(--color-brand-blue)] hover:underline cursor-pointer"
             >
               Switch to {guestSimulation ? "Registered Patient" : "Guest User"}{" "}
               Mode

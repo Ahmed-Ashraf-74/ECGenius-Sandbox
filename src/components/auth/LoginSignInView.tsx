@@ -47,7 +47,7 @@ export default function LoginSignInView({
   return (
               <>
                 <div className="text-center">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#052e6e] tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
                     Sign in to ECGenius
                   </h2>
                   <p className="mt-1.5 text-xs sm:text-sm font-normal text-slate-500">
@@ -66,8 +66,8 @@ export default function LoginSignInView({
                         onClick={() => handleRoleChange(r)}
                         className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           active
-                            ? "bg-white text-[#052e6e] shadow-sm"
-                            : "text-slate-500 hover:text-[#052e6e]"
+                            ? "bg-white text-[var(--color-brand-navy)] shadow-sm"
+                            : "text-slate-500 hover:text-[var(--color-brand-navy)]"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -78,21 +78,21 @@ export default function LoginSignInView({
                 </div>
 
                 <div className="mt-4 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#eef4fb] text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-[#052e6e] font-normal">
-                    <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--color-brand-navy)] font-normal">
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
                     Demo {current.label} credentials
                   </span>
                   <button
                     type="button"
                     onClick={handleFillDemo}
-                    className="font-bold text-[#0284c7] hover:text-[#052e6e] cursor-pointer"
+                    className="font-bold text-[var(--color-brand-blue)] hover:text-[var(--color-brand-navy)] cursor-pointer"
                   >
                     Auto-Fill
                   </button>
                 </div>
 
                 {error && (
-                  <div className="mt-4 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 flex items-center gap-2 text-xs font-medium text-[#e11d48]">
+                  <div className="mt-4 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 flex items-center gap-2 text-xs font-medium text-[var(--color-brand-pulse)]">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -100,7 +100,7 @@ export default function LoginSignInView({
 
                 <form onSubmit={handleSignInSubmit} className="mt-5 space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#052e6e] mb-1.5">
+                    <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1.5">
                       Your email
                     </label>
                     <input
@@ -108,13 +108,13 @@ export default function LoginSignInView({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={current.demoEmail}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0284c7] focus:ring-4 focus:ring-sky-500/10 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-100/80 border border-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-brand-blue)] focus:ring-4 focus:ring-sky-500/10 transition-all"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-bold text-[#052e6e]">
+                      <label className="block text-xs font-bold text-[var(--color-brand-navy)]">
                         Password
                       </label>
                       <button
@@ -125,7 +125,7 @@ export default function LoginSignInView({
                           setError(null);
                           setView("forgot");
                         }}
-                        className="text-xs font-semibold text-[#0284c7] hover:text-[#052e6e] cursor-pointer"
+                        className="text-xs font-semibold text-[var(--color-brand-blue)] hover:text-[var(--color-brand-navy)] cursor-pointer"
                       >
                         Forgot?
                       </button>
@@ -136,7 +136,7 @@ export default function LoginSignInView({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••••••"
-                        className="w-full px-4 pr-11 py-3 rounded-xl bg-slate-100/80 border border-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0284c7] focus:ring-4 focus:ring-sky-500/10 transition-all"
+                        className="w-full px-4 pr-11 py-3 rounded-xl bg-slate-100/80 border border-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-brand-blue)] focus:ring-4 focus:ring-sky-500/10 transition-all"
                       />
                       <button
                         type="button"
@@ -144,7 +144,7 @@ export default function LoginSignInView({
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#052e6e] cursor-pointer"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[var(--color-brand-navy)] cursor-pointer"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -178,7 +178,7 @@ export default function LoginSignInView({
                       Don&apos;t have an account?{" "}
                       <Link
                         to={`/register?role=${role}`}
-                        className="font-bold text-[#0284c7] hover:text-[#052e6e]"
+                        className="font-bold text-[var(--color-brand-blue)] hover:text-[var(--color-brand-navy)]"
                       >
                         {role === "doctor" ? "Request Activation" : "Sign up"}
                       </Link>

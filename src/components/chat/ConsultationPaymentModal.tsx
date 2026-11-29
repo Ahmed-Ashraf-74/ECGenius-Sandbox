@@ -46,17 +46,17 @@ export default function ConsultationPaymentModal({
   return createPortal(
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-[#052e6e]/20 backdrop-blur-[3px]"
+        className="fixed inset-0 bg-[var(--color-brand-navy)]/20 backdrop-blur-[3px]"
         onClick={onClose}
       />
       <div className="relative z-10 w-full max-w-md rounded-3xl bg-white border border-sky-200 p-6 shadow-2xl space-y-5 animate-dash-card">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#eef4fb] text-[#0284c7] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-[#052e6e]">
+              <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
                 ECGenius Secure Checkout
               </h3>
               <p className="text-[11px] text-slate-500">
@@ -74,10 +74,10 @@ export default function ConsultationPaymentModal({
         </div>
 
         <div className="rounded-2xl bg-[#eef4fb] p-4 flex items-center justify-between">
-          <span className="text-xs font-bold text-[#052e6e]">
+          <span className="text-xs font-bold text-[var(--color-brand-navy)]">
             Total Amount Due
           </span>
-          <span className="text-2xl font-black text-[#052e6e]">
+          <span className="text-2xl font-black text-[var(--color-brand-navy)]">
             {thread.feeEgp} EGP
           </span>
         </div>
@@ -88,11 +88,11 @@ export default function ConsultationPaymentModal({
             onClick={() => setPaymentMethod("card")}
             className={`py-2.5 px-3 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer ${
               paymentMethod === "card"
-                ? "border-[#0284c7] bg-sky-50 text-[#052e6e]"
+                ? "border-[var(--color-brand-blue)] bg-sky-50 text-[var(--color-brand-navy)]"
                 : "border-slate-200 text-slate-500"
             }`}
           >
-            <CreditCard className="w-4 h-4 text-[#0284c7]" />
+            <CreditCard className="w-4 h-4 text-[var(--color-brand-blue)]" />
             Bank Card
           </button>
           <button
@@ -100,11 +100,11 @@ export default function ConsultationPaymentModal({
             onClick={() => setPaymentMethod("wallet")}
             className={`py-2.5 px-3 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer ${
               paymentMethod === "wallet"
-                ? "border-[#0284c7] bg-sky-50 text-[#052e6e]"
+                ? "border-[var(--color-brand-blue)] bg-sky-50 text-[var(--color-brand-navy)]"
                 : "border-slate-200 text-slate-500"
             }`}
           >
-            <Smartphone className="w-4 h-4 text-[#0284c7]" />
+            <Smartphone className="w-4 h-4 text-[var(--color-brand-blue)]" />
             Mobile Wallet
           </button>
         </div>
@@ -112,7 +112,7 @@ export default function ConsultationPaymentModal({
         {paymentMethod === "card" ? (
           <div className="space-y-3 text-xs">
             <div>
-              <label className="font-bold text-[#052e6e] block mb-1">
+              <label className="font-bold text-[var(--color-brand-navy)] block mb-1">
                 Card Number
               </label>
               <input
@@ -124,7 +124,7 @@ export default function ConsultationPaymentModal({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-bold text-[#052e6e] block mb-1">
+                <label className="font-bold text-[var(--color-brand-navy)] block mb-1">
                   Expiry
                 </label>
                 <input
@@ -135,7 +135,7 @@ export default function ConsultationPaymentModal({
                 />
               </div>
               <div>
-                <label className="font-bold text-[#052e6e] block mb-1">
+                <label className="font-bold text-[var(--color-brand-navy)] block mb-1">
                   CVV
                 </label>
                 <input
@@ -149,7 +149,7 @@ export default function ConsultationPaymentModal({
           </div>
         ) : (
           <div className="space-y-1.5 text-xs">
-            <label className="font-bold text-[#052e6e] block">
+            <label className="font-bold text-[var(--color-brand-navy)] block">
               Vodafone Cash / InstaPay Mobile Number
             </label>
             <input

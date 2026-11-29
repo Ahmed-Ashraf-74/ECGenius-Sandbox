@@ -138,11 +138,11 @@ export default function ExaminationDetailPage() {
                 <div>
                   <Link
                     to={`/doctor/patients/${exam.patientId}`}
-                    className="text-lg font-extrabold text-[#052e6e] hover:text-[#0284c7]"
+                    className="text-lg font-extrabold text-[var(--color-brand-navy)] hover:text-[var(--color-brand-blue)]"
                   >
                     {exam.patientName} • {exam.examinationId.toUpperCase()}
                   </Link>
-                  <p className="text-xs font-bold text-[#e11d48] mt-0.5">
+                  <p className="text-xs font-bold text-[var(--color-brand-pulse)] mt-0.5">
                     AI Prediction: {exam.aiAnalysis?.predictedResult} (
                     {exam.aiAnalysis?.confidenceScore}% confidence)
                   </p>
@@ -154,7 +154,7 @@ export default function ExaminationDetailPage() {
             </div>
 
             {/* 12-Lead Grid with Per-Lead Pin Counter */}
-            {compareBaseline && (<div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="font-bold text-[#052e6e]">Side-by-Side Baseline Overlay Active (Current Patient Trace vs. Healthy Sinus Reference)</span><span className="inline-flex items-center gap-4 font-semibold text-slate-600"><span className="inline-flex items-center gap-1.5"><span className="w-4 h-0.5 bg-[#052e6e] inline-block"></span>Patient ECG</span><span className="inline-flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-slate-400 inline-block"></span>Normal Baseline</span></span></div>)}<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {compareBaseline && (<div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="font-bold text-[var(--color-brand-navy)]">Side-by-Side Baseline Overlay Active (Current Patient Trace vs. Healthy Sinus Reference)</span><span className="inline-flex items-center gap-4 font-semibold text-slate-600"><span className="inline-flex items-center gap-1.5"><span className="w-4 h-0.5 bg-[var(--color-brand-navy)] inline-block"></span>Patient ECG</span><span className="inline-flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-slate-400 inline-block"></span>Normal Baseline</span></span></div>)}<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {ECG_LEAD_ORDER.map((lead) => {
                 const weight = exam.aiAnalysis?.xaiLeadWeights[lead] ?? 0.2;
                 const high = showXai && weight >= 0.75;
@@ -168,31 +168,31 @@ export default function ExaminationDetailPage() {
                     onClick={() => setSelectedLead(lead)}
                     className={`text-left rounded-2xl p-3 border transition cursor-pointer relative overflow-hidden ${
                       focused
-                        ? "ring-2 ring-[#0284c7] border-[#0284c7] bg-white"
+                        ? "ring-2 ring-[var(--color-brand-blue)] border-[var(--color-brand-blue)] bg-white"
                         : high
                           ? "bg-rose-50/70 border-rose-300"
-                          : "bg-[#f8fbff] border-slate-200/80"
+                          : "bg-[var(--color-surface)] border-slate-200/80"
                     }`}
                   >
                     {showXai && weight >= 0.55 && (
                       <div
                         style={{ opacity: Math.min(0.3, weight * 0.34) }}
                         className={`pointer-events-none absolute inset-y-0 left-[34%] w-[26%] ${
-                          weight >= 0.75 ? "bg-[#e11d48]" : "bg-[#0284c7]"
+                          weight >= 0.75 ? "bg-[var(--color-brand-pulse)]" : "bg-[var(--color-brand-blue)]"
                         }`}
                       />
                     )}
                     <div className="flex items-center justify-between text-[11px] relative z-10">
-                      <span className="font-black text-[#052e6e] flex items-center gap-1">
+                      <span className="font-black text-[var(--color-brand-navy)] flex items-center gap-1">
                         {lead}
                         {pinCount > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full bg-[#0284c7] text-white text-[9px] font-bold">
+                          <span className="px-1.5 py-0.2 rounded-full bg-[var(--color-brand-blue)] text-white text-[9px] font-bold">
                             {pinCount} pin
                           </span>
                         )}
                       </span>
                       {showXai && (
-                        <span className="text-[10px] font-mono font-bold text-[#0284c7]">
+                        <span className="text-[10px] font-mono font-bold text-[var(--color-brand-blue)]">
                           {Math.round(weight * 100)}%
                         </span>
                       )}

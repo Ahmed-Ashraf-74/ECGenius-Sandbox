@@ -112,8 +112,8 @@ export default function DoctorDashboard() {
   if (isError) {
     return (
       <div className="rounded-3xl bg-white border border-rose-200 p-10 text-center space-y-4">
-        <AlertTriangle className="w-10 h-10 text-[#e11d48] mx-auto" />
-        <h2 className="text-lg font-extrabold text-[#052e6e]">
+        <AlertTriangle className="w-10 h-10 text-[var(--color-brand-pulse)] mx-auto" />
+        <h2 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
           Unable to Load Clinical Dashboard
         </h2>
         <Button variant="primary" size="sm" onClick={() => refetch()}>
@@ -129,7 +129,7 @@ export default function DoctorDashboard() {
       {/* Header + Period Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-dash-card">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#052e6e] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
             Welcome back, Dr. Ahmed
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -146,7 +146,7 @@ export default function DoctorDashboard() {
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 period === tab
                   ? "btn-landing-gradient text-white"
-                  : "text-slate-500 hover:text-[#052e6e]"
+                  : "text-slate-500 hover:text-[var(--color-brand-navy)]"
               }`}
             >
               This {tab}
@@ -163,17 +163,17 @@ export default function DoctorDashboard() {
         >
           <div className="animate-orb-float pointer-events-none absolute -right-5 -top-5 w-24 h-24 rounded-full bg-rose-400/35 blur-xl" />
           <div className="flex items-center justify-between relative z-10">
-            <div className="w-10 h-10 rounded-full bg-white text-[#e11d48] flex items-center justify-center shadow-2xs">
+            <div className="w-10 h-10 rounded-full bg-white text-[var(--color-brand-pulse)] flex items-center justify-center shadow-2xs">
               <AlertTriangle className="w-5 h-5" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[#e11d48] text-[11px] font-extrabold">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[var(--color-brand-pulse)] text-[11px] font-extrabold">
               Red Alerts
             </span>
           </div>
           <p className="mt-4 text-xs font-semibold text-slate-600 relative z-10">
             Needs Urgent Review
           </p>
-          <p className="mt-1 text-3xl font-black text-[#052e6e] relative z-10">
+          <p className="mt-1 text-3xl font-black text-[var(--color-brand-navy)] relative z-10">
             <AnimatedNumber target={criticalExams.length} />
           </p>
         </Link>
@@ -184,17 +184,17 @@ export default function DoctorDashboard() {
         >
           <div className="animate-orb-float pointer-events-none absolute -right-5 -top-5 w-24 h-24 rounded-full bg-sky-400/35 blur-xl" />
           <div className="flex items-center justify-between relative z-10">
-            <div className="w-10 h-10 rounded-full bg-white text-[#0284c7] flex items-center justify-center shadow-2xs">
+            <div className="w-10 h-10 rounded-full bg-white text-[var(--color-brand-blue)] flex items-center justify-center shadow-2xs">
               <Activity className="w-5 h-5" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[#0284c7] text-[11px] font-extrabold">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[var(--color-brand-blue)] text-[11px] font-extrabold">
               +14%
             </span>
           </div>
           <p className="mt-4 text-xs font-semibold text-slate-600 relative z-10">
             Active Examinations
           </p>
-          <p className="mt-1 text-3xl font-black text-[#052e6e] relative z-10">
+          <p className="mt-1 text-3xl font-black text-[var(--color-brand-navy)] relative z-10">
             <AnimatedNumber target={examinations.length} />
           </p>
         </Link>
@@ -205,17 +205,17 @@ export default function DoctorDashboard() {
         >
           <div className="animate-orb-float pointer-events-none absolute -right-5 -top-5 w-24 h-24 rounded-full bg-indigo-400/35 blur-xl" />
           <div className="flex items-center justify-between relative z-10">
-            <div className="w-10 h-10 rounded-full bg-white text-[#052e6e] flex items-center justify-center shadow-2xs">
-              <Sparkles className="w-5 h-5 text-[#0284c7]" />
+            <div className="w-10 h-10 rounded-full bg-white text-[var(--color-brand-navy)] flex items-center justify-center shadow-2xs">
+              <Sparkles className="w-5 h-5 text-[var(--color-brand-blue)]" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[#052e6e] text-[11px] font-extrabold">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[var(--color-brand-navy)] text-[11px] font-extrabold">
               XAI Engine
             </span>
           </div>
           <p className="mt-4 text-xs font-semibold text-slate-600 relative z-10">
             Mean AI Confidence
           </p>
-          <p className="mt-1 text-3xl font-black text-[#052e6e] relative z-10">
+          <p className="mt-1 text-3xl font-black text-[var(--color-brand-navy)] relative z-10">
             <AnimatedNumber target={avgConfidence} suffix="%" />
           </p>
         </Link>
@@ -236,7 +236,7 @@ export default function DoctorDashboard() {
           <p className="mt-4 text-xs font-semibold text-slate-600 relative z-10">
             Approved Reports
           </p>
-          <p className="mt-1 text-3xl font-black text-[#052e6e] relative z-10">
+          <p className="mt-1 text-3xl font-black text-[var(--color-brand-navy)] relative z-10">
             <AnimatedNumber target={reviewedCount} />
           </p>
         </Link>
@@ -247,21 +247,21 @@ export default function DoctorDashboard() {
         <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-extrabold text-[#052e6e]">
+              <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
                 12-Lead Examination Flow
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
                 Live telemetry throughput ({period})
               </p>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#eef4fb] text-[#0284c7] text-xs font-extrabold">
+            <span className="px-3 py-1 rounded-full bg-[#eef4fb] text-[var(--color-brand-blue)] text-xs font-extrabold">
               500Hz PTB-XL
             </span>
           </div>
 
           <div className="relative mt-6 pt-4">
             <div className="absolute left-0 right-0 top-6 border-t-2 border-dashed border-rose-300 flex justify-end">
-              <span className="-mt-3 px-2.5 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-bold">
+              <span className="-mt-3 px-2.5 py-0.5 rounded-full bg-[var(--color-brand-pulse)] text-white text-[10px] font-bold">
                 peak threshold
               </span>
             </div>
@@ -296,7 +296,7 @@ export default function DoctorDashboard() {
                         isPeak
                           ? "btn-landing-gradient"
                           : bar.striped
-                            ? "bg-striped-sky border-t-2 border-[#0284c7]"
+                            ? "bg-striped-sky border-t-2 border-[var(--color-brand-blue)]"
                             : "bg-gradient-to-t from-sky-100 to-sky-200/80 border-t-2 border-sky-400"
                       }`}
                     />
@@ -313,7 +313,7 @@ export default function DoctorDashboard() {
         <div className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-extrabold text-[#052e6e]">
+              <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
                 Live AI Signal Monitor
               </h3>
               <div className="flex items-center gap-2">
@@ -337,7 +337,7 @@ export default function DoctorDashboard() {
                   onClick={() => setLiveStreamActive((prev) => !prev)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer ${
                     liveStreamActive
-                      ? "bg-rose-50 text-[#e11d48] border border-rose-200 hover:bg-rose-100"
+                      ? "bg-rose-50 text-[var(--color-brand-pulse)] border border-rose-200 hover:bg-rose-100"
                       : "btn-landing-gradient text-white"
                   }`}
                 >
@@ -401,7 +401,7 @@ export default function DoctorDashboard() {
       <div className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-extrabold text-[#052e6e]">
+            <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
               Prioritized Cases Needing Review
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -410,7 +410,7 @@ export default function DoctorDashboard() {
           </div>
           <Link
             to="/doctor/examinations"
-            className="text-xs font-bold text-[#0284c7] hover:text-[#052e6e] inline-flex items-center gap-1"
+            className="text-xs font-bold text-[var(--color-brand-blue)] hover:text-[var(--color-brand-navy)] inline-flex items-center gap-1"
           >
             View All Examinations <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -432,7 +432,7 @@ export default function DoctorDashboard() {
                   <div className="flex items-center gap-2">
                     <Link
                       to={`/doctor/patients/${exam.patientId}`}
-                      className="text-sm font-extrabold text-[#052e6e] hover:text-[#0284c7]"
+                      className="text-sm font-extrabold text-[var(--color-brand-navy)] hover:text-[var(--color-brand-blue)]"
                     >
                       {exam.patientName}
                     </Link>
@@ -442,7 +442,7 @@ export default function DoctorDashboard() {
                     <span
                       className={`w-2 h-2 rounded-full ${
                         exam.riskLevel === "Critical"
-                          ? "bg-[#e11d48] animate-ping"
+                          ? "bg-[var(--color-brand-pulse)] animate-ping"
                           : exam.riskLevel === "Moderate"
                             ? "bg-amber-500"
                             : "bg-emerald-500"
@@ -451,7 +451,7 @@ export default function DoctorDashboard() {
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
                     {exam.aiAnalysis?.predictedResult} •{" "}
-                    <strong className="text-[#0284c7]">
+                    <strong className="text-[var(--color-brand-blue)]">
                       {exam.aiAnalysis?.confidenceScore}% AI Confidence
                     </strong>
                   </p>

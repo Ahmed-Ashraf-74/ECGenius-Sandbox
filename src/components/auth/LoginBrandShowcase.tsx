@@ -14,9 +14,9 @@ export default function LoginBrandShowcase({
   setActiveStep,
 }: LoginBrandShowcaseProps) {
   return (
-        <div className="hidden lg:flex lg:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden min-h-[500px]">
+        <div className="hidden lg:flex lg:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden min-h-[500px]">
           <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-sky-300/30 blur-3xl" />
-          <div className="pointer-events-none absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-[#0284c7]/40 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-[var(--color-brand-blue)]/40 blur-3xl" />
           <div className="pointer-events-none absolute top-1/2 right-6 w-40 h-40 rounded-full bg-rose-500/20 blur-2xl" />
 
           {/* Top Brand Mark */}
@@ -66,14 +66,14 @@ export default function LoginBrandShowcase({
                   onClick={() => setActiveStep(idx)}
                   className={`text-left rounded-2xl p-3.5 flex flex-col justify-between min-h-[112px] transition-all duration-500 cursor-pointer ${
                     isActive
-                      ? "bg-white text-[#052e6e] shadow-lg -translate-y-1"
+                      ? "bg-white text-[var(--color-brand-navy)] shadow-lg -translate-y-1"
                       : "bg-white/12 backdrop-blur-md text-white border border-white/15 hover:bg-white/18"
                   }`}
                 >
                   <span
                     className={`w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center transition-colors duration-500 ${
                       isActive
-                        ? "bg-[#052e6e] text-white"
+                        ? "bg-[var(--color-brand-navy)] text-white"
                         : "bg-white/20 text-sky-100"
                     }`}
                   >
@@ -81,7 +81,7 @@ export default function LoginBrandShowcase({
                   </span>
                   <p
                     className={`text-[11px] sm:text-xs font-semibold leading-snug mt-3 transition-colors duration-500 ${
-                      isActive ? "text-[#052e6e]" : "text-sky-100/90"
+                      isActive ? "text-[var(--color-brand-navy)]" : "text-sky-100/90"
                     }`}
                   >
                     {step.title}

@@ -49,7 +49,7 @@ export default function ExaminationsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by patient name, exam ID, or AI diagnosis..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
           />
         </div>
         <div className="flex gap-1.5 flex-wrap">
@@ -74,7 +74,7 @@ export default function ExaminationsPage() {
         <div className="h-64 rounded-3xl bg-white animate-pulse" />
       ) : filtered.length === 0 ? (
         <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-2">
-          <p className="text-sm font-extrabold text-[#052e6e]">
+          <p className="text-sm font-extrabold text-[var(--color-brand-navy)]">
             No {riskFilter !== "All" ? riskFilter : ""} ECG Examinations Found
           </p>
           <p className="text-xs text-slate-500">
@@ -90,13 +90,13 @@ export default function ExaminationsPage() {
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#eef4fb] text-[#052e6e] text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-navy)] text-xs font-extrabold">
                     {exam.examinationId.toUpperCase()}
                   </span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       exam.riskLevel === "Critical"
-                        ? "bg-rose-50 text-[#e11d48]"
+                        ? "bg-rose-50 text-[var(--color-brand-pulse)]"
                         : exam.riskLevel === "Moderate"
                           ? "bg-amber-50 text-amber-700"
                           : "bg-emerald-50 text-emerald-700"
@@ -106,17 +106,17 @@ export default function ExaminationsPage() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-extrabold text-[#052e6e]">
+                <h3 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
                   {exam.patientName}
                 </h3>
-                <p className="text-xs font-bold text-[#0284c7]">
+                <p className="text-xs font-bold text-[var(--color-brand-blue)]">
                   {exam.aiAnalysis?.predictedResult} (
                   {exam.aiAnalysis?.confidenceScore}% confidence)
                 </p>
 
                 <div className="flex items-center gap-4 text-xs text-slate-500 pt-1">
                   <span className="inline-flex items-center gap-1">
-                    <Activity className="w-3.5 h-3.5 text-[#0284c7]" />
+                    <Activity className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
                     {exam.aiAnalysis?.measurements.heartRateBpm} bpm
                   </span>
                   <span className="inline-flex items-center gap-1">

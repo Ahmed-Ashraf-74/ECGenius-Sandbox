@@ -46,7 +46,7 @@ export default function LiveEcgSimulationMonitor({
     <div className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base sm:text-lg font-extrabold text-[#052e6e]">
+          <h3 className="text-base sm:text-lg font-extrabold text-[var(--color-brand-navy)]">
             AI Diagnostic Journey
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -66,10 +66,10 @@ export default function LiveEcgSimulationMonitor({
               isIdle
                 ? "bg-slate-100 text-slate-500 border border-slate-200"
                 : activeBox.active
-                  ? "bg-rose-50 text-[#e11d48] border border-rose-200"
+                  ? "bg-rose-50 text-[var(--color-brand-pulse)] border border-rose-200"
                   : isCompleted
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-sky-50 text-[#0284c7] border border-sky-200"
+                    : "bg-sky-50 text-[var(--color-brand-blue)] border border-sky-200"
             }`}
           >
             <span
@@ -77,10 +77,10 @@ export default function LiveEcgSimulationMonitor({
                 isIdle
                   ? "bg-slate-400"
                   : activeBox.active
-                    ? "bg-[#e11d48] animate-ping"
+                    ? "bg-[var(--color-brand-pulse)] animate-ping"
                     : isCompleted
                       ? "bg-emerald-600"
-                      : "bg-[#0284c7] animate-ping"
+                      : "bg-[var(--color-brand-blue)] animate-ping"
               }`}
             />
             {isIdle
@@ -111,7 +111,7 @@ export default function LiveEcgSimulationMonitor({
       <div
         className={`rounded-2xl bg-ecg-grid border p-4 overflow-hidden transition-colors duration-300 ${
           activeBox.active
-            ? "border-[#e11d48] shadow-sm"
+            ? "border-[var(--color-brand-pulse)] shadow-sm"
             : isIdle
               ? "border-slate-200/80"
               : "border-rose-200/80"
@@ -219,7 +219,7 @@ export default function LiveEcgSimulationMonitor({
           {detectedWarnings.map((warn) => (
             <div
               key={warn.id}
-              className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-start gap-2.5 text-xs text-[#e11d48] animate-dash-card"
+              className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-start gap-2.5 text-xs text-[var(--color-brand-pulse)] animate-dash-card"
             >
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
@@ -245,7 +245,7 @@ export default function LiveEcgSimulationMonitor({
                 isDone
                   ? "bg-emerald-50/60 border-emerald-200"
                   : isCurrent
-                    ? "bg-[#eef4fb] border-[#0284c7] shadow-xs"
+                    ? "bg-[#eef4fb] border-[var(--color-brand-blue)] shadow-xs"
                     : "bg-slate-50/70 border-slate-200/70"
               }`}
             >
@@ -255,13 +255,13 @@ export default function LiveEcgSimulationMonitor({
                     isDone
                       ? "btn-landing-gradient text-white border-white"
                       : isCurrent
-                        ? "bg-white text-[#0284c7] border-[#0284c7]"
+                        ? "bg-white text-[var(--color-brand-blue)] border-[var(--color-brand-blue)]"
                         : "bg-white text-slate-400 border-slate-200"
                   }`}
                 >
                   {isDone ? "✓" : st.step}
                 </span>
-                <p className="text-xs font-extrabold text-[#052e6e]">
+                <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
                   {st.title}
                 </p>
               </div>

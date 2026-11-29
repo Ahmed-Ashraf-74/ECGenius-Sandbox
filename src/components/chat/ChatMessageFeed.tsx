@@ -50,10 +50,10 @@ export default function ChatMessageFeed({
   if (!activeThread) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-10 text-center space-y-3 bg-white">
-        <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-100 to-[#eef4fb] text-[#0284c7] flex items-center justify-center shadow-2xs">
+        <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-100 to-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center shadow-2xs">
           <MessageSquare className="w-8 h-8" />
         </div>
-        <h3 className="text-base font-extrabold text-[#052e6e]">
+        <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
           No conversation selected
         </h3>
         <p className="text-xs text-slate-400 max-w-xs">
@@ -82,7 +82,7 @@ export default function ChatMessageFeed({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-extrabold text-[#052e6e]">
+              <h3 className="text-sm font-extrabold text-[var(--color-brand-navy)]">
                 {role === "doctor"
                   ? activeThread.patientName
                   : activeThread.doctorName || "Dr. Ahmed Ashraf"}
@@ -92,7 +92,7 @@ export default function ChatMessageFeed({
                   activeThread.tier === "PrimaryFree"
                     ? "bg-emerald-50 text-emerald-700"
                     : activeThread.isPaid
-                      ? "bg-sky-50 text-[#0284c7]"
+                      ? "bg-sky-50 text-[var(--color-brand-blue)]"
                       : "bg-amber-50 text-amber-700"
                 }`}
               >
@@ -117,7 +117,7 @@ export default function ChatMessageFeed({
           <button
             type="button"
             onClick={onVideoClick}
-            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[#0284c7] flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
             title="Video Consultation"
           >
             <Video className="w-4 h-4" />
@@ -125,7 +125,7 @@ export default function ChatMessageFeed({
           <button
             type="button"
             onClick={onVoiceClick}
-            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[#0284c7] flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
             title="Voice Call"
           >
             <Phone className="w-4 h-4" />
@@ -135,8 +135,8 @@ export default function ChatMessageFeed({
             onClick={onToggleInChatSearch}
             className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
               inChatSearchOpen
-                ? "bg-[#eef4fb] text-[#0284c7]"
-                : "hover:bg-slate-100 hover:text-[#0284c7]"
+                ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
+                : "hover:bg-slate-100 hover:text-[var(--color-brand-blue)]"
             }`}
             title="Search inside messages"
           >
@@ -145,10 +145,10 @@ export default function ChatMessageFeed({
           {role === "doctor" && activeThread.patientId && (
             <Link
               to={`/doctor/patients/${activeThread.patientId}`}
-              className="ml-1 px-3 py-1.5 rounded-full bg-[#eef4fb] text-[#052e6e] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
+              className="ml-1 px-3 py-1.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-navy)] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
               title="Open Patient Medical Record"
             >
-              <FileHeart className="w-3.5 h-3.5 text-[#0284c7]" />
+              <FileHeart className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
               Record
             </Link>
           )}
@@ -164,7 +164,7 @@ export default function ChatMessageFeed({
             onChange={(e) => onInChatQueryChange(e.target.value)}
             placeholder="Find text in this conversation..."
             autoFocus
-            className="flex-1 text-xs text-[#052e6e] focus:outline-none"
+            className="flex-1 text-xs text-[var(--color-brand-navy)] focus:outline-none"
           />
           <button
             type="button"
@@ -188,7 +188,7 @@ export default function ChatMessageFeed({
                   ? "Guest User • One-Time Consultation"
                   : "External Cardiologist Consultation"}
               </span>
-              <h4 className="text-lg font-extrabold text-[#052e6e] pt-1">
+              <h4 className="text-lg font-extrabold text-[var(--color-brand-navy)] pt-1">
                 Unlock Specialist Consultation
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
@@ -202,7 +202,7 @@ export default function ChatMessageFeed({
               <span className="text-xs font-bold text-slate-600">
                 Session Fee
               </span>
-              <span className="text-xl font-black text-[#052e6e]">
+              <span className="text-xl font-black text-[var(--color-brand-navy)]">
                 {activeThread.feeEgp} EGP
               </span>
             </div>
@@ -230,7 +230,7 @@ export default function ChatMessageFeed({
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {visibleMessages.length === 0 ? (
             <div className="text-center py-14 space-y-1">
-              <p className="text-xs font-extrabold text-[#052e6e]">
+              <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
                 Consultation Channel Active
               </p>
               <p className="text-[11px] text-slate-400">
@@ -285,7 +285,7 @@ export default function ChatMessageFeed({
                         className={`rounded-xl p-2.5 border ${
                           isMine
                             ? "bg-white/15 border-white/25 text-white"
-                            : "bg-slate-50 border-slate-200 text-[#052e6e]"
+                            : "bg-slate-50 border-slate-200 text-[var(--color-brand-navy)]"
                         }`}
                       >
                         {msg.attachment.previewUrl && (
@@ -321,8 +321,8 @@ export default function ChatMessageFeed({
                         to={`/doctor/examinations/${msg.attachedExamId}`}
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold ${
                           isMine
-                            ? "bg-white text-[#052e6e]"
-                            : "bg-[#eef4fb] text-[#0284c7]"
+                            ? "bg-white text-[var(--color-brand-navy)]"
+                            : "bg-[#eef4fb] text-[var(--color-brand-blue)]"
                         }`}
                       >
                         <Activity className="w-3.5 h-3.5" />

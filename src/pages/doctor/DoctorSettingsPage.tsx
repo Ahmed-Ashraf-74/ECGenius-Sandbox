@@ -63,12 +63,12 @@ export default function DoctorSettingsPage() {
             Clinician profile &amp; consultation fee settings saved.
           </div>
         )}
-        <h2 className="text-lg font-extrabold text-[#052e6e]">
+        <h2 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
           Clinician Profile &amp; Consultation Preferences
         </h2>
         <div className="grid sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-bold text-[#052e6e] mb-1">
+            <label className="block font-bold text-[var(--color-brand-navy)] mb-1">
               Full Name
             </label>
             <input
@@ -78,7 +78,7 @@ export default function DoctorSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-bold text-[#052e6e] mb-1">
+            <label className="block font-bold text-[var(--color-brand-navy)] mb-1">
               Specialty
             </label>
             <input
@@ -88,7 +88,7 @@ export default function DoctorSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-bold text-[#052e6e] mb-1">
+            <label className="block font-bold text-[var(--color-brand-navy)] mb-1">
               New Specialist Consult Fee (EGP)
             </label>
             <input
@@ -102,7 +102,7 @@ export default function DoctorSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-bold text-[#052e6e] mb-1">
+            <label className="block font-bold text-[var(--color-brand-navy)] mb-1">
               One-Time Guest Consult Fee (EGP)
             </label>
             <input
@@ -123,7 +123,7 @@ export default function DoctorSettingsPage() {
 
       <div className="rounded-3xl bg-white border border-rose-200/80 p-6 sm:p-8 shadow-xs space-y-4">
         <div>
-          <h3 className="text-base font-extrabold text-[#052e6e]">
+          <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
             Account &amp; Session Management
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -136,7 +136,7 @@ export default function DoctorSettingsPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-[#052e6e] text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer"
+            className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-[var(--color-brand-navy)] text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             Log Out
@@ -145,7 +145,7 @@ export default function DoctorSettingsPage() {
           <button
             type="button"
             onClick={() => setConfirmDeleteOpen(true)}
-            className="px-4 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#e11d48] text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer"
+            className="px-4 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[var(--color-brand-pulse)] text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             Delete Account
@@ -157,11 +157,11 @@ export default function DoctorSettingsPage() {
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="max-w-md w-full rounded-3xl bg-white border border-slate-200 p-6 shadow-xl space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[#e11d48] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[var(--color-brand-pulse)] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-base font-extrabold text-[#052e6e]">
+                <h4 className="text-base font-extrabold text-[var(--color-brand-navy)]">
                   Delete Clinician Account?
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -182,7 +182,7 @@ export default function DoctorSettingsPage() {
               <button
                 type="button"
                 onClick={handleDeleteAccount}
-                className="px-4 py-2 rounded-full bg-[#e11d48] hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer"
+                className="px-4 py-2 rounded-full bg-[var(--color-brand-pulse)] hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer"
               >
                 Yes, Delete Account
               </button>

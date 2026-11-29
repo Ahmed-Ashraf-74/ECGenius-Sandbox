@@ -65,7 +65,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+      <div className="rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
         <div>
           <span className="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-semibold text-sky-100">
             Admin Governance Console • Flow 4 Ready
@@ -100,17 +100,17 @@ export default function AdminDashboard() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#eef4fb] text-[#052e6e] flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#0284c7]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-navy)] flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[var(--color-brand-blue)]" />
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-[#052e6e]">
+                  <span className="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-[var(--color-brand-navy)]">
                     {mod.badge}
                   </span>
                 </div>
-                <h2 className="mt-4 text-lg font-extrabold text-[#052e6e]">
+                <h2 className="mt-4 text-lg font-extrabold text-[var(--color-brand-navy)]">
                   {mod.title}
                 </h2>
-                <p className="text-xs font-semibold text-[#0284c7] mt-0.5">
+                <p className="text-xs font-semibold text-[var(--color-brand-blue)] mt-0.5">
                   {mod.subtitle}
                 </p>
                 <p className="mt-3 text-sm text-slate-600 leading-relaxed">

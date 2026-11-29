@@ -1,41 +1,22 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   Search,
   UserPlus,
-  Edit3,
-  Eye,
-  Trash2,
   AlertCircle,
   Users,
-  ChevronLeft,
-  ChevronRight,
   RefreshCw,
   CheckCircle2,
-  AlertTriangle,
 } from "lucide-react";
-import { createPortal } from "react-dom";
 import Button from "../../components/common/Button";
-import PatientAvatar from "../../components/common/PatientAvatar";
 import PatientFormModal from "../../components/doctor/PatientFormModal";
+import PatientsTableSection from "../../components/doctor/patients/PatientsTableSection";
+import DeletePatientConfirmModal from "../../components/doctor/patients/DeletePatientConfirmModal";
 import { usePatients, useDeletePatient } from "../../hooks/usePatients";
 import type {
   PatientDto,
   PatientProfileStatus,
   ClinicalRiskLevel,
 } from "../../types/ecg.types";
-
-const RISK_BADGE: Record<ClinicalRiskLevel, string> = {
-  Critical: "bg-rose-50 text-[#e11d48] border-rose-200",
-  Moderate: "bg-amber-50 text-amber-700 border-amber-200",
-  Normal: "bg-emerald-50 text-emerald-700 border-emerald-200",
-};
-
-const STATUS_BADGE: Record<PatientProfileStatus, string> = {
-  Active: "bg-sky-50 text-[#0284c7] border-sky-200",
-  Incomplete: "bg-amber-50 text-amber-700 border-amber-200",
-  Archived: "bg-slate-100 text-slate-500 border-slate-200",
-};
 
 export default function PatientsPage() {
   const [search, setSearch] = useState("");
@@ -130,7 +111,7 @@ export default function PatientsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#052e6e] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
             Patients Directory
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -161,7 +142,7 @@ export default function PatientsPage() {
               setPage(1);
             }}
             placeholder="Search by name, ID, email, or phone..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100/80 border border-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0284c7]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100/80 border border-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-brand-blue)]"
           />
         </div>
 
@@ -172,7 +153,7 @@ export default function PatientsPage() {
               setStatusFilter(e.target.value as PatientProfileStatus | "All");
               setPage(1);
             }}
-            className="w-full px-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white focus:border-[#0284c7]"
+            className="w-full px-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white focus:border-[var(--color-brand-blue)]"
           >
             <option value="All">Status: All Profiles</option>
             <option value="Active">Active</option>
@@ -188,7 +169,7 @@ export default function PatientsPage() {
               setRiskFilter(e.target.value as ClinicalRiskLevel | "All");
               setPage(1);
             }}
-            className="w-full px-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white focus:border-[#0284c7]"
+            className="w-full px-4 py-2.5 rounded-full bg-slate-100/80 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white focus:border-[var(--color-brand-blue)]"
           >
             <option value="All">Risk: All Levels</option>
             <option value="Critical">Critical Alert</option>
@@ -213,10 +194,10 @@ export default function PatientsPage() {
       {/* Error */}
       {isError && (
         <div className="rounded-3xl bg-white border border-rose-200 p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#e11d48] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[var(--color-brand-pulse)] flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-extrabold text-[#052e6e]">
+          <h3 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
             Unable to Load Patient Records
           </h3>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
@@ -233,10 +214,10 @@ export default function PatientsPage() {
       {/* Empty */}
       {!isLoading && !isError && data && data.items.length === 0 && (
         <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#eef4fb] text-[#0284c7] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center mx-auto">
             <Users className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-extrabold text-[#052e6e]">
+          <h3 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
             No Matching Patients Found
           </h3>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
@@ -263,150 +244,17 @@ export default function PatientsPage() {
         </div>
       )}
 
-      {/* Patients Table with Profile, Edit & Delete */}
       {!isLoading && !isError && data && data.items.length > 0 && (
-        <div className="rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                  <th className="py-3.5 px-5">Patient</th>
-                  <th className="py-3.5 px-4">Demographics</th>
-                  <th className="py-3.5 px-4">Profile Status</th>
-                  <th className="py-3.5 px-4">Latest Triage</th>
-                  <th className="py-3.5 px-4">ECGs</th>
-                  <th className="py-3.5 px-5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {data.items.map((patient: PatientDto) => (
-                  <tr
-                    key={patient.patientId}
-                    className="hover:bg-[#eef4fb]/50 transition-colors"
-                  >
-                    <td className="py-4 px-5">
-                      <div className="flex items-center gap-3">
-                        <PatientAvatar
-                          name={patient.fullName}
-                          gender={patient.gender}
-                          size="sm"
-                        />
-                        <div>
-                          <Link
-                            to={`/doctor/patients/${patient.patientId}`}
-                            className="font-bold text-[#052e6e] hover:text-[#0284c7] transition"
-                          >
-                            {patient.fullName}
-                          </Link>
-                          <div className="text-xs text-slate-400 mt-0.5">
-                            {patient.patientId} • {patient.phoneNumber}
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-
-                    <td className="py-4 px-4 text-slate-600">
-                      <span className="font-semibold text-slate-800">
-                        {patient.age} yrs
-                      </span>{" "}
-                      • {patient.gender}
-                      {patient.bloodType && (
-                        <span className="ml-2 px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold text-[#052e6e]">
-                          {patient.bloodType}
-                        </span>
-                      )}
-                    </td>
-
-                    <td className="py-4 px-4">
-                      <span
-                        className={`inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${
-                          STATUS_BADGE[patient.profileStatus]
-                        }`}
-                      >
-                        {patient.profileStatus}
-                      </span>
-                    </td>
-
-                    <td className="py-4 px-4">
-                      <span
-                        className={`inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${
-                          RISK_BADGE[patient.latestRiskLevel]
-                        }`}
-                      >
-                        {patient.latestRiskLevel}
-                      </span>
-                    </td>
-
-                    <td className="py-4 px-4 font-bold text-[#052e6e]">
-                      {patient.examinationsCount}
-                    </td>
-
-                    <td className="py-4 px-5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <Link
-                          to={`/doctor/patients/${patient.patientId}`}
-                          className="btn-landing-gradient inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Profile
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenEdit(patient)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition cursor-pointer"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingPatient(patient)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-50 text-[#e11d48] border border-rose-200/80 hover:bg-[#e11d48] hover:text-white text-xs font-bold transition cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Pagination */}
-          <div className="px-5 py-4 bg-slate-50/70 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <div>
-              Showing{" "}
-              <strong className="text-[#052e6e]">{data.items.length}</strong> of{" "}
-              <strong className="text-[#052e6e]">{data.totalCount}</strong>{" "}
-              patients {isFetching && "• Updating..."}
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={data.page <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 font-bold text-[#052e6e] disabled:opacity-40 cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-                Prev
-              </button>
-              <span className="font-bold text-[#052e6e] px-2">
-                Page {data.page} of {data.totalPages}
-              </span>
-              <button
-                type="button"
-                disabled={data.page >= data.totalPages}
-                onClick={() => setPage((p) => Math.min(data.totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 font-bold text-[#052e6e] disabled:opacity-40 cursor-pointer"
-              >
-                Next
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
+        <PatientsTableSection
+          items={data.items}
+          totalCount={data.totalCount}
+          page={data.page}
+          totalPages={data.totalPages}
+          isFetching={isFetching}
+          onPageChange={setPage}
+          onEdit={handleOpenEdit}
+          onRequestDelete={setDeletingPatient}
+        />
       )}
 
       <PatientFormModal
@@ -416,69 +264,12 @@ export default function PatientsPage() {
         onSuccessMessage={handleToast}
       />
 
-      {/* نافذة تأكيد حذف المريض بالكامل */}
-      {deletingPatient &&
-        createPortal(
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <div
-              className="fixed inset-0 bg-[#052e6e]/15 backdrop-blur-[3px]"
-              onClick={() => setDeletingPatient(null)}
-            />
-            <div className="relative z-10 w-full max-w-md rounded-3xl bg-white border border-rose-200 p-6 shadow-2xl space-y-4 animate-dash-card">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-rose-50 text-[#e11d48] flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-[#052e6e]">
-                    Delete Patient Record?
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    This action permanently removes the patient and all ECG
-                    studies.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
-                <p className="font-extrabold text-[#052e6e]">
-                  {deletingPatient.fullName} ({deletingPatient.patientId})
-                </p>
-                <p className="text-slate-500">
-                  {deletingPatient.phoneNumber} •{" "}
-                  {deletingPatient.examinationsCount} linked ECG examination(s)
-                </p>
-              </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setDeletingPatient(null)}
-                  disabled={deleteMutation.isPending}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  type="button"
-                  variant="danger"
-                  size="sm"
-                  disabled={deleteMutation.isPending}
-                  onClick={() =>
-                    deleteMutation.mutate(deletingPatient.patientId)
-                  }
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  {deleteMutation.isPending
-                    ? "Deleting..."
-                    : "Confirm Permanent Delete"}
-                </Button>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
+      <DeletePatientConfirmModal
+        patient={deletingPatient}
+        isPending={deleteMutation.isPending}
+        onClose={() => setDeletingPatient(null)}
+        onConfirm={(patientId) => deleteMutation.mutate(patientId)}
+      />
     </div>
   );
 }

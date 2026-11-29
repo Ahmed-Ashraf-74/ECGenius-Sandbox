@@ -25,10 +25,10 @@ export default class GlobalErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-[#eef4fb] flex items-center justify-center p-6">
           <div className="max-w-md w-full rounded-3xl bg-white border border-slate-200 p-8 text-center shadow-lg space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#e11d48] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[var(--color-brand-pulse)] flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-extrabold text-[#052e6e]">
+            <h2 className="text-xl font-extrabold text-[var(--color-brand-navy)]">
               Unexpected Workspace Error
             </h2>
             <p className="text-xs text-slate-500 leading-relaxed">

@@ -25,7 +25,7 @@ const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 function RouteFallback() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-3 border-[#0284c7] border-t-transparent animate-spin" />
+      <div className="w-8 h-8 rounded-full border-3 border-[var(--color-brand-blue)] border-t-transparent animate-spin" />
     </div>
   );
 }

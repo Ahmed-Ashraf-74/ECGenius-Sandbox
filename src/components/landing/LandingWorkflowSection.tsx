@@ -12,10 +12,10 @@ export default function LandingWorkflowSection() {
       <section id="Workflow" className="px-4 sm:px-6 py-8">
         <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-slate-200/80 p-8 sm:p-14 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284c7]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-brand-blue)]">
               End-to-End Clinical Workflow
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#052e6e]">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--color-brand-navy)]">
               From ECG lead to verified recovery plan
             </h2>
             <p className="mt-3 text-sm sm:text-[15px] font-normal text-slate-600 leading-relaxed">
@@ -37,8 +37,8 @@ export default function LandingWorkflowSection() {
                     onClick={() => setActiveStage(idx)}
                     className={`w-full text-left rounded-3xl p-5 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 relative overflow-hidden ${
                       isSelected
-                        ? "bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white border-sky-400/50 shadow-lg"
-                        : "bg-[#eef4fb]/80 text-[#052e6e] border-slate-200/80 hover:bg-sky-50"
+                        ? "bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-lg"
+                        : "bg-[#eef4fb]/80 text-[var(--color-brand-navy)] border-slate-200/80 hover:bg-sky-50"
                     }`}
                   >
                     <div className="relative z-10 flex items-center gap-4">
@@ -46,7 +46,7 @@ export default function LandingWorkflowSection() {
                         className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 font-mono text-xs font-extrabold ${
                           isSelected
                             ? "bg-white/15 backdrop-blur-md text-sky-200"
-                            : "bg-white text-[#0284c7] shadow-2xs"
+                            : "bg-white text-[var(--color-brand-blue)] shadow-2xs"
                         }`}
                       >
                         {item.step}
@@ -74,9 +74,9 @@ export default function LandingWorkflowSection() {
               })}
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-xl">
               <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-sky-300/25 blur-3xl" />
-              <div className="pointer-events-none absolute bottom-10 -left-16 w-60 h-60 rounded-full bg-[#0284c7]/35 blur-3xl" />
+              <div className="pointer-events-none absolute bottom-10 -left-16 w-60 h-60 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
               <div className="pointer-events-none absolute top-1/2 right-8 w-40 h-40 rounded-full bg-rose-500/15 blur-2xl" />
               <div className="absolute inset-0 bg-ecg-grid opacity-[0.06] pointer-events-none" />
 
@@ -130,7 +130,7 @@ export default function LandingWorkflowSection() {
                   <Button
                     variant="secondary"
                     size="md"
-                    className="rounded-full bg-white text-[#052e6e] hover:bg-sky-50 font-bold"
+                    className="rounded-full bg-white text-[var(--color-brand-navy)] hover:bg-sky-50 font-bold"
                   >
                     Launch Clinical Portal
                     <ArrowRight className="w-4 h-4" />

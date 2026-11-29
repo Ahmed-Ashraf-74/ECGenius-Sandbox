@@ -46,7 +46,7 @@ export default function MainLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#eef4fb] text-slate-900 selection:bg-sky-500/20 selection:text-[#052e6e]">
+    <div className="min-h-screen flex flex-col bg-[#eef4fb] text-slate-900 selection:bg-sky-500/20 selection:text-[var(--color-brand-navy)]">
       {/* Framed Luxury Glass Header */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
@@ -56,31 +56,31 @@ export default function MainLayout() {
             <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
               <a
                 href="#overview"
-                className="hover:text-[#052e6e] transition-colors"
+                className="hover:text-[var(--color-brand-navy)] transition-colors"
               >
                 Overview
               </a>
               <a
                 href="#capabilities"
-                className="hover:text-[#052e6e] transition-colors"
+                className="hover:text-[var(--color-brand-navy)] transition-colors"
               >
                 AI Capabilities
               </a>
               <a
                 href="#Workflow"
-                className="hover:text-[#052e6e] transition-colors"
+                className="hover:text-[var(--color-brand-navy)] transition-colors"
               >
                 Workflow
               </a>
               <a
                 href="#xai-compare"
-                className="hover:text-[#052e6e] transition-colors"
+                className="hover:text-[var(--color-brand-navy)] transition-colors"
               >
                 XAI Comparison
               </a>
               <a
                 href="#gateways"
-                className="hover:text-[#052e6e] transition-colors"
+                className="hover:text-[var(--color-brand-navy)] transition-colors"
               >
                 Portals
               </a>
@@ -92,7 +92,7 @@ export default function MainLayout() {
               {/* شارة البروفايل النشط */}
               <Link
                 to={dashboardPath}
-                className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#eef4fb] border border-sky-200/80 hover:border-[#0284c7] transition"
+                className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#eef4fb] border border-sky-200/80 hover:border-[var(--color-brand-blue)] transition"
                 title="Open Your Workspace"
               >
                 <span className="w-7 h-7 rounded-full btn-landing-gradient text-white flex items-center justify-center shrink-0">
@@ -105,10 +105,10 @@ export default function MainLayout() {
                   )}
                 </span>
                 <div className="text-left leading-tight">
-                  <p className="text-xs font-extrabold text-[#052e6e]">
+                  <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
                     {displayName}
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#0284c7]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-brand-blue)]">
                     {session.role} Portal
                   </p>
                 </div>
@@ -129,7 +129,7 @@ export default function MainLayout() {
                 type="button"
                 onClick={handleLogout}
                 title="Sign Out"
-                className="p-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[#e11d48] transition cursor-pointer"
+                className="p-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[var(--color-brand-pulse)] transition cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -138,7 +138,7 @@ export default function MainLayout() {
             <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="text-sm font-semibold text-slate-700 hover:text-[#052e6e] px-3 py-2 transition-colors"
+                className="text-sm font-semibold text-slate-700 hover:text-[var(--color-brand-navy)] px-3 py-2 transition-colors"
               >
                 Sign In
               </Link>

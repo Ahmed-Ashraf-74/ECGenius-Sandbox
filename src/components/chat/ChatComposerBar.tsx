@@ -47,8 +47,8 @@ export default function ChatComposerBar({
     <div className="bg-white border-t border-slate-100">
       {(pendingAttachment || attachedExamId) && (
         <div className="px-6 py-2 bg-[#eef4fb] border-b border-sky-200 flex items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[#052e6e] flex items-center gap-2">
-            <Paperclip className="w-3.5 h-3.5 text-[#0284c7]" />
+          <span className="font-bold text-[var(--color-brand-navy)] flex items-center gap-2">
+            <Paperclip className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
             {pendingAttachment
               ? `${pendingAttachment.fileName} (${pendingAttachment.fileSizeLabel})`
               : `ECG Study: ${attachedExamId.toUpperCase()}`}
@@ -90,7 +90,7 @@ export default function ChatComposerBar({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 hover:text-[#0284c7] flex items-center justify-center transition cursor-pointer shrink-0"
+          className="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer shrink-0"
           title="Attach image, PDF, or WFDB file"
         >
           <Paperclip className="w-4 h-4" />
@@ -101,7 +101,7 @@ export default function ChatComposerBar({
           onClick={onToggleEmoji}
           className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer shrink-0 ${
             emojiOpen
-              ? "bg-[#eef4fb] text-[#0284c7]"
+              ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
               : "hover:bg-slate-100 text-slate-500"
           }`}
           title="Insert emoji"
@@ -110,8 +110,8 @@ export default function ChatComposerBar({
         </button>
 
         {patientExams.length > 0 && (
-          <div className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-100 text-[11px] font-bold text-[#052e6e]">
-            <Activity className="w-3.5 h-3.5 text-[#0284c7]" />
+          <div className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-100 text-[11px] font-bold text-[var(--color-brand-navy)]">
+            <Activity className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
             <select
               value={attachedExamId}
               onChange={(e) => onSelectAttachedExam(e.target.value)}
@@ -133,7 +133,7 @@ export default function ChatComposerBar({
           value={messageText}
           onChange={(e) => onMessageChange(e.target.value)}
           placeholder="Write a clinical message..."
-          className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/90 text-xs font-semibold text-[#052e6e] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+          className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/90 text-xs font-semibold text-[var(--color-brand-navy)] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
         />
 
         <Button

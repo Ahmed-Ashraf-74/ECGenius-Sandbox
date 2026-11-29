@@ -26,13 +26,13 @@ export default function DoctorPickerModal({
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-[#052e6e]/15 backdrop-blur-[3px]"
+        className="fixed inset-0 bg-[var(--color-brand-navy)]/15 backdrop-blur-[3px]"
         onClick={onClose}
       />
       <div className="relative z-10 w-full max-w-xl rounded-3xl bg-white border border-sky-200 p-6 shadow-2xl space-y-4 animate-dash-card max-h-[88vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-extrabold text-[#052e6e]">
+            <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
               Choose Your Cardiologist
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -111,11 +111,11 @@ export default function DoctorPickerModal({
               return (
                 <div
                   key={doc.doctorId}
-                  className="rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0284c7] hover:bg-[#fafcff] transition"
+                  className="rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--color-brand-blue)] hover:bg-[#fafcff] transition"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="text-sm font-extrabold text-[#052e6e]">
+                      <p className="text-sm font-extrabold text-[var(--color-brand-navy)]">
                         {doc.fullName}
                       </p>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-extrabold border border-amber-200/70">
@@ -137,7 +137,7 @@ export default function DoctorPickerModal({
                     <div className="text-left sm:text-right">
                       <span
                         className={`text-sm font-black ${
-                          isFree ? "text-emerald-600" : "text-[#052e6e]"
+                          isFree ? "text-emerald-600" : "text-[var(--color-brand-navy)]"
                         }`}
                       >
                         {isFree ? "FREE" : `${price} EGP`}

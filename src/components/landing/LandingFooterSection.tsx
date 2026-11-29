@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 export default function LandingFooterSection() {
   return (
       <footer className="px-4 sm:px-6 pt-8 pb-12">
-        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-2xl">
+        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-2xl">
           {/* Mesh Light Orbs Matching Auth Card */}
           <div className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-sky-300/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#0284c7]/35 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
           <div className="pointer-events-none absolute top-1/2 right-14 w-44 h-44 rounded-full bg-rose-500/15 blur-3xl" />
 
           <div className="relative z-10 grid md:grid-cols-12 gap-10 pb-10 border-b border-white/15">

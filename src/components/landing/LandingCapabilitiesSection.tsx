@@ -7,9 +7,9 @@ export default function LandingCapabilitiesSection() {
   return (
     <>
       <section className="px-4 sm:px-6 py-6">
-        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-xl">
+        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-xl">
           <div className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-sky-300/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#0284c7]/35 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
           <div className="pointer-events-none absolute top-1/2 right-12 w-48 h-48 rounded-full bg-rose-500/15 blur-3xl" />
           <div className="absolute inset-0 bg-ecg-grid opacity-[0.06] pointer-events-none" />
 
@@ -65,10 +65,10 @@ export default function LandingCapabilitiesSection() {
       <section id="capabilities" className="px-4 sm:px-6 py-12">
         <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-slate-200/80 p-8 sm:p-14 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284c7]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-brand-blue)]">
               Core Capabilities
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#052e6e] tracking-tight">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
               Expert intelligence for every heartbeat
             </h2>
             <p className="mt-3 text-sm sm:text-[15px] font-normal text-slate-600 leading-relaxed">
@@ -92,8 +92,8 @@ export default function LandingCapabilitiesSection() {
                   }}
                   className={`group relative rounded-3xl p-7 cursor-pointer overflow-hidden flex flex-col justify-between border select-none ${
                     isExpanded
-                      ? "lg:flex-[2.6] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white border-sky-400/50 shadow-[0_22px_48px_-12px_rgba(2,132,199,0.38)] lg:-translate-y-1.5"
-                      : "lg:flex-1 bg-gradient-to-b from-[#eef4fb] to-[#e1ecf8] text-[#052e6e] border-slate-200/80 hover:border-sky-300"
+                      ? "lg:flex-[2.6] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-[0_22px_48px_-12px_rgba(2,132,199,0.38)] lg:-translate-y-1.5"
+                      : "lg:flex-1 bg-gradient-to-b from-[#eef4fb] to-[#e1ecf8] text-[var(--color-brand-navy)] border-slate-200/80 hover:border-sky-300"
                   }`}
                 >
                   {/* Mesh Light Orbs Inside Active Card */}

@@ -176,7 +176,7 @@ export default function PatientFormModal({
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-[#052e6e]/15 backdrop-blur-[3px] transition-opacity"
+        className="fixed inset-0 bg-[var(--color-brand-navy)]/15 backdrop-blur-[3px] transition-opacity"
         onClick={onClose}
       />
 
@@ -216,7 +216,7 @@ export default function PatientFormModal({
           className="p-6 space-y-4 max-h-[82vh] overflow-y-auto"
         >
           {serverError && (
-            <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-center gap-2 text-xs font-bold text-[#e11d48]">
+            <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-center gap-2 text-xs font-bold text-[var(--color-brand-pulse)]">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{serverError}</span>
             </div>
@@ -224,7 +224,7 @@ export default function PatientFormModal({
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Full Name *
               </label>
               <input
@@ -234,17 +234,17 @@ export default function PatientFormModal({
                   setFormData({ ...formData, fullName: e.target.value })
                 }
                 placeholder="e.g. Omar Hassan Mahmoud"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
               />
               {fieldErrors.fullName && (
-                <p className="mt-1 text-[11px] font-medium text-[#e11d48]">
+                <p className="mt-1 text-[11px] font-medium text-[var(--color-brand-pulse)]">
                   {fieldErrors.fullName}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Email Address (Unique) *
               </label>
               <input
@@ -254,17 +254,17 @@ export default function PatientFormModal({
                   setFormData({ ...formData, email: e.target.value })
                 }
                 placeholder="patient@example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
               />
               {fieldErrors.email && (
-                <p className="mt-1 text-[11px] font-medium text-[#e11d48]">
+                <p className="mt-1 text-[11px] font-medium text-[var(--color-brand-pulse)]">
                   {fieldErrors.email}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Phone Number ({selectedCountryObj.dialCode}) *
               </label>
               <input
@@ -274,17 +274,17 @@ export default function PatientFormModal({
                   setFormData({ ...formData, phoneNumber: e.target.value })
                 }
                 placeholder={`${selectedCountryObj.dialCode} 100 000 0000`}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
               />
               {fieldErrors.phoneNumber && (
-                <p className="mt-1 text-[11px] font-medium text-[#e11d48]">
+                <p className="mt-1 text-[11px] font-medium text-[var(--color-brand-pulse)]">
                   {fieldErrors.phoneNumber}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Date of Birth *
               </label>
               <input
@@ -293,17 +293,17 @@ export default function PatientFormModal({
                 onChange={(e) =>
                   setFormData({ ...formData, dateOfBirth: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
               />
               {fieldErrors.dateOfBirth && (
-                <p className="mt-1 text-[11px] font-medium text-[#e11d48]">
+                <p className="mt-1 text-[11px] font-medium text-[var(--color-brand-pulse)]">
                   {fieldErrors.dateOfBirth}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Gender *
               </label>
               <select
@@ -323,7 +323,7 @@ export default function PatientFormModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Blood Type
               </label>
               <select
@@ -346,7 +346,7 @@ export default function PatientFormModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Country *
               </label>
               <select
@@ -363,7 +363,7 @@ export default function PatientFormModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Governorate / State *
               </label>
               <select
@@ -380,7 +380,7 @@ export default function PatientFormModal({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#052e6e] mb-1">
+              <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1">
                 Detailed Street / District Address
               </label>
               <input
@@ -388,7 +388,7 @@ export default function PatientFormModal({
                 value={streetDetail}
                 onChange={(e) => setStreetDetail(e.target.value)}
                 placeholder="Building, Street Name, District / Neighborhood..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
               />
             </div>
           </div>

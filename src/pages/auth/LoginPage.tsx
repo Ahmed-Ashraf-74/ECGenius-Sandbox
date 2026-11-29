@@ -194,13 +194,13 @@ export default function LoginPage() {
                 alt="ECGenius"
                 className="w-7 h-7 object-contain"
               />
-              <span className="text-lg font-black tracking-tight text-[#052e6e]">
-                ECG<span className="text-[#0284c7]">enius</span>
+              <span className="text-lg font-black tracking-tight text-[var(--color-brand-navy)]">
+                ECG<span className="text-[var(--color-brand-blue)]">enius</span>
               </span>
             </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#052e6e] bg-[#eef4fb] px-3.5 py-1.5 rounded-full"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-brand-navy)] bg-[#eef4fb] px-3.5 py-1.5 rounded-full"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Home

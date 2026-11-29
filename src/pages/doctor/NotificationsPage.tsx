@@ -20,7 +20,7 @@ function getCategoryStyle(category: ClinicalNotificationDto["category"]) {
     case "Critical Alert":
       return {
         icon: AlertTriangle,
-        accent: "bg-rose-50 text-[#e11d48]",
+        accent: "bg-rose-50 text-[var(--color-brand-pulse)]",
       };
     case "Report Finalized":
       return {
@@ -35,7 +35,7 @@ function getCategoryStyle(category: ClinicalNotificationDto["category"]) {
     default:
       return {
         icon: Activity,
-        accent: "bg-sky-50 text-[#0284c7]",
+        accent: "bg-sky-50 text-[var(--color-brand-blue)]",
       };
   }
 }
@@ -50,7 +50,7 @@ export default function NotificationsPage() {
     <div className="space-y-4 max-w-4xl mx-auto animate-dash-card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-[#052e6e]">
+          <h2 className="text-xl font-extrabold text-[var(--color-brand-navy)]">
             Clinical Notifications & Activity Feed
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -80,7 +80,7 @@ export default function NotificationsPage() {
       ) : alerts.length === 0 ? (
         <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-2">
           <Bell className="w-8 h-8 text-slate-400 mx-auto" />
-          <p className="text-sm font-extrabold text-[#052e6e]">
+          <p className="text-sm font-extrabold text-[var(--color-brand-navy)]">
             No Notifications Yet
           </p>
         </div>
@@ -112,19 +112,19 @@ export default function NotificationsPage() {
                       {item.category}
                     </span>
                     {!item.read && (
-                      <span className="px-2 py-0.5 rounded-full bg-sky-50 text-[#0284c7] text-[10px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-full bg-sky-50 text-[var(--color-brand-blue)] text-[10px] font-extrabold">
                         New
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-extrabold text-[#052e6e] group-hover:text-[#0284c7] transition">
+                  <p className="text-sm font-extrabold text-[var(--color-brand-navy)] group-hover:text-[var(--color-brand-blue)] transition">
                     {item.title}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-400 shrink-0">
                 <span>{formatRelativeTime(item.createdAt)}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#0284c7]" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--color-brand-blue)]" />
               </div>
             </Link>
           );

@@ -205,7 +205,7 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="absolute top-5 right-4 p-2 rounded-xl bg-slate-100 text-[#052e6e]"
+                className="absolute top-5 right-4 p-2 rounded-xl bg-slate-100 text-[var(--color-brand-navy)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -233,12 +233,12 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-[#052e6e]"
+                className="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-[var(--color-brand-navy)]"
               >
                 <Menu className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-lg sm:text-xl font-extrabold text-[#052e6e] tracking-tight">
+                <h1 className="text-lg sm:text-xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
                   {currentHeading}
                 </h1>
               </div>
@@ -248,12 +248,12 @@ export default function DashboardLayout() {
               <div className="flex items-center gap-2.5">
                 <Link
                   to="/doctor/consultations"
-                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[#052e6e] hover:border-sky-300 transition shadow-2xs"
+                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
                   title="Consultations"
                 >
                   <MessageSquareHeart className="w-4 h-4" />
                   {doctorUnreadChatCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--color-brand-pulse)] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">
                       {doctorUnreadChatCount}
                     </span>
                   )}
@@ -261,12 +261,12 @@ export default function DashboardLayout() {
 
                 <Link
                   to="/doctor/notifications"
-                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[#052e6e] hover:border-sky-300 transition shadow-2xs"
+                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
                   title="Notifications"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadNotifCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#e11d48] ring-2 ring-white" />
+                    <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--color-brand-pulse)] ring-2 ring-white" />
                   )}
                 </Link>
 
@@ -287,7 +287,7 @@ export default function DashboardLayout() {
                   <MessageSquareHeart className="w-3.5 h-3.5 text-sky-200" />
                   <span>Consult Cardiologist</span>
                   {patientUnreadChatCount > 0 && (
-                    <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold">
+                    <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[var(--color-brand-pulse)] text-white text-[10px] font-extrabold">
                       {patientUnreadChatCount} new
                     </span>
                   )}

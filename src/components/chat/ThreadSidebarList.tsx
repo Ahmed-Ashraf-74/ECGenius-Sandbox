@@ -42,7 +42,7 @@ export default function ThreadSidebarList({
     <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-100 flex flex-col bg-white">
       <div className="p-5 pb-3 space-y-3.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-[#052e6e] tracking-tight">
+          <h2 className="text-lg font-extrabold text-[var(--color-brand-navy)] tracking-tight">
             Messages
           </h2>
           <button
@@ -50,7 +50,7 @@ export default function ThreadSidebarList({
             onClick={onToggleSearch}
             className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
               searchOpen
-                ? "bg-[#eef4fb] text-[#0284c7]"
+                ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
                 : "hover:bg-slate-100 text-slate-500"
             }`}
             title="Search conversations"
@@ -68,7 +68,7 @@ export default function ThreadSidebarList({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search by name or message..."
               autoFocus
-              className="w-full pl-9 pr-8 py-2 rounded-full bg-slate-100/90 text-xs font-semibold text-[#052e6e] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[#0284c7]"
+              className="w-full pl-9 pr-8 py-2 rounded-full bg-slate-100/90 text-xs font-semibold text-[var(--color-brand-navy)] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
             />
             {search && (
               <button
@@ -97,8 +97,8 @@ export default function ThreadSidebarList({
               onClick={() => onFilterTabChange(tab.id)}
               className={`pb-2.5 border-b-2 whitespace-nowrap transition cursor-pointer ${
                 filterTab === tab.id
-                  ? "border-[#0284c7] text-[#0284c7]"
-                  : "border-transparent text-slate-400 hover:text-[#052e6e]"
+                  ? "border-[var(--color-brand-blue)] text-[var(--color-brand-blue)]"
+                  : "border-transparent text-slate-400 hover:text-[var(--color-brand-navy)]"
               }`}
             >
               {tab.label}
@@ -173,7 +173,7 @@ export default function ThreadSidebarList({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-extrabold text-[#052e6e] truncate">
+                      <p className="text-xs font-extrabold text-[var(--color-brand-navy)] truncate">
                         {displayName}
                       </p>
                       <span
@@ -189,7 +189,7 @@ export default function ThreadSidebarList({
                     <p
                       className={`text-[11px] truncate mt-0.5 ${
                         myUnread > 0
-                          ? "font-bold text-[#052e6e]"
+                          ? "font-bold text-[var(--color-brand-navy)]"
                           : "text-slate-500"
                       }`}
                     >
@@ -228,7 +228,7 @@ export default function ThreadSidebarList({
                   {!t.isPaid ? (
                     <Lock className="w-3.5 h-3.5 text-amber-600" />
                   ) : myUnread > 0 ? (
-                    <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold flex items-center justify-center">
+                    <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--color-brand-pulse)] text-white text-[10px] font-extrabold flex items-center justify-center">
                       {myUnread}
                     </span>
                   ) : null}

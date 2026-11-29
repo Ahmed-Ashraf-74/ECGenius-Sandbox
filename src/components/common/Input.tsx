@@ -33,7 +33,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               ${
                 error
                   ? "border-rose-500 focus:ring-2 focus:ring-rose-500/20"
-                  : "border-slate-300 focus:border-[#0284c7] focus:ring-2 focus:ring-sky-500/20"
+                  : "border-slate-300 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-sky-500/20"
               }
               ${className}`}
             {...props}

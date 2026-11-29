@@ -80,7 +80,7 @@ export default function PrintableClinicalReport({
   };
 
   const reportCardContent = (
-    <div className="rounded-3xl bg-gradient-to-b from-[#f4f8ff] via-white to-[#f8fbff] border border-sky-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="rounded-3xl bg-gradient-to-b from-[#f4f8ff] via-white to-[var(--color-surface)] border border-sky-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       {/* Official Branded Header */}
       <div className="rounded-2xl btn-landing-gradient p-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -114,9 +114,9 @@ export default function PrintableClinicalReport({
               variant="secondary"
               size="sm"
               onClick={handleSavePdf}
-              className="no-print bg-white text-[#052e6e] hover:bg-sky-50"
+              className="no-print bg-white text-[var(--color-brand-navy)] hover:bg-sky-50"
             >
-              <Printer className="w-3.5 h-3.5 text-[#0284c7]" />
+              <Printer className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
               Save / Print PDF ({exam.patientName.split(" ")[0]})
             </Button>
           )}
@@ -126,10 +126,10 @@ export default function PrintableClinicalReport({
       {/* Patient & Study Form Grid */}
       <div className="grid sm:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-[#eef4fb]/80 border border-sky-200/70 text-xs">
         <div className="space-y-1">
-          <span className="text-[#0284c7] font-bold flex items-center gap-1">
+          <span className="text-[var(--color-brand-blue)] font-bold flex items-center gap-1">
             <User className="w-3.5 h-3.5" /> Patient Name & ID
           </span>
-          <p className="font-extrabold text-[#052e6e] text-sm">
+          <p className="font-extrabold text-[var(--color-brand-navy)] text-sm">
             {exam.patientName}
           </p>
           <p className="text-slate-600">
@@ -138,10 +138,10 @@ export default function PrintableClinicalReport({
         </div>
 
         <div className="space-y-1">
-          <span className="text-[#0284c7] font-bold flex items-center gap-1">
+          <span className="text-[var(--color-brand-blue)] font-bold flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" /> Examination Date & Time
           </span>
-          <p className="font-extrabold text-[#052e6e] text-sm">
+          <p className="font-extrabold text-[var(--color-brand-navy)] text-sm">
             {formatClinicalDate(exam.performedAt)}
           </p>
           <p className="text-slate-600 flex items-center gap-1">
@@ -152,10 +152,10 @@ export default function PrintableClinicalReport({
         </div>
 
         <div className="space-y-1">
-          <span className="text-[#e11d48] font-bold flex items-center gap-1">
+          <span className="text-[var(--color-brand-pulse)] font-bold flex items-center gap-1">
             <Activity className="w-3.5 h-3.5" /> ECG Telemetry Metrics
           </span>
-          <p className="font-extrabold text-[#052e6e] text-sm">
+          <p className="font-extrabold text-[var(--color-brand-navy)] text-sm">
             HR: {formatClinicalMetric(exam.aiAnalysis?.measurements.heartRateBpm, "bpm", "N/A")} • QTc:{" "}{formatClinicalMetric(exam.aiAnalysis?.measurements.qtcMs, "ms", "N/A")}
           </p>
           <p className="text-slate-600">
@@ -167,11 +167,11 @@ export default function PrintableClinicalReport({
       {/* Annotated Abnormal ECG Waveforms & XAI Explanation */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e] flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4 text-[#e11d48]" />
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)] flex items-center gap-1.5">
+            <AlertTriangle className="w-4 h-4 text-[var(--color-brand-pulse)]" />
             Flagged ECG Waveforms & XAI Saliency Annotation
           </h4>
-          <span className="text-[11px] font-bold text-[#0284c7]">
+          <span className="text-[11px] font-bold text-[var(--color-brand-blue)]">
             AI Confidence: {exam.aiAnalysis?.confidenceScore ?? 94.8}%
           </span>
         </div>
@@ -190,12 +190,12 @@ export default function PrintableClinicalReport({
                 className="rounded-2xl bg-white border border-sky-200/80 p-3.5 space-y-2.5 shadow-2xs"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-black text-[#052e6e]">Lead {lead}</span>
+                  <span className="font-black text-[var(--color-brand-navy)]">Lead {lead}</span>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                       isCriticalWave
-                        ? "bg-rose-50 text-[#e11d48] border border-rose-200"
-                        : "bg-sky-50 text-[#0284c7] border border-sky-200"
+                        ? "bg-rose-50 text-[var(--color-brand-pulse)] border border-rose-200"
+                        : "bg-sky-50 text-[var(--color-brand-blue)] border border-sky-200"
                     }`}
                   >
                     XAI Focus: {Math.round(score * 100)}%
@@ -255,7 +255,7 @@ export default function PrintableClinicalReport({
       {/* Written Clinical Report Body */}
       <div className="space-y-4">
         <div>
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e] mb-1.5">
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)] mb-1.5">
             Diagnostic Findings & Rhythm Interpretation
           </h4>
           <div className="p-4 rounded-2xl bg-white border border-sky-100 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-2xs">
@@ -265,10 +265,10 @@ export default function PrintableClinicalReport({
 
         {notes && (
           <div>
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e] mb-1.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)] mb-1.5">
               Physician Clinical Notes & Follow-Up Plan
             </h4>
-            <div className="p-4 rounded-2xl bg-[#eef4fb]/70 border border-sky-200/80 text-sm text-[#052e6e] leading-relaxed whitespace-pre-line">
+            <div className="p-4 rounded-2xl bg-[#eef4fb]/70 border border-sky-200/80 text-sm text-[var(--color-brand-navy)] leading-relaxed whitespace-pre-line">
               {notes}
             </div>
           </div>
@@ -278,11 +278,11 @@ export default function PrintableClinicalReport({
       {/* Official Signature Footer — Strictly rendered only when Finalized */}
       <div className="pt-4 border-t border-sky-200/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
         {exam.report?.status === "Finalized" ? (
-          <div className="flex items-center gap-2 font-extrabold text-[#052e6e]">
+          <div className="flex items-center gap-2 font-extrabold text-[var(--color-brand-navy)]">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>
               Signed &amp; Verified by{" "}
-              {exam.report.signedByDoctorName || "Attending Cardiologist"}
+              {exam.report.signedByDoctorName }
             </span>
           </div>
         ) : (
@@ -293,7 +293,7 @@ export default function PrintableClinicalReport({
             </span>
           </div>
         )}
-        <span className="font-semibold text-[#0284c7]">
+        <span className="font-semibold text-[var(--color-brand-blue)]">
           ECGenius 12-Lead XAI Report
         </span>
       </div>

@@ -32,7 +32,7 @@ export default function Table<T>({
     <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="bg-[#eef4fb] border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-[#052e6e]">
+          <tr className="bg-[#eef4fb] border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-[var(--color-brand-navy)]">
             {columns.map((col) => (
               <th
                 key={col.key}

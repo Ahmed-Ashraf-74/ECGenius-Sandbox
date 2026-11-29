@@ -49,7 +49,7 @@ export default function AcquisitionSourceSelector({
       className="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="text-xs font-extrabold uppercase tracking-wider text-[#052e6e]">
+        <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)]">
           Step 2 • Choose ECG Acquisition Method
         </label>
 
@@ -60,7 +60,7 @@ export default function AcquisitionSourceSelector({
             className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               mode === "image"
                 ? "btn-landing-gradient text-white shadow-xs"
-                : "text-slate-600 hover:text-[#052e6e]"
+                : "text-slate-600 hover:text-[var(--color-brand-navy)]"
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -72,7 +72,7 @@ export default function AcquisitionSourceSelector({
             className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               mode === "device"
                 ? "btn-landing-gradient text-white shadow-xs"
-                : "text-slate-600 hover:text-[#052e6e]"
+                : "text-slate-600 hover:text-[var(--color-brand-navy)]"
             }`}
           >
             <Radio className="w-3.5 h-3.5" />
@@ -84,7 +84,7 @@ export default function AcquisitionSourceSelector({
             className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               mode === "file"
                 ? "btn-landing-gradient text-white shadow-xs"
-                : "text-slate-600 hover:text-[#052e6e]"
+                : "text-slate-600 hover:text-[var(--color-brand-navy)]"
             }`}
           >
             <UploadCloud className="w-3.5 h-3.5" />
@@ -98,10 +98,10 @@ export default function AcquisitionSourceSelector({
           <label
             className={`${
               imagePreviewUrl ? "md:col-span-7" : "md:col-span-12"
-            } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[#f8fbff] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center`}
+            } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center`}
           >
-            <ImageIcon className="w-9 h-9 text-[#0284c7] mb-2" />
-            <span className="text-sm font-extrabold text-[#052e6e]">
+            <ImageIcon className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
+            <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
               {uploadedName || "Upload 12-Lead ECG Image (PNG, JPG, WEBP)"}
             </span>
             <span className="text-xs text-slate-400 mt-1">
@@ -130,7 +130,7 @@ export default function AcquisitionSourceSelector({
       {mode === "device" && (
         <div className="grid md:grid-cols-2 gap-4 items-center">
           <div>
-            <label className="block text-xs font-bold text-[#052e6e] mb-1.5">
+            <label className="block text-xs font-bold text-[var(--color-brand-navy)] mb-1.5">
               Connected 12-Lead ECG Hardware Unit
             </label>
             <select
@@ -144,9 +144,9 @@ export default function AcquisitionSourceSelector({
             </select>
           </div>
           <div className="rounded-2xl bg-[#eef4fb] border border-sky-200 p-4 flex items-center gap-3">
-            <Cpu className="w-6 h-6 text-[#0284c7] shrink-0" />
+            <Cpu className="w-6 h-6 text-[var(--color-brand-blue)] shrink-0" />
             <div className="text-xs">
-              <p className="font-extrabold text-[#052e6e]">
+              <p className="font-extrabold text-[var(--color-brand-navy)]">
                 12/12 Electrodes Calibrated at 500Hz
               </p>
               <p className="text-slate-500 mt-0.5">
@@ -158,9 +158,9 @@ export default function AcquisitionSourceSelector({
       )}
 
       {mode === "file" && (
-        <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[#f8fbff] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center">
-          <UploadCloud className="w-9 h-9 text-[#0284c7] mb-2" />
-          <span className="text-sm font-extrabold text-[#052e6e]">
+        <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center">
+          <UploadCloud className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
+          <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
             {uploadedName || "Select WFDB (.dat/.hea) or Raw CSV Signal File"}
           </span>
           <span className="text-xs text-slate-400 mt-1">
@@ -178,7 +178,7 @@ export default function AcquisitionSourceSelector({
       <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-slate-500">
           Target Patient:{" "}
-          <strong className="text-[#052e6e]">
+          <strong className="text-[var(--color-brand-navy)]">
             {activePatient?.fullName || "Please select a patient above"}
           </strong>
         </span>

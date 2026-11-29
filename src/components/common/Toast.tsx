@@ -30,11 +30,11 @@ export default function Toast({
       icon: CheckCircle2,
     },
     error: {
-      box: "bg-rose-50 border-rose-200 text-[#e11d48]",
+      box: "bg-rose-50 border-rose-200 text-[var(--color-brand-pulse)]",
       icon: AlertCircle,
     },
     info: {
-      box: "bg-white border-sky-200 text-[#052e6e]",
+      box: "bg-white border-sky-200 text-[var(--color-brand-navy)]",
       icon: Info,
     },
   };

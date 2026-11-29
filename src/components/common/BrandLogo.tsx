@@ -38,10 +38,10 @@ export default function BrandLogo({
         <div
           className={`font-extrabold tracking-tight leading-none ${textSizes[size]}`}
         >
-          <span className={darkText ? "text-white" : "text-[#052e6e]"}>
+          <span className={darkText ? "text-white" : "text-[var(--color-brand-navy)]"}>
             ECG
           </span>
-          <span className="bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[var(--color-brand-blue)] to-[var(--color-brand-cyan)] bg-clip-text text-transparent">
             enius
           </span>
         </div>

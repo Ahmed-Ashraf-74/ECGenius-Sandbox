@@ -50,19 +50,19 @@ export default function ProtectedRoute({
     return (
       <div className="min-h-screen bg-[#eef4fb] flex items-center justify-center p-6">
         <div className="max-w-md w-full rounded-[2rem] bg-white border border-slate-200/80 shadow-xl p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-[#e11d48] flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-[var(--color-brand-pulse)] flex items-center justify-center mx-auto">
             <ShieldAlert className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <span className="inline-block px-3 py-1 rounded-full bg-rose-50 text-[#e11d48] text-xs font-bold uppercase tracking-wider">
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-50 text-[var(--color-brand-pulse)] text-xs font-bold uppercase tracking-wider">
               403 • Unauthorized Access
             </span>
-            <h1 className="text-2xl font-extrabold text-[#052e6e]">
+            <h1 className="text-2xl font-extrabold text-[var(--color-brand-navy)]">
               Access Restricted
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
               You are signed in as{" "}
-              <strong className="capitalize text-[#052e6e]">
+              <strong className="capitalize text-[var(--color-brand-navy)]">
                 {session.role}
               </strong>
               , which does not have permission to view this clinical workspace.
