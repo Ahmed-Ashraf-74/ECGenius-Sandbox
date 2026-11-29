@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @theme {
   /* ECGenius Brand Colors */
   --color-brand-navy: #052e6e;
@@ -338,7 +338,6 @@ a.btn-primary-gradient:hover {
     display: none !important;
   }
 }
-
 
 @theme {
   --color-brand: #052e6e;
