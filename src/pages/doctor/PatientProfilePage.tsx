@@ -79,6 +79,7 @@ export default function PatientProfilePage() {
         },
         {
           onSuccess: () => {
+            void refetch();
             setToastMsg("Draft report converted to Signed & Approved!");
             setTimeout(() => setToastMsg(null), 4000);
           },

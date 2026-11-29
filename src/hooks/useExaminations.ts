@@ -1,4 +1,4 @@
-﻿import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { clinicalRepository } from "../services/repositories/clinicalRepository";
 import { queryKeys } from "../lib/queryKeys";
 
@@ -26,6 +26,7 @@ export function useCreateExamination() {
       qc.invalidateQueries({
         queryKey: queryKeys.patients.detail(vars.patientId),
       });
+      qc.invalidateQueries({ queryKey: queryKeys.patients.all });
       qc.invalidateQueries({ queryKey: queryKeys.notifications.all });
     },
   });
