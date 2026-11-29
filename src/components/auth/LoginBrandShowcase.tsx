@@ -1,0 +1,95 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import type { RoleTheme } from "./loginRoleThemes";
+
+interface LoginBrandShowcaseProps {
+  current: RoleTheme;
+  activeStep: number;
+  setActiveStep: (idx: number) => void;
+}
+
+export default function LoginBrandShowcase({
+  current,
+  activeStep,
+  setActiveStep,
+}: LoginBrandShowcaseProps) {
+  return (
+        <div className="hidden lg:flex lg:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[#052e6e] to-[#0284c7] animate-gradient-shift text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden min-h-[500px]">
+          <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-sky-300/30 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-[#0284c7]/40 blur-3xl" />
+          <div className="pointer-events-none absolute top-1/2 right-6 w-40 h-40 rounded-full bg-rose-500/20 blur-2xl" />
+
+          {/* Top Brand Mark */}
+          <div className="relative z-10 flex items-center justify-between">
+            <Link to="/" className="inline-flex items-center gap-2.5 group">
+              <img
+                src="/images/glass-heart.png"
+                alt="ECGenius"
+                className="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+              <span className="text-lg font-black tracking-tight text-white">
+                ECG<span className="text-sky-300">enius</span>
+              </span>
+            </Link>
+
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-100/90 hover:text-white bg-white/10 hover:bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full transition-all"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Home
+            </Link>
+          </div>
+
+          {/* Center Headline & Subtext */}
+          <div className="relative z-10 my-10">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-medium text-sky-100 border border-white/15">
+              {current.pillText}
+            </span>
+
+            <h1 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.12]">
+              {current.headline}
+            </h1>
+            <p className="mt-3 text-sm font-normal text-sky-100/85 leading-relaxed max-w-sm">
+              {current.subtext}
+            </p>
+          </div>
+
+          {/* Bottom 3 Auto-Cycling Numbered Glass Cards (1700ms) */}
+          <div className="relative z-10 grid grid-cols-3 gap-2.5">
+            {current.steps.map((step, idx) => {
+              const isActive = activeStep === idx;
+              return (
+                <button
+                  key={step.num}
+                  type="button"
+                  onClick={() => setActiveStep(idx)}
+                  className={`text-left rounded-2xl p-3.5 flex flex-col justify-between min-h-[112px] transition-all duration-500 cursor-pointer ${
+                    isActive
+                      ? "bg-white text-[#052e6e] shadow-lg -translate-y-1"
+                      : "bg-white/12 backdrop-blur-md text-white border border-white/15 hover:bg-white/18"
+                  }`}
+                >
+                  <span
+                    className={`w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center transition-colors duration-500 ${
+                      isActive
+                        ? "bg-[#052e6e] text-white"
+                        : "bg-white/20 text-sky-100"
+                    }`}
+                  >
+                    {step.num}
+                  </span>
+                  <p
+                    className={`text-[11px] sm:text-xs font-semibold leading-snug mt-3 transition-colors duration-500 ${
+                      isActive ? "text-[#052e6e]" : "text-sky-100/90"
+                    }`}
+                  >
+                    {step.title}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+  );
+}
