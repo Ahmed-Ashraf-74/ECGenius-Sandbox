@@ -1,4 +1,4 @@
-﻿import type { FormEvent } from "react";
+import type { FormEvent } from "react";
 import { Stethoscope } from "lucide-react";
 import Button from "../common/Button";
 import type { DoctorReviewDecision } from "../../types/ecg.types";

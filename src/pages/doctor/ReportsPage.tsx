@@ -165,7 +165,7 @@ export default function ReportsPage() {
                       {activeExam.report?.reportTitle ||
                         activeExam.examinationId.toUpperCase()}
                     </strong>
-                    <span className="px-2 py-0.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-blue)] font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)] font-bold text-[11px]">
                       {activeExam.patientName}
                     </span>
                   </div>

@@ -1,4 +1,4 @@
-﻿export const queryKeys = {
+export const queryKeys = {
   patients: {
     all: ["patients"] as const,
     list: (params: Record<string, unknown>) => ["patients", "list", params] as const,

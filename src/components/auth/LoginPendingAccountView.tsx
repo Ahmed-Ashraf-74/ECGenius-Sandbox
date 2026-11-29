@@ -24,7 +24,7 @@ export default function LoginPendingAccountView({
                   is currently under review by an Administrator. You will be
                   notified once your medical license is verified.
                 </p>
-                <div className="rounded-xl bg-[#eef4fb] p-3 text-xs font-normal text-[var(--color-brand-navy)] flex items-center justify-center gap-2">
+                <div className="rounded-xl bg-[var(--color-brand-tint)] p-3 text-xs font-normal text-[var(--color-brand-navy)] flex items-center justify-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[var(--color-brand-blue)]" />
                   <span>Estimated verification window: under 24 hours</span>
                 </div>

@@ -1,4 +1,4 @@
-﻿import type { FormEvent, RefObject } from "react";
+import type { FormEvent, RefObject } from "react";
 import {
   Cpu,
   Image as ImageIcon,
@@ -98,7 +98,7 @@ export default function AcquisitionSourceSelector({
           <label
             className={`${
               imagePreviewUrl ? "md:col-span-7" : "md:col-span-12"
-            } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center`}
+            } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center`}
           >
             <ImageIcon className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
             <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
@@ -143,7 +143,7 @@ export default function AcquisitionSourceSelector({
               <option>ECG-500HZ-07 (ICU Telemetry Station • Online)</option>
             </select>
           </div>
-          <div className="rounded-2xl bg-[#eef4fb] border border-sky-200 p-4 flex items-center gap-3">
+          <div className="rounded-2xl bg-[var(--color-brand-tint)] border border-sky-200 p-4 flex items-center gap-3">
             <Cpu className="w-6 h-6 text-[var(--color-brand-blue)] shrink-0" />
             <div className="text-xs">
               <p className="font-extrabold text-[var(--color-brand-navy)]">
@@ -158,7 +158,7 @@ export default function AcquisitionSourceSelector({
       )}
 
       {mode === "file" && (
-        <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[#eef4fb] transition p-6 cursor-pointer text-center">
+        <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center">
           <UploadCloud className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
           <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
             {uploadedName || "Select WFDB (.dat/.hea) or Raw CSV Signal File"}

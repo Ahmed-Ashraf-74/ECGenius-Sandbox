@@ -1,4 +1,4 @@
-﻿import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { clinicalRepository } from "../services/repositories/clinicalRepository";
 import { queryKeys } from "../lib/queryKeys";
 

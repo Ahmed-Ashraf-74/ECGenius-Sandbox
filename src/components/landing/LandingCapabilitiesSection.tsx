@@ -93,7 +93,7 @@ export default function LandingCapabilitiesSection() {
                   className={`group relative rounded-3xl p-7 cursor-pointer overflow-hidden flex flex-col justify-between border select-none ${
                     isExpanded
                       ? "lg:flex-[2.6] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-[0_22px_48px_-12px_rgba(2,132,199,0.38)] lg:-translate-y-1.5"
-                      : "lg:flex-1 bg-gradient-to-b from-[#eef4fb] to-[#e1ecf8] text-[var(--color-brand-navy)] border-slate-200/80 hover:border-sky-300"
+                      : "lg:flex-1 bg-gradient-to-b from-[var(--color-brand-tint)] to-[#e1ecf8] text-[var(--color-brand-navy)] border-slate-200/80 hover:border-sky-300"
                   }`}
                 >
                   {/* Mesh Light Orbs Inside Active Card */}

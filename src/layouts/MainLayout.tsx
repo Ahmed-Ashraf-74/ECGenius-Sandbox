@@ -46,7 +46,7 @@ export default function MainLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#eef4fb] text-slate-900 selection:bg-sky-500/20 selection:text-[var(--color-brand-navy)]">
+    <div className="min-h-screen flex flex-col bg-[var(--color-brand-tint)] text-slate-900 selection:bg-sky-500/20 selection:text-[var(--color-brand-navy)]">
       {/* Framed Luxury Glass Header */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
@@ -92,7 +92,7 @@ export default function MainLayout() {
               {/* شارة البروفايل النشط */}
               <Link
                 to={dashboardPath}
-                className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#eef4fb] border border-sky-200/80 hover:border-[var(--color-brand-blue)] transition"
+                className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--color-brand-tint)] border border-sky-200/80 hover:border-[var(--color-brand-blue)] transition"
                 title="Open Your Workspace"
               >
                 <span className="w-7 h-7 rounded-full btn-landing-gradient text-white flex items-center justify-center shrink-0">

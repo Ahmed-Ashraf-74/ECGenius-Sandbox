@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
-import { clinicalRepository } from "../services/repositories/clinicalRepository";
+import { describe, it, expect, vi } from "vitest";
+
+vi.stubEnv("VITE_USE_MOCK_API", "true");
+const { clinicalRepository } = await import("../services/repositories/clinicalRepository");
 
 describe("Repository Layer: Active clinicalRepository", () => {
   it("retrieves paginated patients and clinical examinations", async () => {

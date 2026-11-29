@@ -143,7 +143,7 @@ export default function PatientSelectionStep({
                         onClick={() => onSelectPatient(p)}
                         className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl text-left transition cursor-pointer ${
                           isSelected
-                            ? "bg-[#eef4fb] border border-[var(--color-brand-blue)]"
+                            ? "bg-[var(--color-brand-tint)] border border-[var(--color-brand-blue)]"
                             : "hover:bg-slate-50 border border-transparent"
                         }`}
                       >

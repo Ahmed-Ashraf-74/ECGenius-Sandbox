@@ -124,7 +124,7 @@ export default function PrintableClinicalReport({
       </div>
 
       {/* Patient & Study Form Grid */}
-      <div className="grid sm:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-[#eef4fb]/80 border border-sky-200/70 text-xs">
+      <div className="grid sm:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-[var(--color-brand-tint)]/80 border border-sky-200/70 text-xs">
         <div className="space-y-1">
           <span className="text-[var(--color-brand-blue)] font-bold flex items-center gap-1">
             <User className="w-3.5 h-3.5" /> Patient Name & ID
@@ -268,7 +268,7 @@ export default function PrintableClinicalReport({
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)] mb-1.5">
               Physician Clinical Notes & Follow-Up Plan
             </h4>
-            <div className="p-4 rounded-2xl bg-[#eef4fb]/70 border border-sky-200/80 text-sm text-[var(--color-brand-navy)] leading-relaxed whitespace-pre-line">
+            <div className="p-4 rounded-2xl bg-[var(--color-brand-tint)]/70 border border-sky-200/80 text-sm text-[var(--color-brand-navy)] leading-relaxed whitespace-pre-line">
               {notes}
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function PrintableClinicalReport({
 
       {/* Official Signature Footer — Strictly rendered only when Finalized */}
       <div className="pt-4 border-t border-sky-200/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-        {exam.report?.status === "Finalized" ? (
+        {exam.report?.status === "Finalized" && Boolean(exam.report?.signedByDoctorName?.trim()) ? (
           <div className="flex items-center gap-2 font-extrabold text-[var(--color-brand-navy)]">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>

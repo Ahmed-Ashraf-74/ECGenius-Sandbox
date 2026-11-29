@@ -1,4 +1,4 @@
-﻿import type { RefObject } from "react";
+import type { RefObject } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -50,7 +50,7 @@ export default function ChatMessageFeed({
   if (!activeThread) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-10 text-center space-y-3 bg-white">
-        <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-100 to-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center shadow-2xs">
+        <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-100 to-[var(--color-brand-tint)] text-[var(--color-brand-blue)] flex items-center justify-center shadow-2xs">
           <MessageSquare className="w-8 h-8" />
         </div>
         <h3 className="text-base font-extrabold text-[var(--color-brand-navy)]">
@@ -135,7 +135,7 @@ export default function ChatMessageFeed({
             onClick={onToggleInChatSearch}
             className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
               inChatSearchOpen
-                ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
+                ? "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
                 : "hover:bg-slate-100 hover:text-[var(--color-brand-blue)]"
             }`}
             title="Search inside messages"
@@ -145,7 +145,7 @@ export default function ChatMessageFeed({
           {role === "doctor" && activeThread.patientId && (
             <Link
               to={`/doctor/patients/${activeThread.patientId}`}
-              className="ml-1 px-3 py-1.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-navy)] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
+              className="ml-1 px-3 py-1.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
               title="Open Patient Medical Record"
             >
               <FileHeart className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
@@ -198,7 +198,7 @@ export default function ChatMessageFeed({
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#eef4fb] p-4 flex items-center justify-between">
+            <div className="rounded-2xl bg-[var(--color-brand-tint)] p-4 flex items-center justify-between">
               <span className="text-xs font-bold text-slate-600">
                 Session Fee
               </span>
@@ -322,7 +322,7 @@ export default function ChatMessageFeed({
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold ${
                           isMine
                             ? "bg-white text-[var(--color-brand-navy)]"
-                            : "bg-[#eef4fb] text-[var(--color-brand-blue)]"
+                            : "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
                         }`}
                       >
                         <Activity className="w-3.5 h-3.5" />

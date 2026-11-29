@@ -1,4 +1,4 @@
-﻿import type { FormEvent } from "react";
+import type { FormEvent } from "react";
 import { Pin, Trash2 } from "lucide-react";
 import Button from "../common/Button";
 import type { EcgLeadName } from "../../types/ecg.types";

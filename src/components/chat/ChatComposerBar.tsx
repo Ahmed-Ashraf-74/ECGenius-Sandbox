@@ -1,4 +1,4 @@
-﻿import type { FormEvent, RefObject } from "react";
+import type { FormEvent, RefObject } from "react";
 import { Activity, Paperclip, Send, Smile } from "lucide-react";
 import Button from "../common/Button";
 import type { ExaminationDto } from "../../types/ecg.types";
@@ -46,7 +46,7 @@ export default function ChatComposerBar({
   return (
     <div className="bg-white border-t border-slate-100">
       {(pendingAttachment || attachedExamId) && (
-        <div className="px-6 py-2 bg-[#eef4fb] border-b border-sky-200 flex items-center justify-between gap-2 text-xs">
+        <div className="px-6 py-2 bg-[var(--color-brand-tint)] border-b border-sky-200 flex items-center justify-between gap-2 text-xs">
           <span className="font-bold text-[var(--color-brand-navy)] flex items-center gap-2">
             <Paperclip className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
             {pendingAttachment
@@ -101,7 +101,7 @@ export default function ChatComposerBar({
           onClick={onToggleEmoji}
           className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer shrink-0 ${
             emojiOpen
-              ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
+              ? "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
               : "hover:bg-slate-100 text-slate-500"
           }`}
           title="Insert emoji"

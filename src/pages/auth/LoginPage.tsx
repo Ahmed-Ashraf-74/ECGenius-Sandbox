@@ -176,7 +176,7 @@ export default function LoginPage() {
   const current = roleThemes[role];
 
   return (
-    <div className="min-h-screen bg-[#eef4fb] flex flex-col justify-center items-center px-4 sm:px-6 py-8">
+    <div className="min-h-screen bg-[var(--color-brand-tint)] flex flex-col justify-center items-center px-4 sm:px-6 py-8">
       <div className="max-w-5xl w-full rounded-[2.5rem] bg-white shadow-[0_25px_80px_-20px_rgba(5,46,110,0.18)] p-4 sm:p-5 lg:p-4 grid lg:grid-cols-12 gap-6 items-stretch">
         <LoginBrandShowcase
           current={current}
@@ -200,7 +200,7 @@ export default function LoginPage() {
             </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-brand-navy)] bg-[#eef4fb] px-3.5 py-1.5 rounded-full"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-brand-navy)] bg-[var(--color-brand-tint)] px-3.5 py-1.5 rounded-full"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Home

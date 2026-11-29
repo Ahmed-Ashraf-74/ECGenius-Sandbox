@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 import { UserRoleSchema } from "../types/auth.types";
 
 export const loginSchema = z.object({

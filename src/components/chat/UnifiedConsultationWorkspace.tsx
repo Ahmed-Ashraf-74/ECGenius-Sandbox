@@ -1,4 +1,4 @@
-﻿import { useState, useReducer, useEffect, useRef, type FormEvent } from "react";
+import { useState, useReducer, useEffect, useRef, type FormEvent } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getThreadUnreadCount } from "../../hooks/useConsultations";
 import {
@@ -11,75 +11,16 @@ import ChatMessageFeed from "./ChatMessageFeed";
 import ChatComposerBar from "./ChatComposerBar";
 import DoctorPickerModal from "./DoctorPickerModal";
 import ConsultationPaymentModal from "./ConsultationPaymentModal";
+import {
+  classifyFile,
+  formatFileSize,
+  chatFilterReducer,
+} from "./chatFilterReducer";
 import { clinicalRepository } from "../../services/repositories/clinicalRepository";
 import type {
   ConsultationThreadDto,
   ChatAttachmentDto,
 } from "../../types/ecg.types";
-
-function classifyFile(file: File): ChatAttachmentDto["fileCategory"] {
-  const name = file.name.toLowerCase();
-  if (file.type.startsWith("image/") || /\.(png|jpg|jpeg|webp)$/.test(name)) {
-    return "image";
-  }
-  if (file.type === "application/pdf" || name.endsWith(".pdf")) {
-    return "pdf";
-  }
-  if (/\.(dat|hea|csv|wfdb|json)$/.test(name)) {
-    return "wfdb";
-  }
-  return "other";
-}
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-
-interface ChatFilterState {
-  selectedThreadId: string | null;
-  searchOpen: boolean;
-  search: string;
-  inChatSearchOpen: boolean;
-  inChatQuery: string;
-  filterTab: ThreadFilterTab;
-  starredIds: string[];
-}
-
-type ChatFilterAction =
-  | { type: "SELECT_THREAD"; threadId: string | null }
-  | { type: "SET_SEARCH_OPEN"; open: boolean }
-  | { type: "SET_SEARCH"; search: string }
-  | { type: "SET_IN_CHAT_SEARCH_OPEN"; open: boolean }
-  | { type: "SET_IN_CHAT_QUERY"; query: string }
-  | { type: "SET_FILTER_TAB"; tab: ThreadFilterTab }
-  | { type: "TOGGLE_STAR"; threadId: string };
-
-function chatFilterReducer(state: ChatFilterState, action: ChatFilterAction): ChatFilterState {
-  switch (action.type) {
-    case "SELECT_THREAD":
-      return { ...state, selectedThreadId: action.threadId };
-    case "SET_SEARCH_OPEN":
-      return { ...state, searchOpen: action.open };
-    case "SET_SEARCH":
-      return { ...state, search: action.search };
-    case "SET_IN_CHAT_SEARCH_OPEN":
-      return { ...state, inChatSearchOpen: action.open };
-    case "SET_IN_CHAT_QUERY":
-      return { ...state, inChatQuery: action.query };
-    case "SET_FILTER_TAB":
-      return { ...state, filterTab: action.tab };
-    case "TOGGLE_STAR":
-      return {
-        ...state,
-        starredIds: state.starredIds.includes(action.threadId)
-          ? state.starredIds.filter((id) => id !== action.threadId)
-          : [...state.starredIds, action.threadId],
-      };
-  }
-}
 
 interface UnifiedConsultationWorkspaceProps {
   role: "doctor" | "patient";
@@ -380,7 +321,7 @@ export default function UnifiedConsultationWorkspace({
       )}
 
       <div className="rounded-[2rem] bg-white border border-slate-200/80 shadow-xs overflow-hidden grid lg:grid-cols-12 min-h-[660px]">
-        {/* Ø§Ù„Ø¹Ù…ÙˆØ¯ Ø§Ù„Ø£ÙŠØ³Ø±: Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø±Ø³Ø§Ø¦Ù„ */}
+        {/* Threads Sidebar */}
         <ThreadSidebarList
           role={role}
           threads={filteredThreads}
@@ -468,4 +409,3 @@ export default function UnifiedConsultationWorkspace({
     </div>
   );
 }
-

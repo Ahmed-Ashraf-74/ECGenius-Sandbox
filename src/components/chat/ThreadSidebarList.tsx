@@ -1,4 +1,4 @@
-﻿import { Lock, Search, Sparkles, Star, X } from "lucide-react";
+import { Lock, Search, Sparkles, Star, X } from "lucide-react";
 import PatientAvatar from "../common/PatientAvatar";
 import { getThreadUnreadCount } from "../../hooks/useConsultations";
 import type { ConsultationThreadDto } from "../../types/ecg.types";
@@ -50,7 +50,7 @@ export default function ThreadSidebarList({
             onClick={onToggleSearch}
             className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
               searchOpen
-                ? "bg-[#eef4fb] text-[var(--color-brand-blue)]"
+                ? "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
                 : "hover:bg-slate-100 text-slate-500"
             }`}
             title="Search conversations"

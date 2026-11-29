@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Clinical ECG measurement formatter & validator.
  * Enforces strict clinical safety: missing, null, undefined, or non-finite values
  * are NEVER coerced to 0; they always render as "Not Available" (or "N/A").

@@ -18,7 +18,7 @@ export default function LandingTrustCtaSection() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="rounded-3xl bg-[#eef4fb] p-7 border border-slate-200/80 hover:border-[var(--color-brand-blue)] hover:shadow-lg transition-all flex flex-col justify-between">
+            <div className="rounded-3xl bg-[var(--color-brand-tint)] p-7 border border-slate-200/80 hover:border-[var(--color-brand-blue)] hover:shadow-lg transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[var(--color-brand-navy)] text-white flex items-center justify-center mb-5">
                   <Stethoscope className="w-6 h-6" />
@@ -47,7 +47,7 @@ export default function LandingTrustCtaSection() {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#eef4fb] p-7 border border-slate-200/80 hover:border-[var(--color-brand-pulse)] hover:shadow-lg transition-all flex flex-col justify-between">
+            <div className="rounded-3xl bg-[var(--color-brand-tint)] p-7 border border-slate-200/80 hover:border-[var(--color-brand-pulse)] hover:shadow-lg transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[var(--color-brand-pulse)] text-white flex items-center justify-center mb-5">
                   <Activity className="w-6 h-6" />
@@ -76,7 +76,7 @@ export default function LandingTrustCtaSection() {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#eef4fb] p-7 border border-slate-200/80 hover:border-slate-500 hover:shadow-lg transition-all flex flex-col justify-between">
+            <div className="rounded-3xl bg-[var(--color-brand-tint)] p-7 border border-slate-200/80 hover:border-slate-500 hover:shadow-lg transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center mb-5">
                   <ShieldAlert className="w-6 h-6" />

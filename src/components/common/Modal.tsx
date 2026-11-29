@@ -65,7 +65,7 @@ export default function Modal({
         <div className="px-6 py-5 max-h-[75vh] overflow-y-auto">{children}</div>
 
         {footer && (
-          <div className="px-6 py-4 bg-[#eef4fb]/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <div className="px-6 py-4 bg-[var(--color-brand-tint)]/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
             {footer}
           </div>
         )}

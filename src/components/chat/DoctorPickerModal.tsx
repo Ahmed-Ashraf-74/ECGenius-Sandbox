@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Star, X } from "lucide-react";
 import Button from "../common/Button";

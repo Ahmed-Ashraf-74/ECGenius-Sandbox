@@ -62,7 +62,7 @@ export default function PatientEcgHistorySection({
                 className={`px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
                   compareMode
                     ? "btn-landing-gradient text-white"
-                    : "bg-[#eef4fb] text-[var(--color-brand-navy)] hover:bg-sky-100"
+                    : "bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] hover:bg-sky-100"
                 }`}
               >
                 <Columns2 className="w-3.5 h-3.5" />
@@ -71,7 +71,7 @@ export default function PatientEcgHistorySection({
                   : `Compare Serial ECGs (${examinations.length})`}
               </button>
             )}
-            <span className="px-3 py-1 rounded-full bg-[#eef4fb] text-xs font-extrabold text-[var(--color-brand-navy)]">
+            <span className="px-3 py-1 rounded-full bg-[var(--color-brand-tint)] text-xs font-extrabold text-[var(--color-brand-navy)]">
               {examinations.length} Report(s)
             </span>
           </div>
@@ -253,7 +253,7 @@ export default function PatientEcgHistorySection({
                         </span>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[#eef4fb]/70 space-y-1">
+                      <div className="p-3 rounded-xl bg-[var(--color-brand-tint)]/70 space-y-1">
                         <span className="font-bold text-[var(--color-brand-navy)]">
                           AI Diagnostic Classification (
                           {study.aiAnalysis?.confidenceScore ?? 95}%):
@@ -326,7 +326,7 @@ export default function PatientEcgHistorySection({
                   key={exam.examinationId}
                   className={`rounded-2xl border p-4 sm:p-5 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
                     isActive
-                      ? "bg-[#eef4fb]/60 border-[var(--color-brand-blue)]"
+                      ? "bg-[var(--color-brand-tint)]/60 border-[var(--color-brand-blue)]"
                       : "border-slate-200/80 hover:border-[var(--color-brand-blue)]"
                   }`}
                 >

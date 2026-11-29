@@ -46,7 +46,7 @@ export default function LoginTwoFactorView({
                   Back to Sign In
                 </button>
 
-                <div className="w-11 h-11 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-navy)] flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] flex items-center justify-center mb-4">
                   <ShieldCheck className="w-6 h-6 text-[var(--color-brand-blue)]" />
                 </div>
 
@@ -61,7 +61,7 @@ export default function LoginTwoFactorView({
                   to unlock the {current.label} workspace.
                 </p>
 
-                <div className="mt-4 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#eef4fb] text-xs">
+                <div className="mt-4 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--color-brand-tint)] text-xs">
                   <span className="inline-flex items-center gap-1.5 text-[var(--color-brand-navy)] font-normal">
                     <Sparkles className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
                     Demo 6-digit security code

@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 
 export const UserRoleSchema = z.enum(["patient", "doctor", "admin"]);
 export type UserRole = z.infer<typeof UserRoleSchema>;

@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import {
   CheckCircle2,
@@ -52,7 +52,7 @@ export default function ConsultationPaymentModal({
       <div className="relative z-10 w-full max-w-md rounded-3xl bg-white border border-sky-200 p-6 shadow-2xl space-y-5 animate-dash-card">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -73,7 +73,7 @@ export default function ConsultationPaymentModal({
           </button>
         </div>
 
-        <div className="rounded-2xl bg-[#eef4fb] p-4 flex items-center justify-between">
+        <div className="rounded-2xl bg-[var(--color-brand-tint)] p-4 flex items-center justify-between">
           <span className="text-xs font-bold text-[var(--color-brand-navy)]">
             Total Amount Due
           </span>

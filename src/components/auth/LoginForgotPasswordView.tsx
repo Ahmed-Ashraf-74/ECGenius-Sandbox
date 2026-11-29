@@ -38,7 +38,7 @@ export default function LoginForgotPasswordView({
                   Back to Sign In
                 </button>
 
-                <div className="w-11 h-11 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-navy)] flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] flex items-center justify-center mb-4">
                   <KeyRound className="w-6 h-6 text-[var(--color-brand-blue)]" />
                 </div>
 

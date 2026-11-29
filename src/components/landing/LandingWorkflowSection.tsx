@@ -38,7 +38,7 @@ export default function LandingWorkflowSection() {
                     className={`w-full text-left rounded-3xl p-5 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 relative overflow-hidden ${
                       isSelected
                         ? "bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-lg"
-                        : "bg-[#eef4fb]/80 text-[var(--color-brand-navy)] border-slate-200/80 hover:bg-sky-50"
+                        : "bg-[var(--color-brand-tint)]/80 text-[var(--color-brand-navy)] border-slate-200/80 hover:bg-sky-50"
                     }`}
                   >
                     <div className="relative z-10 flex items-center gap-4">

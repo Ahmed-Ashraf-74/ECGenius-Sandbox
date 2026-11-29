@@ -1,4 +1,4 @@
-﻿import { type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Navigate, Link, useLocation, Outlet } from "react-router-dom";
 import { ShieldAlert, ArrowLeft } from "lucide-react";
 import Button from "./Button";
@@ -48,7 +48,7 @@ export default function ProtectedRoute({
 
   if (!allowedRoles.includes(session.role)) {
     return (
-      <div className="min-h-screen bg-[#eef4fb] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[var(--color-brand-tint)] flex items-center justify-center p-6">
         <div className="max-w-md w-full rounded-[2rem] bg-white border border-slate-200/80 shadow-xl p-8 text-center space-y-5">
           <div className="w-14 h-14 rounded-2xl bg-rose-50 text-[var(--color-brand-pulse)] flex items-center justify-center mx-auto">
             <ShieldAlert className="w-7 h-7" />

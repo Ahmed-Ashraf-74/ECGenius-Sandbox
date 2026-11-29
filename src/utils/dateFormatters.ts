@@ -1,4 +1,4 @@
-﻿export function formatRelativeTime(isoDate?: string | null): string {
+export function formatRelativeTime(isoDate?: string | null): string {
   if (!isoDate) return "Not Available";
   const timestamp = new Date(isoDate).getTime();
   if (!Number.isFinite(timestamp)) return "Not Available";

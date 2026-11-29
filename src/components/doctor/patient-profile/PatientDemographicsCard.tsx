@@ -22,7 +22,7 @@ export default function PatientDemographicsCard({ patient }: PatientDemographics
                 <h1 className="text-2xl font-extrabold text-[var(--color-brand-navy)]">
                   {patient.fullName}
                 </h1>
-                <span className="px-3 py-0.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-blue)] text-xs font-bold">
+                <span className="px-3 py-0.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)] text-xs font-bold">
                   {patient.patientId}
                 </span>
                 <span className="px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">

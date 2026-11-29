@@ -58,7 +58,7 @@ export default function PatientsTableSection({
                 {items.map((patient: PatientDto) => (
                   <tr
                     key={patient.patientId}
-                    className="hover:bg-[#eef4fb]/50 transition-colors"
+                    className="hover:bg-[var(--color-brand-tint)]/50 transition-colors"
                   >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-3">

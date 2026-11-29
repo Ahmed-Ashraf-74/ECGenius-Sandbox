@@ -1,4 +1,4 @@
-﻿import type { EcgLeadName } from "../types/ecg.types";
+import type { EcgLeadName } from "../types/ecg.types";
 
 const LEAD_GAIN_FACTORS: Record<EcgLeadName, number> = {
   I: 1.0,

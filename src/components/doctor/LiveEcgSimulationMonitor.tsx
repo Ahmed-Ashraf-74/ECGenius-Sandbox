@@ -1,4 +1,4 @@
-﻿import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Activity, AlertTriangle, ArrowRight } from "lucide-react";
 import Button from "../common/Button";
 import type { PatientDto } from "../../types/ecg.types";
@@ -245,7 +245,7 @@ export default function LiveEcgSimulationMonitor({
                 isDone
                   ? "bg-emerald-50/60 border-emerald-200"
                   : isCurrent
-                    ? "bg-[#eef4fb] border-[var(--color-brand-blue)] shadow-xs"
+                    ? "bg-[var(--color-brand-tint)] border-[var(--color-brand-blue)] shadow-xs"
                     : "bg-slate-50/70 border-slate-200/70"
               }`}
             >

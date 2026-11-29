@@ -77,7 +77,7 @@ export default function LoginSignInView({
                   })}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#eef4fb] text-xs">
+                <div className="mt-4 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--color-brand-tint)] text-xs">
                   <span className="inline-flex items-center gap-1.5 text-[var(--color-brand-navy)] font-normal">
                     <Sparkles className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
                     Demo {current.label} credentials

@@ -214,7 +214,7 @@ export default function PatientsPage() {
       {/* Empty */}
       {!isLoading && !isError && data && data.items.length === 0 && (
         <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#eef4fb] text-[var(--color-brand-blue)] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)] flex items-center justify-center mx-auto">
             <Users className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-extrabold text-[var(--color-brand-navy)]">

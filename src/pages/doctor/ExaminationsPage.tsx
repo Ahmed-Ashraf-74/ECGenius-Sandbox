@@ -90,7 +90,7 @@ export default function ExaminationsPage() {
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#eef4fb] text-[var(--color-brand-navy)] text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] text-xs font-extrabold">
                     {exam.examinationId.toUpperCase()}
                   </span>
                   <span
