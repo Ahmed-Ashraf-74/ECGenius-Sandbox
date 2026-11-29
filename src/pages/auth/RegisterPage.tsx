@@ -23,7 +23,13 @@ export default function RegisterPage() {
   const initialRole: RegisterRole =
     paramRole === "doctor" ? "doctor" : "patient";
 
-  const [role, setRole] = useState<RegisterRole>(initialRole);
+  const [manualRole, setRole] = useState<RegisterRole | null>(null);
+  const queryRoleParam = searchParams.get("role")?.toLowerCase();
+  const role: RegisterRole =
+    manualRole ??
+    (queryRoleParam === "doctor" || queryRoleParam === "patient"
+      ? queryRoleParam
+      : initialRole);
   const [activeStep, setActiveStep] = useState<number>(0);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -34,13 +40,6 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
-
-  useEffect(() => {
-    const qRole = searchParams.get("role")?.toLowerCase();
-    if (qRole === "doctor" || qRole === "patient") {
-      setRole(qRole);
-    }
-  }, [searchParams]);
 
   // Auto-cycle illuminated numbered cards every 1700ms
   useEffect(() => {

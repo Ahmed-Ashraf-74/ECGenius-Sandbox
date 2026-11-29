@@ -1,4 +1,4 @@
-import {
+﻿import {
   useState,
   useEffect,
   useRef,
@@ -104,15 +104,16 @@ export default function LoginPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const paramRole = searchParams.get("role")?.toLowerCase();
-  const initialRole: UserRole =
-    paramRole === "patient" || paramRole === "doctor" || paramRole === "admin"
-      ? paramRole
-      : "patient";
 
   const sessionReason = searchParams.get("reason");
 
-  const [role, setRole] = useState<UserRole>(initialRole);
+  const [manualRole, setRole] = useState<"patient" | "doctor" | "admin" | null>(null);
+  const queryRoleParam = searchParams.get("role")?.toLowerCase();
+  const role: "patient" | "doctor" | "admin" =
+    manualRole ??
+    (queryRoleParam === "patient" || queryRoleParam === "doctor" || queryRoleParam === "admin"
+      ? queryRoleParam
+      : "doctor");
   const [view, setView] = useState<AuthView>("signin");
   const [activeStep, setActiveStep] = useState<number>(0);
 
@@ -137,13 +138,6 @@ export default function LoginPage() {
 
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    const qRole = searchParams.get("role")?.toLowerCase();
-    if (qRole === "patient" || qRole === "doctor" || qRole === "admin") {
-      setRole(qRole);
-    }
-  }, [searchParams]);
 
   // Auto-cycle illuminated numbered cards every 1700ms
   useEffect(() => {
@@ -474,7 +468,7 @@ export default function LoginPage() {
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••••••"
+                        placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                         className="w-full px-4 pr-11 py-3 rounded-xl bg-slate-100/80 border border-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0284c7] focus:ring-4 focus:ring-sky-500/10 transition-all"
                       />
                       <button

@@ -1,13 +1,46 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, LogOut, Trash2, AlertTriangle } from "lucide-react";
 import Button from "../../components/common/Button";
 import { clearSession } from "../../services/api";
 
+const PREFS_STORAGE_KEY = "ecgenius_doctor_preferences";
+
+interface DoctorPreferences {
+  fullName: string;
+  specialty: string;
+  specialistFeeEgp: string;
+  guestFeeEgp: string;
+}
+
+const DEFAULT_PREFS: DoctorPreferences = {
+  fullName: "Dr. Ahmed Ashraf",
+  specialty: "Interventional Cardiology & Electrophysiology",
+  specialistFeeEgp: "250",
+  guestFeeEgp: "150",
+};
+
+function loadInitialPrefs(): DoctorPreferences {
+  try {
+    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) return DEFAULT_PREFS;
+    return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
+  } catch {
+    return DEFAULT_PREFS;
+  }
+}
+
 export default function DoctorSettingsPage() {
   const navigate = useNavigate();
+  const [prefs, setPrefs] = useState<DoctorPreferences>(loadInitialPrefs);
   const [saved, setSaved] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  const handleSavePreferences = () => {
+    localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+    setSaved(true);
+    setTimeout(() => setSaved(false), 3500);
+  };
 
   const handleLogout = () => {
     clearSession();
@@ -27,11 +60,11 @@ export default function DoctorSettingsPage() {
         {saved && (
           <div className="rounded-2xl bg-emerald-600 text-white px-4 py-3 text-xs font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
-            Clinician profile & consultation fee settings updated.
+            Clinician profile &amp; consultation fee settings saved.
           </div>
         )}
         <h2 className="text-lg font-extrabold text-[#052e6e]">
-          Clinician Profile & Consultation Preferences
+          Clinician Profile &amp; Consultation Preferences
         </h2>
         <div className="grid sm:grid-cols-2 gap-4 text-xs">
           <div>
@@ -39,7 +72,8 @@ export default function DoctorSettingsPage() {
               Full Name
             </label>
             <input
-              defaultValue="Dr. Ahmed Ashraf"
+              value={prefs.fullName}
+              onChange={(e) => setPrefs({ ...prefs, fullName: e.target.value })}
               className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 font-semibold"
             />
           </div>
@@ -48,7 +82,8 @@ export default function DoctorSettingsPage() {
               Specialty
             </label>
             <input
-              defaultValue="Interventional Cardiology & Electrophysiology"
+              value={prefs.specialty}
+              onChange={(e) => setPrefs({ ...prefs, specialty: e.target.value })}
               className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 font-semibold"
             />
           </div>
@@ -57,7 +92,12 @@ export default function DoctorSettingsPage() {
               New Specialist Consult Fee (EGP)
             </label>
             <input
-              defaultValue="250"
+              type="number"
+              min="0"
+              value={prefs.specialistFeeEgp}
+              onChange={(e) =>
+                setPrefs({ ...prefs, specialistFeeEgp: e.target.value })
+              }
               className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 font-semibold"
             />
           </div>
@@ -66,21 +106,25 @@ export default function DoctorSettingsPage() {
               One-Time Guest Consult Fee (EGP)
             </label>
             <input
-              defaultValue="150"
+              type="number"
+              min="0"
+              value={prefs.guestFeeEgp}
+              onChange={(e) =>
+                setPrefs({ ...prefs, guestFeeEgp: e.target.value })
+              }
               className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/80 font-semibold"
             />
           </div>
         </div>
-        <Button variant="primary" size="md" onClick={() => setSaved(true)}>
+        <Button variant="primary" size="md" onClick={handleSavePreferences}>
           Save Preferences
         </Button>
       </div>
 
-      {/* Account & Session Management */}
       <div className="rounded-3xl bg-white border border-rose-200/80 p-6 sm:p-8 shadow-xs space-y-4">
         <div>
           <h3 className="text-base font-extrabold text-[#052e6e]">
-            Account & Session Management
+            Account &amp; Session Management
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Sign out of your current clinical session or permanently remove your
@@ -109,7 +153,6 @@ export default function DoctorSettingsPage() {
         </div>
       </div>
 
-      {/* Delete Account Confirmation Modal */}
       {confirmDeleteOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="max-w-md w-full rounded-3xl bg-white border border-slate-200 p-6 shadow-xl space-y-4">

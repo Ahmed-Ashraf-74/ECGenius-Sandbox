@@ -275,14 +275,24 @@ export default function PrintableClinicalReport({
         )}
       </div>
 
-      {/* Official Signature Footer */}
+      {/* Official Signature Footer — Strictly rendered only when Finalized */}
       <div className="pt-4 border-t border-sky-200/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-        <div className="flex items-center gap-2 font-extrabold text-[#052e6e]">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>
-            Signed & Verified by Dr. Ahmed Ashraf • Consultant Cardiologist
-          </span>
-        </div>
+        {exam.report?.status === "Finalized" ? (
+          <div className="flex items-center gap-2 font-extrabold text-[#052e6e]">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <span>
+              Signed &amp; Verified by{" "}
+              {exam.report.signedByDoctorName || "Attending Cardiologist"}
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 font-bold text-amber-700">
+            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <span>
+              Draft Report — Pending Physician Verification &amp; Sign-Off
+            </span>
+          </div>
+        )}
         <span className="font-semibold text-[#0284c7]">
           ECGenius 12-Lead XAI Report
         </span>

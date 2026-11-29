@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, type FormEvent } from "react";
+﻿import { useState, type FormEvent } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   CheckCircle2,
@@ -44,15 +44,15 @@ export default function ExaminationDetailPage() {
 
   const exam = exams.find((e) => e.examinationId === examinationId) || exams[0];
 
-  useEffect(() => {
-    if (exam) {
-      setReportTitle(exam.report?.reportTitle || "12-Lead Clinical ECG Report");
-      setReportContent(
-        exam.report?.reportContent || exam.aiAnalysis?.predictedResult || "",
-      );
-      setDoctorNotes(exam.report?.doctorNotes || "");
-    }
-  }, [exam]);
+  const [syncedExamId, setSyncedExamId] = useState<string | null>(null);
+  if (exam && exam.examinationId !== syncedExamId) {
+    setSyncedExamId(exam.examinationId);
+    setReportTitle(exam.report?.reportTitle || "12-Lead Clinical ECG Report");
+    setReportContent(
+      exam.report?.reportContent || exam.aiAnalysis?.predictedResult || "",
+    );
+    setDoctorNotes(exam.report?.doctorNotes || "");
+  }
 
   const baseSignOff = useSubmitDoctorReview();
   const signOffMutation = {

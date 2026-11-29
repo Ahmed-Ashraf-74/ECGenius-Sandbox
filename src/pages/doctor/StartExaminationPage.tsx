@@ -1,4 +1,4 @@
-﻿import { useState, useReducer, useEffect, useRef, type FormEvent } from "react";
+﻿import { useState, useReducer, useEffect, useRef, type FormEvent , useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   CheckCircle2,
@@ -11,7 +11,8 @@ import Button from "../../components/common/Button";
 import PatientAvatar from "../../components/common/PatientAvatar";
 import PatientFormModal from "../../components/doctor/PatientFormModal";
 import AcquisitionSourceSelector, { type AcquisitionMode } from "../../components/doctor/AcquisitionSourceSelector";
-import LiveEcgSimulationMonitor, { ECG_TIMELINE_STEPS, type ActiveBoxState, type LoggedWarning } from "../../components/doctor/LiveEcgSimulationMonitor";
+import LiveEcgSimulationMonitor, { type ActiveBoxState, type LoggedWarning } from "../../components/doctor/LiveEcgSimulationMonitor";
+import { ECG_TIMELINE_STEPS } from "../../components/doctor/ecgMonitorConstants";
 import { usePatients } from "../../hooks/usePatients";
 import { useCreateExamination } from "../../hooks/useExaminations";
 import type { PatientDto } from "../../types/ecg.types";
@@ -135,25 +136,22 @@ export default function StartExaminationPage() {
   const createExamMutation = useCreateExamination();
   const { data: patientsPage } = usePatients({ search: patientSearch, pageSize: 50 });
 
-  const matchingPatients = patientsPage?.items || [];
+  const matchingPatients = useMemo(
+    () => patientsPage?.items ?? [],
+    [patientsPage?.items],
+  );
 
-  useEffect(() => {
-    if (
-      preselectedPatientId &&
-      matchingPatients.length > 0 &&
-      !selectedPatient &&
-      !patientCleared
-    ) {
-      const found = matchingPatients.find(
-        (p) => p.patientId === preselectedPatientId,
-      );
-      if (found) {
-        setSelectedPatient(found);
-      }
-    }
-  }, [preselectedPatientId, matchingPatients, selectedPatient, patientCleared]);
+  const preselectedPatient = useMemo(
+    () =>
+      preselectedPatientId
+        ? matchingPatients.find((p) => p.patientId === preselectedPatientId) ?? null
+        : null,
+    [preselectedPatientId, matchingPatients],
+  );
 
-  const activePatient = patientCleared ? null : selectedPatient;
+  const activePatient = patientCleared
+    ? null
+    : (selectedPatient ?? preselectedPatient);
   const isCompleted = Boolean(createdExamId);
   const isRunning = runningStep >= 0 && !isCompleted;
   const isIdle = runningStep === -1 && !isCompleted;

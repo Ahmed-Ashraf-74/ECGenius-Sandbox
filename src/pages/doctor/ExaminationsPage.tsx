@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search, Activity, ArrowRight, Calendar } from "lucide-react";
 import { useExaminations } from "../../hooks/useExaminations";
@@ -14,16 +14,9 @@ function parseRiskParam(value: string | null): ClinicalRiskLevel | "All" {
 export default function ExaminationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState("");
-  const [riskFilter, setRiskFilter] = useState<ClinicalRiskLevel | "All">(() =>
-    parseRiskParam(searchParams.get("risk")),
-  );
-
-  useEffect(() => {
-    setRiskFilter(parseRiskParam(searchParams.get("risk")));
-  }, [searchParams]);
+  const riskFilter = parseRiskParam(searchParams.get("risk"));
 
   const handleSelectRisk = (next: ClinicalRiskLevel | "All") => {
-    setRiskFilter(next);
     if (next === "All") {
       setSearchParams({});
     } else {

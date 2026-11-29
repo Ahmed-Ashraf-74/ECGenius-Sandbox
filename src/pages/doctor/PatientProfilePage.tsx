@@ -8,7 +8,6 @@ import {
   useNavigate,
   Link,
 } from "react-router-dom";
-import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Edit3,
@@ -41,7 +40,6 @@ export default function PatientProfilePage() {
   const [searchParams] = useSearchParams();
   const targetReportId = searchParams.get("report");
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
 
   const [editOpen, setEditOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -55,12 +53,15 @@ export default function PatientProfilePage() {
 
   const { data, isLoading, isError, error, refetch } = usePatient(patientId);
 
+  const hasTargetReport = Boolean(
+    targetReportId &&
+      data?.examinations.some((e) => e.examinationId === targetReportId),
+  );
+  const effectiveSelectedReportExamId =
+    selectedReportExamId ?? (hasTargetReport ? targetReportId : null);
+
   useEffect(() => {
-    if (
-      targetReportId &&
-      data?.examinations.some((e) => e.examinationId === targetReportId)
-    ) {
-      setSelectedReportExamId(targetReportId);
+    if (hasTargetReport) {
       const timer = setTimeout(() => {
         document
           .getElementById("printable-clinical-report")
@@ -68,7 +69,7 @@ export default function PatientProfilePage() {
       }, 150);
       return () => clearTimeout(timer);
     }
-  }, [targetReportId, data]);
+  }, [hasTargetReport]);
 
   const baseApproveMutation = useSubmitDoctorReview();
   const approveDraftMutation = {
@@ -109,9 +110,6 @@ export default function PatientProfilePage() {
         },
       }),
   };
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      navigate("/doctor/patients");
 
   if (isLoading) {
     return (
@@ -148,7 +146,7 @@ export default function PatientProfilePage() {
 
   const { patient, examinations } = data;
   const activeReportExam =
-    examinations.find((e) => e.examinationId === selectedReportExamId) ||
+    examinations.find((e) => e.examinationId === effectiveSelectedReportExamId) ||
     examinations[0];
 
   const leftCompareExam =

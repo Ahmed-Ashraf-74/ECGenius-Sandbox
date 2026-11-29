@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { UserPlus, UserCog, X, AlertCircle } from "lucide-react";
@@ -53,10 +53,13 @@ export default function PatientFormModal({
     COUNTRIES_AND_GOVERNORATES.find((c) => c.name === country) ||
     COUNTRIES_AND_GOVERNORATES[0];
 
-  useEffect(() => {
-    if (!isOpen) return;
-    setFieldErrors({});
-    setServerError(null);
+  const syncKey = isOpen ? (editingPatient?.patientId ?? "__new__") : "__closed__";
+  const [lastSyncKey, setLastSyncKey] = useState<string>("__closed__");
+  if (syncKey !== lastSyncKey) {
+    setLastSyncKey(syncKey);
+    if (isOpen) {
+      setFieldErrors({});
+      setServerError(null);
     if (editingPatient) {
       const parts = (editingPatient.address || "")
         .split(",")
@@ -91,7 +94,9 @@ export default function PatientFormModal({
       setStreetDetail("");
       setFormData(emptyForm);
     }
-  }, [isOpen, editingPatient]);
+  
+    }
+  }
 
   const createPatientMutation = useCreatePatient();
   const updatePatientMutation = useUpdatePatient();

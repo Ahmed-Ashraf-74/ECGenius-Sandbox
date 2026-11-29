@@ -77,6 +77,7 @@ export interface ClinicalReportDto {
   reportContent: string;
   status: ReportStatus;
   doctorNotes?: string;
+  signedByDoctorName?: string;
 }
 
 export interface ExaminationDto {

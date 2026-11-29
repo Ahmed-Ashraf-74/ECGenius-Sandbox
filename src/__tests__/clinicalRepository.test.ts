@@ -1,23 +1,22 @@
-﻿import { describe, it, expect } from "vitest";
-import { MockClinicalRepository } from "../services/repositories/MockClinicalRepository";
+import { describe, it, expect } from "vitest";
+import { clinicalRepository } from "../services/repositories/clinicalRepository";
 
-describe("Repository Pattern: MockClinicalRepository", () => {
-  const repo = new MockClinicalRepository();
+describe("Repository Layer: Active clinicalRepository", () => {
+  it("retrieves paginated patients and clinical examinations", async () => {
+    const patientsRes = await clinicalRepository.getPatients({ page: 1, pageSize: 10 });
+    expect(Array.isArray(patientsRes.items)).toBe(true);
+    expect(patientsRes.items.length).toBeGreaterThan(0);
 
-  it("retrieves seeded patients and examinations", async () => {
-    const patients = await repo.getPatients();
-    expect(patients.length).toBeGreaterThan(0);
-
-    const exams = await repo.getExaminations();
+    const exams = await clinicalRepository.getExaminations();
     expect(exams.length).toBeGreaterThan(0);
     expect(exams[0].examinationId).toBeTruthy();
   });
 
-  it("retrieves consultation threads and notifications", async () => {
-    const threads = await repo.getThreads("doctor");
+  it("retrieves consultation threads and notifications through repository", async () => {
+    const threads = await clinicalRepository.getConsultationThreads();
     expect(Array.isArray(threads)).toBe(true);
 
-    const notifications = await repo.getNotifications("doctor");
+    const notifications = await clinicalRepository.getNotifications();
     expect(Array.isArray(notifications)).toBe(true);
   });
 });

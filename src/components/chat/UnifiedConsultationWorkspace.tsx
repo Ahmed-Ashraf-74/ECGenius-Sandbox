@@ -11,7 +11,7 @@ import ChatMessageFeed from "./ChatMessageFeed";
 import ChatComposerBar from "./ChatComposerBar";
 import DoctorPickerModal from "./DoctorPickerModal";
 import ConsultationPaymentModal from "./ConsultationPaymentModal";
-import { clinicalService } from "../../services/clinicalMockService";
+import { clinicalRepository } from "../../services/repositories/clinicalRepository";
 import type {
   ConsultationThreadDto,
   ChatAttachmentDto,
@@ -150,13 +150,13 @@ export default function UnifiedConsultationWorkspace({
 
   const { data: threads = [], isLoading } = useQuery({
     queryKey: ["consultation-threads"],
-    queryFn: () => clinicalService.getConsultationThreads(),
-    refetchInterval: 2000,
+    queryFn: () => clinicalRepository.getConsultationThreads(),
+    refetchInterval: 12000,
   });
 
   const { data: examinations = [] } = useQuery({
     queryKey: ["examinations"],
-    queryFn: () => clinicalService.getExaminations(),
+    queryFn: () => clinicalRepository.getExaminations(),
   });
 
   useEffect(() => {
@@ -182,7 +182,7 @@ export default function UnifiedConsultationWorkspace({
         : (activeThread.patientUnreadCount ?? 0);
 
     if (myUnread > 0) {
-      clinicalService
+      clinicalRepository
         .markConsultationThreadRead(selectedThreadId, role)
         .then(() => {
           queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
@@ -193,7 +193,7 @@ export default function UnifiedConsultationWorkspace({
   const sendMutation = useMutation({
     mutationFn: () => {
       if (!activeThread) throw new Error("No conversation selected");
-      return clinicalService.sendConsultationMessage({
+      return clinicalRepository.sendConsultationMessage({
         threadId: activeThread.threadId,
         senderRole: role,
         senderName:
@@ -221,7 +221,7 @@ export default function UnifiedConsultationWorkspace({
       paymentMethod: "card" | "wallet";
       referenceLast4: string;
     }) =>
-      clinicalService.unlockConsultationPayment({
+      clinicalRepository.unlockConsultationPayment({
         threadId: params.thread.threadId,
         paymentMethod: params.paymentMethod,
         referenceLast4: params.referenceLast4,
@@ -240,7 +240,7 @@ export default function UnifiedConsultationWorkspace({
 
   const startNewThreadMutation = useMutation({
     mutationFn: (doctorId: string) =>
-      clinicalService.startOrGetConsultationThread({
+      clinicalRepository.startOrGetConsultationThread({
         patientId: guestSimulation ? null : currentPatientId,
         patientName: guestSimulation
           ? "Guest Visitor (No Primary Doctor)"
