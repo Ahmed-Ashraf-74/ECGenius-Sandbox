@@ -1,88 +1,88 @@
-# ECGenius — Frontend
+# ECGenius
+## AI-Powered Digital ECG Analysis and Reporting System
 
-**AI-Powered Digital ECG Analysis and Reporting System**
+### About the Project
+ECGenius is a Digital ECG analysis system that uses Artificial Intelligence to analyze digital ECG signals received from compatible ECG devices.
 
-## About the Project
+The system processes ECG data, sends it to an AI service for analysis, generates an additional detailed report, and saves the results in a database so doctors can review them through a dashboard.
 
-ECGenius is a web-based platform designed to support doctors in reviewing digital ECG analysis results and AI-generated medical reports.
+**Note:** ECGenius works with digital ECG data, not ECG images.
 
-The frontend provides an interface for doctors and patients to access their respective dashboards and interact with the system.
+### Project Goals
+- Connect with compatible ECG devices.
+- Receive and process digital ECG data.
+- Analyze ECG signals using AI.
+- Generate detailed ECG reports.
+- Provide a dashboard for doctors.
+- Store patient records and analysis results securely.
 
-## Technologies Used
+### How It Works
+1. The patient performs an ECG examination.
+2. Digital ECG data is transferred from the ECG device.
+3. The backend sends the data to the AI service.
+4. The AI analyzes the ECG signals.
+5. The system generates an ECGenius report.
+6. The results are saved in the database.
+7. Doctors can view the reports through the dashboard.
 
+### Technologies Used
+
+**Frontend**
 - React
-- TypeScript
-- Vite
+- Next.js
 - Tailwind CSS
-- React Router DOM
 
-## Project Structure
+**Backend**
+- C#
+- ASP.NET Core Web API
+- Entity Framework Core
+
+**Database**
+- Microsoft SQL Server
+
+**AI & Machine Learning**
+- Python
+- NumPy
+- SciPy
+- Pandas
+- WFDB
+- Matplotlib
+- PyTorch
+- Scikit-learn
+- Captum
+
+**DevOps**
+- Docker
+- GitHub Actions
+
+**Cybersecurity**
+- Security tools and technologies will be determined during development.
+
+### Project Structure
 
 ```text
-frontend/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── common/
-│   │   └── ecg/
-│   ├── hooks/
-│   ├── layouts/
-│   ├── pages/
-│   │   ├── auth/
-│   │   ├── doctor/
-│   │   └── patient/
-│   ├── services/
-│   ├── types/
-│   ├── utils/
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── .env.example
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
+ECGenius/
+│
+├── frontend/
+├── backend/
+├── ai-service/
+├── cyber-security/
+├── database/
+├── devops/
+├── docs/
+├── tests/
+│
+├── .gitignore
+└── README.md
 ```
 
-## Getting Started
+### Important Notes
+- USB is a proposed method for transferring ECG data and must be tested with the actual device.
+- The system generates an additional ECGenius report alongside the original ECG output.
+- Device integration and report printing require technical verification.
+- AI results are intended to assist doctors, not replace medical judgment.
 
-### Prerequisites
+### Project Status
+The backend database foundation is complete on the local development database. See the [backend development status](backend/DEVELOPMENT_STATUS.md) for the applied migrations, verification results, and pending backend work.
 
-- Node.js
-- npm
-
-### Installation
-
-Navigate to the frontend directory and install dependencies:
-
-```bash
-cd frontend
-npm install
-```
-
-### Environment Variables
-
-Create a `.env` file based on `.env.example` and configure the API URL.
-
-### Run Development Server
-
-```bash
-npm run dev
-```
-
-### Build
-
-```bash
-npm run build
-```
-
-### Run Linter
-
-```bash
-npm run lint
-```
-
-## Project Status
-
-Frontend initial setup and application structure.
-
+**ECGenius — AI-Powered Digital ECG Analysis.**

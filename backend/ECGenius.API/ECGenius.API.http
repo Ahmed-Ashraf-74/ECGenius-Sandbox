@@ -1,0 +1,6 @@
+@ECGenius.API_HostAddress = http://localhost:5255
+
+GET {{ECGenius.API_HostAddress}}/api/Health
+Accept: application/json
+
+###

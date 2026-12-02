@@ -1,0 +1,26 @@
+# Dataset files
+*.dat
+*.hea
+*.npz
+*.csv
+
+# Model files
+*.pth
+*.pt
+*.h5
+*.keras
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db
