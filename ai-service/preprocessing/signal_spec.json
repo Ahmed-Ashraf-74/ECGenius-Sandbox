@@ -1,0 +1,38 @@
+{
+  "dataset": "PTB-XL 1.0.3",
+  "file_format": "WFDB (.dat signal + .hea header)",
+  "read_with": "wfdb.rdrecord(path).p_signal",
+  "sampling_rate_hz": {
+    "high_res": 500,
+    "low_res": 100
+  },
+  "duration_seconds": 10,
+  "shape_500hz": [
+    5000,
+    12
+  ],
+  "shape_100hz": [
+    1000,
+    12
+  ],
+  "axis_order": "(time, leads)",
+  "lead_order": [
+    "I",
+    "II",
+    "III",
+    "AVR",
+    "AVL",
+    "AVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "units": "mV",
+  "dtype": "float64",
+  "age_encoding_note": "age = 300 means age > 89",
+  "verified_on_records": 100,
+  "verification_problems": 0
+}
