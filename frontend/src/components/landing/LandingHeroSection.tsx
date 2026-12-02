@@ -17,14 +17,14 @@ export default function LandingHeroSection() {
         <div
           onMouseMove={handleHeroMouseMove}
           onMouseLeave={() => setHeroTilt({ x: 0, y: 0 })}
-          className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-white shadow-[0_24px_70px_-15px_rgba(5,46,110,0.12)] relative overflow-hidden px-6 sm:px-14 pt-12 pb-16 lg:py-20"
+          className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-white shadow-[0_24px_70px_-15px_rgba(5,46,110,0.12)] relative overflow-hidden px-4 sm:px-14 pt-8 sm:pt-12 pb-12 sm:pb-16 lg:py-20"
         >
           <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-gradient-to-tr from-[var(--color-brand-navy)]/15 via-sky-400/25 to-rose-500/18 blur-3xl" />
 
           <div className="relative z-10 grid lg:grid-cols-12 gap-4 items-center">
             {/* Left Split Headline */}
             <div className="lg:col-span-4 text-left z-20">
-              <h1 className="animate-reveal-up text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[var(--color-brand-navy)] leading-[1.06]">
+              <h1 className="animate-reveal-up text-[1.85rem] min-[375px]:text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[var(--color-brand-navy)] leading-[1.06]">
                 <span className="block">Not all signals</span>
                 <span className="block">need guessing,</span>
                 <span className="block">some need vision</span>
@@ -43,7 +43,7 @@ export default function LandingHeroSection() {
                   transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative flex items-center justify-center w-[23rem] h-[23rem] sm:w-[28rem] sm:h-[28rem]"
+                className="relative flex items-center justify-center w-[16rem] h-[16rem] min-[375px]:w-[20rem] min-[375px]:h-[20rem] sm:w-[28rem] sm:h-[28rem]"
               >
                 <div className="pointer-events-none absolute inset-5 rounded-full border-2 border-sky-500/55 animate-pulse-wave" />
                 <div className="pointer-events-none absolute inset-5 rounded-full border-2 border-rose-500/45 animate-pulse-wave-delay" />
@@ -107,14 +107,14 @@ export default function LandingHeroSection() {
                 <img
                   src="/images/glass-heart.png"
                   alt="ECGenius 3D Glass Heart"
-                  className="w-[21rem] h-[21rem] sm:w-[26rem] sm:h-[26rem] lg:w-[28rem] lg:h-[28rem] lg:scale-105 object-contain animate-heart-3d drop-shadow-[0_32px_50px_rgba(5,46,110,0.28)] relative z-10"
+                  className="w-[14.5rem] h-[14.5rem] min-[375px]:w-[18.5rem] min-[375px]:h-[18.5rem] sm:w-[26rem] sm:h-[26rem] lg:w-[28rem] lg:h-[28rem] lg:scale-105 object-contain animate-heart-3d drop-shadow-[0_32px_50px_rgba(5,46,110,0.28)] relative z-10"
                 />
               </div>
             </div>
 
             {/* Right Split Headline + Pill CTA */}
             <div className="lg:col-span-4 flex flex-col items-start lg:pl-8 z-20">
-              <h2 className="animate-reveal-delay-1 text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-[var(--color-brand-navy)] leading-[1.08]">
+              <h2 className="animate-reveal-delay-1 text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-[var(--color-brand-navy)] leading-[1.08]">
                 Cardiac care made personal
               </h2>
               <p className="animate-reveal-delay-2 mt-4 text-sm sm:text-[15px] font-normal text-slate-600 leading-relaxed">
@@ -147,7 +147,7 @@ export default function LandingHeroSection() {
 
           {/* Giant Subtle Background Watermark (Standard hyphen -) */}
           <div className="pointer-events-none select-none mt-6 lg:-mt-6 text-center overflow-hidden relative z-10">
-            <span className="text-5xl sm:text-7xl lg:text-[6.2rem] font-black tracking-tight text-[var(--color-brand-navy)]/[0.05] whitespace-nowrap block">
+            <span className="text-3xl min-[375px]:text-5xl sm:text-7xl lg:text-[6.2rem] font-black tracking-tight text-[var(--color-brand-navy)]/[0.05] whitespace-nowrap block">
               ECGenius - Smart. Explained.
             </span>
           </div>

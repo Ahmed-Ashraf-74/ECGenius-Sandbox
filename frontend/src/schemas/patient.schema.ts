@@ -21,7 +21,7 @@ export const patientFormSchema = z.object({
   phoneNumber: z
     .string()
     .trim()
-    .regex(/^\+?[0-9\s-]{8-20}$/, "Enter a valid phone number (8-20 digits)"),
+    .regex(/^\+?[0-9\s()-]{8,25}$/, "Enter a valid phone number (8-20 digits)").refine((val) => { const digits = val.replace(/\D/g, "").length; return digits >= 8 && digits <= 20; }, "Enter a valid phone number (8-20 digits)"),
   dateOfBirth: z
     .string()
     .min(1, "Date of birth is required")

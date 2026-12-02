@@ -49,7 +49,7 @@ export default function MainLayout() {
     <div className="min-h-screen flex flex-col bg-[var(--color-brand-tint)] text-slate-900 selection:bg-sky-500/20 selection:text-[var(--color-brand-navy)]">
       {/* Framed Luxury Glass Header */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           <BrandLogo size="md" />
 
           {!isAuthPage && (
@@ -118,7 +118,7 @@ export default function MainLayout() {
                 <Button
                   variant="primary"
                   size="sm"
-                  className="rounded-full px-4 sm:px-5"
+                  className="rounded-full px-3 sm:px-5 whitespace-nowrap"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5 text-sky-200" />
                   <span>My Dashboard</span>
@@ -135,10 +135,10 @@ export default function MainLayout() {
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <Link
                 to="/login"
-                className="text-sm font-semibold text-slate-700 hover:text-[var(--color-brand-navy)] px-3 py-2 transition-colors"
+                className="text-sm font-semibold text-slate-700 hover:text-[var(--color-brand-navy)] px-2 sm:px-3 py-1.5 sm:py-2 whitespace-nowrap transition-colors"
               >
                 Sign In
               </Link>
@@ -146,7 +146,7 @@ export default function MainLayout() {
                 <Button
                   variant="primary"
                   size="sm"
-                  className="rounded-full px-5"
+                  className="rounded-full px-3.5 sm:px-5 whitespace-nowrap"
                 >
                   Get Started
                 </Button>
