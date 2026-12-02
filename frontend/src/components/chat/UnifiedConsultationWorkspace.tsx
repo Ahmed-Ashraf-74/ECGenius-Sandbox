@@ -342,7 +342,7 @@ export default function UnifiedConsultationWorkspace({
           onToggleStar={toggleStar}
         />
 
-        <div className="lg:col-span-8 flex flex-col bg-[#fafcff]">
+        <div className={`${selectedThreadId ? "flex" : "hidden lg:flex"} lg:col-span-8 flex-col bg-[#fafcff] min-w-0`}>
           <ChatMessageFeed
             role={role}
             activeThread={activeThread}
@@ -367,6 +367,7 @@ export default function UnifiedConsultationWorkspace({
               setInChatSearchOpen(false);
               setInChatQuery("");
             }}
+            onBackToThreads={() => setSelectedThreadId(null)}
             onOpenPaymentModal={setPaymentModalThread}
           />
           {activeThread && (activeThread.isPaid || activeThread.feeEgp === 0) && (

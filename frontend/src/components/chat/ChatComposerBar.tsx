@@ -78,7 +78,7 @@ export default function ChatComposerBar({
         </div>
       )}
 
-      <form onSubmit={onSend} className="p-4 flex items-center gap-2">
+      <form onSubmit={onSend} className="p-2.5 sm:p-4 flex items-center gap-1.5 sm:gap-2">
         <input
           ref={fileInputRef}
           type="file"
@@ -133,7 +133,7 @@ export default function ChatComposerBar({
           value={messageText}
           onChange={(e) => onMessageChange(e.target.value)}
           placeholder="Write a clinical message..."
-          className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/90 text-xs font-semibold text-[var(--color-brand-navy)] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
+          className="flex-1 min-w-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-slate-100/90 text-xs font-semibold text-[var(--color-brand-navy)] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border focus:border-[var(--color-brand-blue)]"
         />
 
         <Button

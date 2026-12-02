@@ -39,8 +39,8 @@ export default function ThreadSidebarList({
   onToggleStar,
 }: ThreadSidebarListProps) {
   return (
-    <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-100 flex flex-col bg-white">
-      <div className="p-5 pb-3 space-y-3.5">
+    <div className={`${selectedThreadId ? "hidden lg:flex" : "flex"} lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-100 flex-col bg-white min-w-0`}>
+      <div className="p-4 sm:p-5 pb-3 space-y-3 sm:space-y-3.5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-[var(--color-brand-navy)] tracking-tight">
             Messages

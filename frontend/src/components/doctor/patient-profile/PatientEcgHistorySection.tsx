@@ -54,12 +54,12 @@ export default function PatientEcgHistorySection({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto flex-nowrap">
             {examinations.length >= 2 && (
               <button
                 type="button"
                 onClick={() => onToggleCompareMode()}
-                className={`px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                   compareMode
                     ? "btn-landing-gradient text-white"
                     : "bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] hover:bg-sky-100"
@@ -71,7 +71,7 @@ export default function PatientEcgHistorySection({
                   : `Compare Serial ECGs (${examinations.length})`}
               </button>
             )}
-            <span className="px-3 py-1 rounded-full bg-[var(--color-brand-tint)] text-xs font-extrabold text-[var(--color-brand-navy)]">
+            <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[var(--color-brand-tint)] text-[11px] sm:text-xs font-extrabold text-[var(--color-brand-navy)] whitespace-nowrap shrink-0">
               {examinations.length} Report(s)
             </span>
           </div>

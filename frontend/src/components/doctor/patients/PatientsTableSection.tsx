@@ -42,7 +42,88 @@ export default function PatientsTableSection({
 }: PatientsTableSectionProps) {
   return (
         <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Card List (No horizontal scroll) */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {items.map((patient: PatientDto) => (
+              <div key={patient.patientId} className="p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <PatientAvatar
+                      name={patient.fullName}
+                      gender={patient.gender}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <Link
+                        to={`/doctor/patients/${patient.patientId}`}
+                        className="font-bold text-sm text-[var(--color-brand-navy)] hover:text-[var(--color-brand-blue)] transition block truncate"
+                      >
+                        {patient.fullName}
+                      </Link>
+                      <p className="text-[11px] text-slate-400 truncate">
+                        {patient.patientId} • {patient.phoneNumber}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
+                      RISK_BADGE[patient.latestRiskLevel]
+                    }`}
+                  >
+                    {patient.latestRiskLevel}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+                  <span className="font-semibold text-slate-800">{patient.age} yrs</span>
+                  <span>• {patient.gender}</span>
+                  {patient.bloodType && (
+                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-[var(--color-brand-navy)]">
+                      {patient.bloodType}
+                    </span>
+                  )}
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                      STATUS_BADGE[patient.profileStatus]
+                    }`}
+                  >
+                    {patient.profileStatus}
+                  </span>
+                  <span className="ml-auto font-bold text-[var(--color-brand-navy)]">
+                    {patient.examinationsCount} ECGs
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <Link
+                    to={`/doctor/patients/${patient.patientId}`}
+                    className="btn-landing-gradient inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-full text-[11px] font-bold"
+                  >
+                    <Eye className="w-3 h-3" />
+                    Profile
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => onEdit(patient)}
+                    className="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    <Edit3 className="w-3 h-3" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRequestDelete(patient)}
+                    className="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-full bg-rose-50 text-[var(--color-brand-pulse)] border border-rose-200/80 hover:bg-[var(--color-brand-pulse)] hover:text-white text-[11px] font-bold transition cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">

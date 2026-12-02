@@ -228,8 +228,8 @@ export default function DashboardLayout() {
 
         {/* Clean Spacious Workspace */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#f7faff]">
-          <header className="px-3.5 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <header className="px-3 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 flex-nowrap border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -238,7 +238,7 @@ export default function DashboardLayout() {
                 <Menu className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-base sm:text-xl font-extrabold text-[var(--color-brand-navy)] tracking-tight truncate">
+                <h1 className="text-sm min-[380px]:text-base sm:text-xl font-extrabold text-[var(--color-brand-navy)] tracking-tight truncate">
                   {currentHeading}
                 </h1>
               </div>
@@ -275,7 +275,7 @@ export default function DashboardLayout() {
                   className="btn-landing-gradient px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
                 >
                   <FilePlus2 className="w-3.5 h-3.5 text-sky-200" />
-                  <span>Start Exam</span>
+                  <span className="hidden min-[430px]:inline">Start Exam</span>
                 </Link>
               </div>
             ) : (

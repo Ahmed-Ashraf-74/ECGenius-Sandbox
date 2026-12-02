@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
+  ArrowLeft,
   CreditCard,
   FileHeart,
   FileText,
@@ -30,6 +31,7 @@ interface ChatMessageFeedProps {
   onToggleInChatSearch: () => void;
   onInChatQueryChange: (q: string) => void;
   onCloseInChatSearch: () => void;
+  onBackToThreads?: () => void;
   onOpenPaymentModal: (thread: ConsultationThreadDto) => void;
 }
 
@@ -45,6 +47,7 @@ export default function ChatMessageFeed({
   onToggleInChatSearch,
   onInChatQueryChange,
   onCloseInChatSearch,
+  onBackToThreads,
   onOpenPaymentModal,
 }: ChatMessageFeedProps) {
   if (!activeThread) {
@@ -66,8 +69,18 @@ export default function ChatMessageFeed({
 
   return (
     <>
-      <div className="px-6 py-4 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-white border-b border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          {onBackToThreads && (
+            <button
+              type="button"
+              onClick={onBackToThreads}
+              className="lg:hidden p-2 -ml-1 rounded-full hover:bg-slate-100 text-[var(--color-brand-navy)] transition cursor-pointer shrink-0"
+              title="Back to messages"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+          )}
           <div className="relative">
             <PatientAvatar
               name={
@@ -227,7 +240,7 @@ export default function ChatMessageFeed({
           </div>
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
           {visibleMessages.length === 0 ? (
             <div className="text-center py-14 space-y-1">
               <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
@@ -268,7 +281,7 @@ export default function ChatMessageFeed({
                   )}
 
                   <div
-                    className={`max-w-[72%] rounded-2xl px-4 py-3 text-xs space-y-2 shadow-2xs ${
+                    className={`max-w-[84%] sm:max-w-[72%] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs space-y-2 shadow-2xs ${
                       isMine
                         ? "btn-landing-gradient text-white rounded-br-sm"
                         : "bg-white border border-slate-200/70 text-slate-700 rounded-bl-sm"
