@@ -229,7 +229,7 @@ export default function DashboardLayout() {
         {/* Clean Spacious Workspace */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#f7faff]">
           <header className="px-3 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 flex-nowrap border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}

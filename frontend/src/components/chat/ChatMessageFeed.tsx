@@ -69,8 +69,8 @@ export default function ChatMessageFeed({
 
   return (
     <>
-      <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-white border-b border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-white border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full sm:w-auto">
           {onBackToThreads && (
             <button
               type="button"
@@ -81,7 +81,7 @@ export default function ChatMessageFeed({
               <ArrowLeft className="w-4 h-4" />
             </button>
           )}
-          <div className="relative">
+          <div className="relative shrink-0">
             <PatientAvatar
               name={
                 role === "doctor"
@@ -93,9 +93,9 @@ export default function ChatMessageFeed({
             />
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
           </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-extrabold text-[var(--color-brand-navy)]">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <h3 className="text-sm font-extrabold text-[var(--color-brand-navy)] truncate max-w-full">
                 {role === "doctor"
                   ? activeThread.patientName
                   : activeThread.doctorName || "Dr. Ahmed Ashraf"}
@@ -116,7 +116,7 @@ export default function ChatMessageFeed({
                     : `Fee Required (${activeThread.feeEgp} EGP)`}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="hidden sm:block text-[11px] text-slate-400 truncate">
               {role === "doctor"
                 ? `${activeThread.patientAge} yrs • ${
                     activeThread.patientId || "Guest Visitor"
@@ -126,7 +126,13 @@ export default function ChatMessageFeed({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 text-slate-400">
+                <div className="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 text-slate-400 shrink-0">
+          <span className="sm:hidden text-[11px] text-slate-400 truncate">
+            {role === "doctor"
+              ? ` yrs • `
+              : activeThread.doctorSpecialty || "Cardiologist"}
+          </span>
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onVideoClick}
@@ -165,6 +171,7 @@ export default function ChatMessageFeed({
               Record
             </Link>
           )}
+          </div>
         </div>
       </div>
 
@@ -246,7 +253,7 @@ export default function ChatMessageFeed({
               <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
                 Consultation Channel Active
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="hidden sm:block text-[11px] text-slate-400 truncate">
                 Send a message, emoji, or upload Images, PDFs, or WFDB/CSV ECG
                 files below.
               </p>
