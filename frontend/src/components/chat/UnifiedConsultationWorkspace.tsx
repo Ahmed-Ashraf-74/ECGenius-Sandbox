@@ -285,7 +285,7 @@ export default function UnifiedConsultationWorkspace({
       )}
 
       {role === "patient" && (
-        <div className="rounded-3xl bg-white border border-slate-200/80 px-5 py-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 px-3.5 sm:px-5 py-3 sm:py-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-wrap">
             <span
               className={`px-3 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
@@ -312,7 +312,7 @@ export default function UnifiedConsultationWorkspace({
           <button
             type="button"
             onClick={() => setNewConsultOpen(true)}
-            className="btn-landing-gradient px-4 py-2 rounded-full text-xs font-extrabold text-white inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="btn-landing-gradient px-3.5 sm:px-4 py-2 rounded-full text-xs font-extrabold text-white inline-flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer w-full sm:w-auto"
           >
             <Sparkles className="w-3.5 h-3.5 text-sky-200" />
             Choose Cardiologist (Ratings & Fees)
@@ -320,7 +320,7 @@ export default function UnifiedConsultationWorkspace({
         </div>
       )}
 
-      <div className="rounded-[2rem] bg-white border border-slate-200/80 shadow-xs overflow-hidden grid lg:grid-cols-12 min-h-[660px]">
+      <div className="rounded-2xl sm:rounded-[2rem] bg-white border border-slate-200/80 shadow-xs overflow-hidden grid lg:grid-cols-12 min-h-[540px] lg:min-h-[660px]">
         {/* Threads Sidebar */}
         <ThreadSidebarList
           role={role}

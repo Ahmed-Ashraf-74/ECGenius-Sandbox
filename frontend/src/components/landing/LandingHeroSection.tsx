@@ -147,7 +147,7 @@ export default function LandingHeroSection() {
 
           {/* Giant Subtle Background Watermark (Standard hyphen -) */}
           <div className="pointer-events-none select-none mt-6 lg:-mt-6 text-center overflow-hidden relative z-10">
-            <span className="text-3xl min-[375px]:text-5xl sm:text-7xl lg:text-[6.2rem] font-black tracking-tight text-[var(--color-brand-navy)]/[0.05] whitespace-nowrap block">
+            <span className="text-2xl min-[375px]:text-4xl sm:text-6xl lg:text-[4.35rem] xl:text-[5.25rem] font-black tracking-tight text-[var(--color-brand-navy)]/[0.05] whitespace-nowrap block">
               ECGenius - Smart. Explained.
             </span>
           </div>

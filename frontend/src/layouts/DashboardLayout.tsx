@@ -173,7 +173,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#dce8f8] via-[#e9f1fc] to-[#dde9f9] p-2 sm:p-4 lg:p-5 text-slate-900">
-      <div className="max-w-[1440px] mx-auto min-h-[calc(100vh-2.5rem)] rounded-[2.25rem] bg-white shadow-[0_28px_80px_-24px_rgba(5,46,110,0.16)] border border-white flex overflow-hidden">
+      <div className="max-w-[1440px] mx-auto min-h-[calc(100vh-2.5rem)] rounded-2xl sm:rounded-[2.25rem] bg-white shadow-[0_28px_80px_-24px_rgba(5,46,110,0.16)] border border-white flex overflow-hidden">
         {/* Desktop Sidebar */}
         <aside
           className={`hidden lg:flex shrink-0 border-r border-slate-200/70 flex-col transition-all duration-300 ${
@@ -228,8 +228,8 @@ export default function DashboardLayout() {
 
         {/* Clean Spacious Workspace */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#f7faff]">
-          <header className="px-5 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
-            <div className="flex items-center gap-3">
+          <header className="px-3.5 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -238,17 +238,17 @@ export default function DashboardLayout() {
                 <Menu className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-lg sm:text-xl font-extrabold text-[var(--color-brand-navy)] tracking-tight">
+                <h1 className="text-base sm:text-xl font-extrabold text-[var(--color-brand-navy)] tracking-tight truncate">
                   {currentHeading}
                 </h1>
               </div>
             </div>
 
             {isDoctor ? (
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <Link
                   to="/doctor/consultations"
-                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
+                  className="relative p-2 sm:p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
                   title="Consultations"
                 >
                   <MessageSquareHeart className="w-4 h-4" />
@@ -261,7 +261,7 @@ export default function DashboardLayout() {
 
                 <Link
                   to="/doctor/notifications"
-                  className="relative p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
+                  className="relative p-2 sm:p-2.5 rounded-full bg-white border border-slate-200/80 text-[var(--color-brand-navy)] hover:border-sky-300 transition shadow-2xs"
                   title="Notifications"
                 >
                   <Bell className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function DashboardLayout() {
 
                 <Link
                   to="/doctor/start-exam"
-                  className="btn-landing-gradient px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
+                  className="btn-landing-gradient px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
                 >
                   <FilePlus2 className="w-3.5 h-3.5 text-sky-200" />
                   <span>Start Exam</span>
@@ -282,7 +282,7 @@ export default function DashboardLayout() {
               !isAdmin && (
                 <Link
                   to="/patient/consultations"
-                  className="relative btn-landing-gradient px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
+                  className="relative btn-landing-gradient px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0"
                 >
                   <MessageSquareHeart className="w-3.5 h-3.5 text-sky-200" />
                   <span>Consult Cardiologist</span>
@@ -296,7 +296,7 @@ export default function DashboardLayout() {
             )}
           </header>
 
-          <main className="flex-1 p-5 sm:p-8 overflow-y-auto">
+          <main className="flex-1 p-3.5 sm:p-8 overflow-y-auto">
             <Outlet />
           </main>
         </div>

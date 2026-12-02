@@ -41,7 +41,7 @@ export default function PatientsTableSection({
   onRequestDelete,
 }: PatientsTableSectionProps) {
   return (
-        <div className="rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -118,7 +118,7 @@ export default function PatientsTableSection({
                     </td>
 
                     <td className="py-4 px-5 text-right">
-                      <div className="inline-flex items-center gap-2">
+                      <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
                         <Link
                           to={`/doctor/patients/${patient.patientId}`}
                           className="btn-landing-gradient inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold"

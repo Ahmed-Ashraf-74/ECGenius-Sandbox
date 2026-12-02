@@ -46,18 +46,18 @@ export default function AcquisitionSourceSelector({
     <form
       ref={formRef}
       onSubmit={onSubmit}
-      className="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5"
+      className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-brand-navy)]">
           Step 2 • Choose ECG Acquisition Method
         </label>
 
-        <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80">
+        <div className="w-full sm:w-auto grid grid-cols-1 sm:inline-flex gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-slate-100/90 border border-slate-200/80">
           <button
             type="button"
             onClick={() => onModeChange("image")}
-            className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold inline-flex items-center justify-center sm:justify-start gap-1.5 transition cursor-pointer ${
               mode === "image"
                 ? "btn-landing-gradient text-white shadow-xs"
                 : "text-slate-600 hover:text-[var(--color-brand-navy)]"
@@ -69,7 +69,7 @@ export default function AcquisitionSourceSelector({
           <button
             type="button"
             onClick={() => onModeChange("device")}
-            className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold inline-flex items-center justify-center sm:justify-start gap-1.5 transition cursor-pointer ${
               mode === "device"
                 ? "btn-landing-gradient text-white shadow-xs"
                 : "text-slate-600 hover:text-[var(--color-brand-navy)]"
@@ -81,7 +81,7 @@ export default function AcquisitionSourceSelector({
           <button
             type="button"
             onClick={() => onModeChange("file")}
-            className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold inline-flex items-center justify-center sm:justify-start gap-1.5 transition cursor-pointer ${
               mode === "file"
                 ? "btn-landing-gradient text-white shadow-xs"
                 : "text-slate-600 hover:text-[var(--color-brand-navy)]"
@@ -98,7 +98,7 @@ export default function AcquisitionSourceSelector({
           <label
             className={`${
               imagePreviewUrl ? "md:col-span-7" : "md:col-span-12"
-            } flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center`}
+            } flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center`}
           >
             <ImageIcon className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
             <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
@@ -158,7 +158,7 @@ export default function AcquisitionSourceSelector({
       )}
 
       {mode === "file" && (
-        <label className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center">
+        <label className="flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-sky-300 bg-[var(--color-surface)] hover:bg-[var(--color-brand-tint)] transition p-6 cursor-pointer text-center">
           <UploadCloud className="w-9 h-9 text-[var(--color-brand-blue)] mb-2" />
           <span className="text-sm font-extrabold text-[var(--color-brand-navy)]">
             {uploadedName || "Select WFDB (.dat/.hea) or Raw CSV Signal File"}

@@ -42,7 +42,7 @@ export default function PatientEcgHistorySection({
   isApprovingDraft,
 }: PatientEcgHistorySectionProps) {
   return (
-      <div className="rounded-[2rem] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+      <div className="rounded-2xl sm:rounded-[2rem] bg-white border border-slate-200/80 p-4 sm:p-8 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold text-[var(--color-brand-navy)]">
@@ -82,7 +82,7 @@ export default function PatientEcgHistorySection({
           examinations.length >= 2 &&
           leftCompareExam &&
           rightCompareExam && (
-            <div className="rounded-3xl bg-[var(--color-surface)] border border-sky-200 p-5 sm:p-6 space-y-5">
+            <div className="rounded-2xl sm:rounded-3xl bg-[var(--color-surface)] border border-sky-200 p-3.5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-200/70">
                 <div>
                   <h3 className="text-sm sm:text-base font-extrabold text-[var(--color-brand-navy)]">
@@ -94,11 +94,11 @@ export default function PatientEcgHistorySection({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 text-xs w-full sm:w-auto">
                   <select
                     value={leftCompareExam.examinationId}
                     onChange={(e) => onChangeCompareLeft(e.target.value)}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-sky-200 font-bold text-[var(--color-brand-navy)]"
+                    className="w-full sm:w-auto max-w-full px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-white border border-sky-200 font-bold text-[var(--color-brand-navy)]"
                   >
                     {examinations.map((ex) => (
                       <option key={ex.examinationId} value={ex.examinationId}>
@@ -111,7 +111,7 @@ export default function PatientEcgHistorySection({
                   <select
                     value={rightCompareExam.examinationId}
                     onChange={(e) => onChangeCompareRight(e.target.value)}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-sky-200 font-bold text-[var(--color-brand-navy)]"
+                    className="w-full sm:w-auto max-w-full px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-white border border-sky-200 font-bold text-[var(--color-brand-navy)]"
                   >
                     {examinations.map((ex) => (
                       <option key={ex.examinationId} value={ex.examinationId}>
@@ -124,7 +124,7 @@ export default function PatientEcgHistorySection({
                   <button
                     type="button"
                     onClick={onPrintComparison}
-                    className="btn-landing-gradient px-4 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                    className="btn-landing-gradient px-4 py-2 sm:py-1.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     Print Comparison PDF
@@ -133,7 +133,7 @@ export default function PatientEcgHistorySection({
               </div>
 
               {leftCompareExam.aiAnalysis && rightCompareExam.aiAnalysis && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
                   {[
                     {
                       label: "Heart Rate (HR)",

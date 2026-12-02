@@ -123,7 +123,7 @@ export default function PatientsPage() {
           variant="primary"
           size="md"
           onClick={handleOpenCreate}
-          className="self-start sm:self-auto"
+          className="w-full sm:w-auto justify-center"
         >
           <UserPlus className="w-4 h-4 text-sky-200" />
           Add New Patient
@@ -131,7 +131,7 @@ export default function PatientsPage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="rounded-3xl bg-white p-4 sm:p-5 border border-slate-200/80 shadow-xs grid sm:grid-cols-12 gap-3 items-center">
+      <div className="rounded-2xl sm:rounded-3xl bg-white p-3.5 sm:p-5 border border-slate-200/80 shadow-xs grid sm:grid-cols-12 gap-3 items-center">
         <div className="sm:col-span-6 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
