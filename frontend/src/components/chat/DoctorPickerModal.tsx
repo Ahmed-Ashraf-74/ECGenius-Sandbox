@@ -111,7 +111,7 @@ export default function DoctorPickerModal({
               return (
                 <div
                   key={doc.doctorId}
-                  className="rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--color-brand-blue)] hover:bg-[#fafcff] transition"
+                  className="rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--color-brand-blue)] hover:bg-[var(--color-surface-chat)] transition"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">

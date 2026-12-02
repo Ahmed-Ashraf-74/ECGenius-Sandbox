@@ -172,7 +172,7 @@ export default function DashboardLayout() {
   
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#dce8f8] via-[#e9f1fc] to-[#dde9f9] p-2 sm:p-4 lg:p-5 text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-[var(--color-bg-frame-from)] via-[var(--color-bg-frame-via)] to-[var(--color-bg-frame-to)] p-2 sm:p-4 lg:p-5 text-slate-900">
       <div className="max-w-[1440px] mx-auto min-h-[calc(100vh-2.5rem)] rounded-2xl sm:rounded-[2.25rem] bg-white shadow-[0_28px_80px_-24px_rgba(5,46,110,0.16)] border border-white flex overflow-hidden">
         {/* Desktop Sidebar */}
         <aside
@@ -227,7 +227,7 @@ export default function DashboardLayout() {
         )}
 
         {/* Clean Spacious Workspace */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#f7faff]">
+        <div className="flex-1 flex flex-col min-w-0 bg-[var(--color-surface-workspace)]">
           <header className="px-3 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 flex-nowrap border-b border-slate-200/60 bg-white/75 backdrop-blur-md sticky top-0 z-30">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 overflow-hidden">
               <button

@@ -35,7 +35,7 @@ export default function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-[#02183b]/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[var(--color-brand-deep)]/50 backdrop-blur-xs transition-opacity"
       />
 
       <div

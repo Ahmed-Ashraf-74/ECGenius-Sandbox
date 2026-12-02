@@ -183,7 +183,7 @@ export default function PatientProfilePage() {
           {/* زر بدء فحص جديد بلون سماوي مميز وواضح */}
           <Link
             to={`/doctor/start-exam?patientId=${patient.patientId}`}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--color-brand-blue)] to-[var(--color-brand-cyan)] hover:from-[#0369a1] hover:to-[var(--color-brand-blue)] text-white text-xs font-extrabold shadow-md hover:shadow-lg transition"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--color-brand-blue)] to-[var(--color-brand-cyan)] hover:from-[var(--color-brand-blue-dark)] hover:to-[var(--color-brand-blue)] text-white text-xs font-extrabold shadow-md hover:shadow-lg transition"
           >
             <HeartPulse className="w-4 h-4 text-white" />
             Start New ECG Exam

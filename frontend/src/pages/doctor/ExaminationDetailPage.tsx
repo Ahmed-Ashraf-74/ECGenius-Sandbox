@@ -205,7 +205,7 @@ export default function ExaminationDetailPage() {
                         <path
                           d={buildEcgLeadPath(lead, false, gainScale)}
                           fill="none"
-                          stroke="#94a3b8"
+                          stroke="var(--color-chart-muted)"
                           strokeWidth="1.4"
                           strokeDasharray="3 3"
                         />
@@ -217,7 +217,7 @@ export default function ExaminationDetailPage() {
                           gainScale,
                         )}
                         fill="none"
-                        stroke={high ? "#e11d48" : "#052e6e"}
+                        stroke={high ? "var(--color-brand-pulse)" : "var(--color-brand-navy)"}
                         strokeWidth="2"
                       />
                     </svg>

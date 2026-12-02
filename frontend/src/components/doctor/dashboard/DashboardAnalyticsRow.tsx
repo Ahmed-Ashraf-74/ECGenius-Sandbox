@@ -167,7 +167,7 @@ export default function DashboardAnalyticsRow({
                 <path
                   d={liveStreamActive ? LIVE_ECG_PATH : IDLE_BASELINE_PATH}
                   fill="none"
-                  stroke={liveStreamActive ? "#0284c7" : "#94a3b8"}
+                  stroke={liveStreamActive ? "var(--color-brand-blue)" : "var(--color-chart-muted)"}
                   strokeWidth={liveStreamActive ? "2.4" : "1.8"}
                   strokeLinecap="round"
                   className="animate-ecg-loop"

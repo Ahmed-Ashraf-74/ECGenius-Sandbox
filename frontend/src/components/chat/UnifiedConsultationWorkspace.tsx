@@ -1,26 +1,16 @@
-import { useState, useReducer, useEffect, useRef, type FormEvent } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getThreadUnreadCount } from "../../hooks/useConsultations";
-import {
-  CheckCircle2,
-  UserCheck,
-  Sparkles,
-} from "lucide-react";
-import ThreadSidebarList, { type ThreadFilterTab } from "./ThreadSidebarList";
+import { useState, type FormEvent } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { CheckCircle2, UserCheck, Sparkles } from "lucide-react";
+import ThreadSidebarList from "./ThreadSidebarList";
 import ChatMessageFeed from "./ChatMessageFeed";
 import ChatComposerBar from "./ChatComposerBar";
 import DoctorPickerModal from "./DoctorPickerModal";
 import ConsultationPaymentModal from "./ConsultationPaymentModal";
-import {
-  classifyFile,
-  formatFileSize,
-  chatFilterReducer,
-} from "./chatFilterReducer";
+import { useConsultationThreads } from "../../hooks/useConsultationThreads";
+import { useConsultationMutations } from "../../hooks/useConsultationMutations";
+import { useChatAttachments } from "../../hooks/useChatAttachments";
 import { clinicalRepository } from "../../services/repositories/clinicalRepository";
-import type {
-  ConsultationThreadDto,
-  ChatAttachmentDto,
-} from "../../types/ecg.types";
+import type { ConsultationThreadDto } from "../../types/ecg.types";
 
 interface UnifiedConsultationWorkspaceProps {
   role: "doctor" | "patient";
@@ -37,238 +27,88 @@ export default function UnifiedConsultationWorkspace({
   currentPatientAge = 58,
   isGuestUser = false,
 }: UnifiedConsultationWorkspaceProps) {
-  const queryClient = useQueryClient();
-  const [filterState, dispatchFilter] = useReducer(chatFilterReducer, {
-    selectedThreadId: null,
-    searchOpen: false,
-    search: "",
-    inChatSearchOpen: false,
-    inChatQuery: "",
-    filterTab: "all",
-    starredIds: ["thr-301"],
-  });
-  const {
-    selectedThreadId,
-    searchOpen,
-    search,
-    inChatSearchOpen,
-    inChatQuery,
-    filterTab,
-    starredIds,
-  } = filterState;
-  const setSelectedThreadId = (threadId: string | null) =>
-    dispatchFilter({ type: "SELECT_THREAD", threadId });
-  const setSearchOpen = (val: boolean | ((prev: boolean) => boolean)) =>
-    dispatchFilter({
-      type: "SET_SEARCH_OPEN",
-      open: typeof val === "function" ? val(filterState.searchOpen) : val,
-    });
-  const setSearch = (value: string) => dispatchFilter({ type: "SET_SEARCH", search: value });
-  const setInChatSearchOpen = (val: boolean | ((prev: boolean) => boolean)) =>
-    dispatchFilter({
-      type: "SET_IN_CHAT_SEARCH_OPEN",
-      open: typeof val === "function" ? val(filterState.inChatSearchOpen) : val,
-    });
-  const setInChatQuery = (query: string) =>
-    dispatchFilter({ type: "SET_IN_CHAT_QUERY", query });
-  const setFilterTab = (tab: ThreadFilterTab) =>
-    dispatchFilter({ type: "SET_FILTER_TAB", tab });
-
   const [messageText, setMessageText] = useState("");
   const [emojiOpen, setEmojiOpen] = useState(false);
-  const [pendingAttachment, setPendingAttachment] =
-    useState<ChatAttachmentDto | null>(null);
-  const [attachedExamId, setAttachedExamId] = useState<string>("");
-
   const [guestSimulation, setGuestSimulation] = useState(isGuestUser);
   const [newConsultOpen, setNewConsultOpen] = useState(false);
   const [paymentModalThread, setPaymentModalThread] =
     useState<ConsultationThreadDto | null>(null);
   const [bannerMsg, setBannerMsg] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const showTimedBanner = (msg: string, ms = 3500) => {
+    setBannerMsg(msg);
+    setTimeout(() => setBannerMsg(null), ms);
+  };
 
-  const { data: threads = [], isLoading } = useQuery({
-    queryKey: ["consultation-threads"],
-    queryFn: () => clinicalRepository.getConsultationThreads(),
-    refetchInterval: 12000,
-  });
+  const {
+    filteredThreads,
+    activeThread,
+    selectedThreadId,
+    setSelectedThreadId,
+    isLoading,
+    searchOpen,
+    search,
+    setSearch,
+    toggleSearch,
+    filterTab,
+    setFilterTab,
+    starredIds,
+    toggleStar,
+  } = useConsultationThreads(role);
+
+  const {
+    pendingAttachment,
+    attachedExamId,
+    setAttachedExamId,
+    fileInputRef,
+    handleFilePicked,
+    clearAttachments,
+  } = useChatAttachments();
 
   const { data: examinations = [] } = useQuery({
     queryKey: ["examinations"],
     queryFn: () => clinicalRepository.getExaminations(),
   });
 
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === "ecgenius_clinical_store_v4") {
-        queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
-        queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, [queryClient]);
-
-  const activeThread =
-    threads.find((t) => t.threadId === selectedThreadId) || null;
-
-  // ØªØµÙÙŠØ± Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø±Ø³Ø§Ø¦Ù„ ØºÙŠØ± Ø§Ù„Ù…Ù‚Ø±ÙˆØ¡Ø© Ù„Ù„Ø·Ø±Ù Ø§Ù„Ù„ÙŠ ÙØªØ­ Ø§Ù„Ø´Ø§Øª
-  useEffect(() => {
-    if (!selectedThreadId || !activeThread) return;
-    const myUnread =
-      role === "doctor"
-        ? (activeThread.doctorUnreadCount ?? activeThread.unreadCount ?? 0)
-        : (activeThread.patientUnreadCount ?? 0);
-
-    if (myUnread > 0) {
-      clinicalRepository
-        .markConsultationThreadRead(selectedThreadId, role)
-        .then(() => {
-          queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
-        });
-    }
-  }, [selectedThreadId, role, activeThread, queryClient]);
-
-  const sendMutation = useMutation({
-    mutationFn: () => {
-      if (!activeThread) throw new Error("No conversation selected");
-      return clinicalRepository.sendConsultationMessage({
-        threadId: activeThread.threadId,
-        senderRole: role,
-        senderName:
-          role === "doctor"
-            ? activeThread.doctorName || "Dr. Ahmed Ashraf"
-            : activeThread.patientName,
-        text: messageText.trim(),
-        attachedExamId: attachedExamId || undefined,
-        attachment: pendingAttachment || undefined,
-      });
-    },
-    onSuccess: () => {
-      setMessageText("");
-      setPendingAttachment(null);
-      setAttachedExamId("");
-      setEmojiOpen(false);
-      queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    },
-  });
-
-  const payMutation = useMutation({
-    mutationFn: (params: {
-      thread: ConsultationThreadDto;
-      paymentMethod: "card" | "wallet";
-      referenceLast4: string;
-    }) =>
-      clinicalRepository.unlockConsultationPayment({
-        threadId: params.thread.threadId,
-        paymentMethod: params.paymentMethod,
-        referenceLast4: params.referenceLast4,
-      }),
-    onSuccess: (unlocked) => {
-      setPaymentModalThread(null);
-      setSelectedThreadId(unlocked.threadId);
-      setBannerMsg(
-        `Payment confirmed (${unlocked.feeEgp} EGP). Consultation session is now unlocked!`,
-      );
-      setTimeout(() => setBannerMsg(null), 4500);
-      queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    },
-  });
-
-  const startNewThreadMutation = useMutation({
-    mutationFn: (doctorId: string) =>
-      clinicalRepository.startOrGetConsultationThread({
-        patientId: guestSimulation ? null : currentPatientId,
-        patientName: guestSimulation
-          ? "Guest Visitor (No Primary Doctor)"
-          : currentPatientName,
-        patientAge: guestSimulation ? 39 : currentPatientAge,
-        doctorId,
-        isGuestUser: guestSimulation,
-      }),
-    onSuccess: (thread) => {
-      setNewConsultOpen(false);
-      setSelectedThreadId(thread.threadId);
-      queryClient.invalidateQueries({ queryKey: ["consultation-threads"] });
-      if (!thread.isPaid && thread.feeEgp > 0) {
-        setPaymentModalThread(thread);
-      }
-    },
-  });
-
-  const toggleStar = (threadId: string) => {
-    dispatchFilter({ type: "TOGGLE_STAR", threadId });
-  };
-
-  const filteredThreads = threads.filter((t) => {
-    const q = search.trim().toLowerCase();
-    const targetName =
-      role === "doctor" ? t.patientName : t.doctorName || "Cardiologist";
-    const myUnread =
-      getThreadUnreadCount(t, role);
-
-    const matchSearch =
-      !q ||
-      targetName.toLowerCase().includes(q) ||
-      t.messages.some((m) => m.text.toLowerCase().includes(q));
-    const matchTab =
-      filterTab === "all"
-        ? true
-        : filterTab === "unread"
-          ? myUnread > 0
-          : filterTab === "starred"
-            ? starredIds.includes(t.threadId)
-            : t.tier !== "PrimaryFree";
-    return matchSearch && matchTab;
-  });
-
-  const visibleMessages = activeThread
-    ? inChatQuery.trim()
-      ? activeThread.messages.filter((m) =>
-          m.text.toLowerCase().includes(inChatQuery.trim().toLowerCase()),
-        )
-      : activeThread.messages
-    : [];
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [activeThread?.messages.length]);
-
-  const handleFilePicked = (file?: File) => {
-    if (!file) return;
-    const category = classifyFile(file);
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPendingAttachment({
-        fileName: file.name,
-        fileSizeLabel: formatFileSize(file.size),
-        fileCategory: category,
-        previewUrl:
-          category === "image" && typeof reader.result === "string"
-            ? reader.result
-            : undefined,
-      });
-    };
-    if (category === "image") {
-      reader.readAsDataURL(file);
-    } else {
-      setPendingAttachment({
-        fileName: file.name,
-        fileSizeLabel: formatFileSize(file.size),
-        fileCategory: category,
-      });
-    }
-  };
+  const { sendMutation, payMutation, startNewThreadMutation } =
+    useConsultationMutations({
+      role,
+      activeThread,
+      currentPatientId,
+      currentPatientName,
+      currentPatientAge,
+      guestSimulation,
+      onMessageSent: () => {
+        setMessageText("");
+        clearAttachments();
+        setEmojiOpen(false);
+      },
+      onPaymentUnlocked: (unlocked) => {
+        setPaymentModalThread(null);
+        setSelectedThreadId(unlocked.threadId);
+        showTimedBanner(
+          `Payment confirmed (${unlocked.feeEgp} EGP). Consultation session is now unlocked!`,
+          4500,
+        );
+      },
+      onThreadStarted: (thread) => {
+        setNewConsultOpen(false);
+        setSelectedThreadId(thread.threadId);
+        if (!thread.isPaid && thread.feeEgp > 0) {
+          setPaymentModalThread(thread);
+        }
+      },
+    });
 
   const handleSend = (e: FormEvent) => {
     e.preventDefault();
     if (!activeThread) return;
     if (!messageText.trim() && !pendingAttachment && !attachedExamId) return;
-    sendMutation.mutate();
+    sendMutation.mutate({
+      text: messageText.trim(),
+      attachedExamId: attachedExamId || undefined,
+      attachment: pendingAttachment || undefined,
+    });
   };
 
   const patientExams = activeThread?.patientId
@@ -321,7 +161,6 @@ export default function UnifiedConsultationWorkspace({
       )}
 
       <div className="rounded-2xl sm:rounded-[2rem] bg-white border border-slate-200/80 shadow-xs overflow-hidden grid lg:grid-cols-12 min-h-[540px] lg:min-h-[660px]">
-        {/* Threads Sidebar */}
         <ThreadSidebarList
           role={role}
           threads={filteredThreads}
@@ -331,10 +170,7 @@ export default function UnifiedConsultationWorkspace({
           search={search}
           filterTab={filterTab}
           starredIds={starredIds}
-          onToggleSearch={() => {
-            setSearchOpen((prev) => !prev);
-            if (searchOpen) setSearch("");
-          }}
+          onToggleSearch={toggleSearch}
           onSearchChange={setSearch}
           onFilterTabChange={setFilterTab}
           onOpenNewConsult={() => setNewConsultOpen(true)}
@@ -342,54 +178,42 @@ export default function UnifiedConsultationWorkspace({
           onToggleStar={toggleStar}
         />
 
-        <div className={`${selectedThreadId ? "flex" : "hidden lg:flex"} lg:col-span-8 flex-col bg-[#fafcff] min-w-0`}>
+        <div
+          className={`${selectedThreadId ? "flex" : "hidden lg:flex"} lg:col-span-8 flex-col bg-[var(--color-surface-chat)] min-w-0`}
+        >
           <ChatMessageFeed
             role={role}
             activeThread={activeThread}
-            visibleMessages={visibleMessages}
-            inChatSearchOpen={inChatSearchOpen}
-            inChatQuery={inChatQuery}
-            messagesEndRef={messagesEndRef}
-            onVideoClick={() => {
-              setBannerMsg("Tele-cardiology video room link ready inside chat.");
-              setTimeout(() => setBannerMsg(null), 3000);
-            }}
-            onVoiceClick={() => {
-              setBannerMsg("Voice consultation line connected.");
-              setTimeout(() => setBannerMsg(null), 3000);
-            }}
-            onToggleInChatSearch={() => {
-              setInChatSearchOpen((v) => !v);
-              if (inChatSearchOpen) setInChatQuery("");
-            }}
-            onInChatQueryChange={setInChatQuery}
-            onCloseInChatSearch={() => {
-              setInChatSearchOpen(false);
-              setInChatQuery("");
-            }}
+            onVideoClick={() =>
+              showTimedBanner(
+                "Tele-cardiology video room link ready inside chat.",
+                3000,
+              )
+            }
+            onVoiceClick={() =>
+              showTimedBanner("Voice consultation line connected.", 3000)
+            }
             onBackToThreads={() => setSelectedThreadId(null)}
             onOpenPaymentModal={setPaymentModalThread}
           />
-          {activeThread && (activeThread.isPaid || activeThread.feeEgp === 0) && (
-            <ChatComposerBar
-              messageText={messageText}
-              emojiOpen={emojiOpen}
-              pendingAttachment={pendingAttachment}
-              attachedExamId={attachedExamId}
-              patientExams={patientExams}
-              isSending={sendMutation.isPending}
-              fileInputRef={fileInputRef}
-              onMessageChange={setMessageText}
-              onToggleEmoji={() => setEmojiOpen((v) => !v)}
-              onFilePicked={handleFilePicked}
-              onClearAttachment={() => {
-                setPendingAttachment(null);
-                setAttachedExamId("");
-              }}
-              onSelectAttachedExam={setAttachedExamId}
-              onSend={handleSend}
-            />
-          )}
+          {activeThread &&
+            (activeThread.isPaid || activeThread.feeEgp === 0) && (
+              <ChatComposerBar
+                messageText={messageText}
+                emojiOpen={emojiOpen}
+                pendingAttachment={pendingAttachment}
+                attachedExamId={attachedExamId}
+                patientExams={patientExams}
+                isSending={sendMutation.isPending}
+                fileInputRef={fileInputRef}
+                onMessageChange={setMessageText}
+                onToggleEmoji={() => setEmojiOpen((v) => !v)}
+                onFilePicked={handleFilePicked}
+                onClearAttachment={clearAttachments}
+                onSelectAttachedExam={setAttachedExamId}
+                onSend={handleSend}
+              />
+            )}
         </div>
       </div>
 

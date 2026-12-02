@@ -80,7 +80,7 @@ export default function PrintableClinicalReport({
   };
 
   const reportCardContent = (
-    <div className="rounded-3xl bg-gradient-to-b from-[#f4f8ff] via-white to-[var(--color-surface)] border border-sky-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="rounded-3xl bg-gradient-to-b from-[var(--color-surface-report)] via-white to-[var(--color-surface)] border border-sky-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       {/* Official Branded Header */}
       <div className="rounded-2xl btn-landing-gradient p-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -179,7 +179,7 @@ export default function PrintableClinicalReport({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {highlightedLeads.map(({ lead, score }) => {
             const isCriticalWave = score >= 0.7;
-            const strokeColor = isCriticalWave ? "#e11d48" : "#0284c7";
+            const strokeColor = isCriticalWave ? "var(--color-brand-pulse)" : "var(--color-brand-blue)";
             const explanation =
               LEAD_ANOMALY_EXPLANATIONS[lead] ||
               "Abnormal morphological contour detected in QRS-ST transition segment.";
@@ -236,7 +236,7 @@ export default function PrintableClinicalReport({
                           : "M0 38 H40 Q47 33 53 38 L60 42 L67 16 L74 48 L81 38 H98 Q105 31 112 38 L119 45 L126 14 L133 50 L140 31 Q147 26 154 38 H180 Q187 33 193 38 L200 42 L207 16 L214 48 L220 38"
                       }
                       fill="none"
-                      stroke="#052e6e"
+                      stroke="var(--color-brand-navy)"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                     />

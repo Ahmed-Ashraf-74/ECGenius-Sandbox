@@ -37,7 +37,7 @@ export default function LandingWorkflowSection() {
                     onClick={() => setActiveStage(idx)}
                     className={`w-full text-left rounded-3xl p-5 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 relative overflow-hidden ${
                       isSelected
-                        ? "bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-lg"
+                        ? "bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-lg"
                         : "bg-[var(--color-brand-tint)]/80 text-[var(--color-brand-navy)] border-slate-200/80 hover:bg-sky-50"
                     }`}
                   >
@@ -74,7 +74,7 @@ export default function LandingWorkflowSection() {
               })}
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-xl">
               <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-sky-300/25 blur-3xl" />
               <div className="pointer-events-none absolute bottom-10 -left-16 w-60 h-60 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
               <div className="pointer-events-none absolute top-1/2 right-8 w-40 h-40 rounded-full bg-rose-500/15 blur-2xl" />

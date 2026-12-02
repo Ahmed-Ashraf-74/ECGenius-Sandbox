@@ -127,7 +127,7 @@ export default function LiveEcgSimulationMonitor({
                 height="56"
                 rx="7"
                 fill="rgba(225, 29, 72, 0.16)"
-                stroke="#e11d48"
+                stroke="var(--color-brand-pulse)"
                 strokeWidth="1.9"
                 strokeDasharray="4 2"
               />
@@ -136,7 +136,7 @@ export default function LiveEcgSimulationMonitor({
                 y="12"
                 fontSize="7.2"
                 fontWeight="bold"
-                fill="#e11d48"
+                fill="var(--color-brand-pulse)"
               >
                 {activeBox.boxLabel}
               </text>
@@ -152,7 +152,7 @@ export default function LiveEcgSimulationMonitor({
                 height="56"
                 rx="6"
                 fill="rgba(225, 29, 72, 0.14)"
-                stroke="#e11d48"
+                stroke="var(--color-brand-pulse)"
                 strokeWidth="1.6"
                 strokeDasharray="3 2"
               />
@@ -161,7 +161,7 @@ export default function LiveEcgSimulationMonitor({
                 y="12"
                 fontSize="6.8"
                 fontWeight="bold"
-                fill="#e11d48"
+                fill="var(--color-brand-pulse)"
               >
                 ST-Elevation
               </text>
@@ -173,7 +173,7 @@ export default function LiveEcgSimulationMonitor({
                 height="56"
                 rx="6"
                 fill="rgba(225, 29, 72, 0.14)"
-                stroke="#e11d48"
+                stroke="var(--color-brand-pulse)"
                 strokeWidth="1.6"
                 strokeDasharray="3 2"
               />
@@ -182,7 +182,7 @@ export default function LiveEcgSimulationMonitor({
                 y="12"
                 fontSize="6.8"
                 fontWeight="bold"
-                fill="#e11d48"
+                fill="var(--color-brand-pulse)"
               >
                 T-Wave Alert
               </text>
@@ -194,12 +194,12 @@ export default function LiveEcgSimulationMonitor({
             fill="none"
             stroke={
               isIdle
-                ? "#94a3b8"
+                ? "var(--color-chart-muted)"
                 : activeBox.active
-                  ? "#e11d48"
+                  ? "var(--color-brand-pulse)"
                   : isCompleted
-                    ? "#052e6e"
-                    : "#0284c7"
+                    ? "var(--color-brand-navy)"
+                    : "var(--color-brand-blue)"
             }
             strokeWidth={isIdle ? "1.8" : "2.2"}
             strokeLinecap="round"

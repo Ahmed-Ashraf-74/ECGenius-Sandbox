@@ -52,15 +52,15 @@ export default function LandingHeroSection() {
                   style={{ transformStyle: "preserve-3d" }}
                   className="pointer-events-none absolute inset-0 rounded-full border-[3px] border-sky-500/65 shadow-[0_0_28px_rgba(14,165,233,0.35)] animate-orbit-cw"
                 >
-                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[var(--color-brand-blue)] ring-4 ring-sky-300/40 shadow-[0_0_16px_#0ea5e9]" />
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--color-brand-pulse)] ring-4 ring-rose-300/40 shadow-[0_0_14px_#e11d48]" />
+                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[var(--color-brand-blue)] ring-4 ring-sky-300/40 shadow-[0_0_16px_var(--color-brand-cyan)]" />
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--color-brand-pulse)] ring-4 ring-rose-300/40 shadow-[0_0_14px_var(--color-brand-pulse)]" />
                 </div>
 
                 <div
                   style={{ transformStyle: "preserve-3d" }}
                   className="pointer-events-none absolute inset-3 rounded-full border-2 border-dashed border-[var(--color-brand-navy)]/45 animate-orbit-ccw"
                 >
-                  <span className="absolute top-1/2 -right-2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-sky-500 shadow-[0_0_14px_#0284c7]" />
+                  <span className="absolute top-1/2 -right-2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-sky-500 shadow-[0_0_14px_var(--color-brand-blue)]" />
                 </div>
 
                 <svg
@@ -77,17 +77,17 @@ export default function LandingHeroSection() {
                     >
                       <stop
                         offset="0%"
-                        stopColor="#0284c7"
+                        stopColor="var(--color-brand-blue)"
                         stopOpacity="0.95"
                       />
                       <stop
                         offset="50%"
-                        stopColor="#e11d48"
+                        stopColor="var(--color-brand-pulse)"
                         stopOpacity="0.95"
                       />
                       <stop
                         offset="100%"
-                        stopColor="#052e6e"
+                        stopColor="var(--color-brand-navy)"
                         stopOpacity="0.45"
                       />
                     </linearGradient>

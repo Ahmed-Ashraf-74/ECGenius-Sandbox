@@ -48,7 +48,7 @@ export default function SidebarBody({
   const mini = !isMobile && collapsed;
 
   return (
-    <div className="flex flex-col h-full justify-between py-6 px-3.5 select-none bg-[#fbfdff]">
+    <div className="flex flex-col h-full justify-between py-6 px-3.5 select-none bg-[var(--color-surface-card-soft)]">
       <div className="space-y-6">
         <div
           className={`flex items-center ${

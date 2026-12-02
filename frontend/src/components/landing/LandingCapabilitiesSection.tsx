@@ -7,7 +7,7 @@ export default function LandingCapabilitiesSection() {
   return (
     <>
       <section className="px-4 sm:px-6 py-6">
-        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-xl">
+        <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-8 sm:p-14 relative overflow-hidden shadow-xl">
           <div className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-sky-300/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
           <div className="pointer-events-none absolute top-1/2 right-12 w-48 h-48 rounded-full bg-rose-500/15 blur-3xl" />
@@ -92,8 +92,8 @@ export default function LandingCapabilitiesSection() {
                   }}
                   className={`group relative rounded-3xl p-7 cursor-pointer overflow-hidden flex flex-col justify-between border select-none ${
                     isExpanded
-                      ? "lg:flex-[2.6] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-[0_22px_48px_-12px_rgba(2,132,199,0.38)] lg:-translate-y-1.5"
-                      : "lg:flex-1 bg-gradient-to-b from-[var(--color-brand-tint)] to-[#e1ecf8] text-[var(--color-brand-navy)] border-slate-200/80 hover:border-sky-300"
+                      ? "lg:flex-[2.6] bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white border-sky-400/50 shadow-[0_22px_48px_-12px_rgba(2,132,199,0.38)] lg:-translate-y-1.5"
+                      : "lg:flex-1 bg-gradient-to-b from-[var(--color-brand-tint)] to-[var(--color-brand-tint-alt)] text-[var(--color-brand-navy)] border-slate-200/80 hover:border-sky-300"
                   }`}
                 >
                   {/* Mesh Light Orbs Inside Active Card */}

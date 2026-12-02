@@ -63,7 +63,7 @@ export default function LandingXaiComparisonSection() {
                             height="96"
                             rx="10"
                             fill="rgba(225, 29, 72, 0.14)"
-                            stroke="#e11d48"
+                            stroke="var(--color-brand-pulse)"
                             strokeWidth="1.5"
                             strokeDasharray="4 3"
                           />
@@ -74,14 +74,14 @@ export default function LandingXaiComparisonSection() {
                             height="100"
                             rx="10"
                             fill="rgba(225, 29, 72, 0.18)"
-                            stroke="#e11d48"
+                            stroke="var(--color-brand-pulse)"
                             strokeWidth="1.5"
                             strokeDasharray="4 3"
                           />
                           <path
                             d="M0 65 H90 L110 48 L125 70 L142 18 L160 104 L178 52 L205 65 H265 L285 42 L302 72 L320 12 L338 108 L356 48 L385 65 H460 L480 48 L495 70 L512 20 L530 100 L548 55 L600 65"
                             fill="none"
-                            stroke="#052e6e"
+                            stroke="var(--color-brand-navy)"
                             strokeWidth="3"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -104,7 +104,7 @@ export default function LandingXaiComparisonSection() {
                 {/* BEFORE LAYER (Mesh Gradient Matching Auth Card) */}
                 <div
                   style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-                  className="absolute inset-0 bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white flex flex-col justify-between p-6 overflow-hidden"
+                  className="absolute inset-0 bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white flex flex-col justify-between p-6 overflow-hidden"
                 >
                   <div className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-sky-300/25 blur-3xl" />
                   <div className="pointer-events-none absolute -bottom-16 -left-12 w-48 h-48 rounded-full bg-[var(--color-brand-blue)]/35 blur-3xl" />
@@ -126,7 +126,7 @@ export default function LandingXaiComparisonSection() {
                           <path
                             d="M0 65 H90 L110 48 L125 70 L142 18 L160 104 L178 52 L205 65 H265 L285 42 L302 72 L320 12 L338 108 L356 48 L385 65 H460 L480 48 L495 70 L512 20 L530 100 L548 55 L600 65"
                             fill="none"
-                            stroke="#7dd3fc"
+                            stroke="var(--color-brand-sky-light)"
                             strokeWidth="2.5"
                             strokeLinecap="round"
                             strokeLinejoin="round"

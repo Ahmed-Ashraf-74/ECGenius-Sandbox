@@ -65,7 +65,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+      <div className="rounded-[2rem] bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
         <div>
           <span className="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-semibold text-sky-100">
             Admin Governance Console • Flow 4 Ready

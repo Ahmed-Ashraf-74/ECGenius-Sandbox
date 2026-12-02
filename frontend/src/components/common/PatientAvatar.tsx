@@ -28,11 +28,11 @@ export default function PatientAvatar({
       className={`${sizeMap[size]} rounded-full bg-gradient-to-br ${
         isFemale
           ? "from-[var(--color-brand-navy)] via-[var(--color-brand-blue)] to-[var(--color-brand-pulse)]"
-          : "from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)]"
+          : "from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)]"
       } p-[2px] shrink-0 shadow-xs relative select-none`}
       title={`${name} (${gender})`}
     >
-      <div className="w-full h-full rounded-full bg-[#f4f8ff] flex items-center justify-center text-[var(--color-brand-navy)]">
+      <div className="w-full h-full rounded-full bg-[var(--color-surface-report)] flex items-center justify-center text-[var(--color-brand-navy)]">
         {isFemale ? (
           <svg
             viewBox="0 0 24 24"

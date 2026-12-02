@@ -1,13 +1,31 @@
 @import "tailwindcss";
 @theme {
-  /* ECGenius Brand Colors */
+  /* ECGenius Brand & Surface Tokens */
+  --color-brand: #052e6e;
+  --color-brand-deep: #02183b;
   --color-brand-navy: #052e6e;
+  --color-brand-accent: #0284c7;
   --color-brand-blue: #0284c7;
+  --color-brand-blue-dark: #0369a1;
   --color-brand-cyan: #0ea5e9;
+  --color-brand-sky-light: #7dd3fc;
   --color-brand-pulse: #e11d48;
+  --color-danger: #e11d48;
   --color-brand-crimson: #f43f5e;
+  --color-brand-tint: #eef4fb;
+  --color-brand-tint-alt: #e1ecf8;
+  --color-brand-tint-active: #f3f8fe;
+  --color-surface: #f8fbff;
   --color-surface-canvas: #f8fafc;
   --color-surface-warm: #f5f5f3;
+  --color-surface-workspace: #f7faff;
+  --color-surface-chat: #fafcff;
+  --color-surface-report: #f4f8ff;
+  --color-surface-card-soft: #fbfdff;
+  --color-bg-frame-from: #dce8f8;
+  --color-bg-frame-via: #e9f1fc;
+  --color-bg-frame-to: #dde9f9;
+  --color-chart-muted: #94a3b8;
   /* Modern Typography */
   --font-sans:
     "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -342,12 +360,4 @@ a.btn-primary-gradient:hover {
   .no-print {
     display: none !important;
   }
-}
-
-@theme {
-  --color-brand: #052e6e;
-  --color-brand-accent: #0284c7;
-  --color-danger: #e11d48;
-  --color-surface: #f8fbff;
-  --color-brand-tint: #eef4fb;
 }

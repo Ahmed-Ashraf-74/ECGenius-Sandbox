@@ -153,7 +153,7 @@ export default function ThreadSidebarList({
                 onClick={() => onSelectThread(t.threadId)}
                 className={`p-3 rounded-2xl transition flex items-center justify-between gap-2.5 cursor-pointer ${
                   isSelected
-                    ? "bg-[#f3f8fe] shadow-2xs ring-1 ring-sky-200/80"
+                    ? "bg-[var(--color-brand-tint-active)] shadow-2xs ring-1 ring-sky-200/80"
                     : "hover:bg-slate-50"
                 }`}
               >

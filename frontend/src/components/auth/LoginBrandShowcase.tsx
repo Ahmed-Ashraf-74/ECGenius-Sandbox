@@ -14,7 +14,7 @@ export default function LoginBrandShowcase({
   setActiveStep,
 }: LoginBrandShowcaseProps) {
   return (
-        <div className="hidden lg:flex lg:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#02183b] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden min-h-[500px]">
+        <div className="hidden lg:flex lg:col-span-6 rounded-[2rem] bg-gradient-to-br from-[var(--color-brand-deep)] via-[var(--color-brand-navy)] to-[var(--color-brand-blue)] animate-gradient-shift text-white p-7 sm:p-9 flex-col justify-between relative overflow-hidden min-h-[500px]">
           <div className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-sky-300/30 blur-3xl" />
           <div className="pointer-events-none absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-[var(--color-brand-blue)]/40 blur-3xl" />
           <div className="pointer-events-none absolute top-1/2 right-6 w-40 h-40 rounded-full bg-rose-500/20 blur-2xl" />

@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -17,20 +17,11 @@ import Button from "../common/Button";
 import PatientAvatar from "../common/PatientAvatar";
 import type { ConsultationThreadDto } from "../../types/ecg.types";
 
-type ThreadMessage = ConsultationThreadDto["messages"][number];
-
 interface ChatMessageFeedProps {
   role: "doctor" | "patient";
   activeThread: ConsultationThreadDto | null;
-  visibleMessages: ThreadMessage[];
-  inChatSearchOpen: boolean;
-  inChatQuery: string;
-  messagesEndRef: RefObject<HTMLDivElement | null>;
   onVideoClick: () => void;
   onVoiceClick: () => void;
-  onToggleInChatSearch: () => void;
-  onInChatQueryChange: (q: string) => void;
-  onCloseInChatSearch: () => void;
   onBackToThreads?: () => void;
   onOpenPaymentModal: (thread: ConsultationThreadDto) => void;
 }
@@ -38,18 +29,27 @@ interface ChatMessageFeedProps {
 export default function ChatMessageFeed({
   role,
   activeThread,
-  visibleMessages,
-  inChatSearchOpen,
-  inChatQuery,
-  messagesEndRef,
   onVideoClick,
   onVoiceClick,
-  onToggleInChatSearch,
-  onInChatQueryChange,
-  onCloseInChatSearch,
   onBackToThreads,
   onOpenPaymentModal,
 }: ChatMessageFeedProps) {
+  const [inChatSearchOpen, setInChatSearchOpen] = useState(false);
+  const [inChatQuery, setInChatQuery] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  const visibleMessages = activeThread
+    ? inChatQuery.trim()
+      ? activeThread.messages.filter((m) =>
+          m.text.toLowerCase().includes(inChatQuery.trim().toLowerCase()),
+        )
+      : activeThread.messages
+    : [];
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [activeThread?.messages.length]);
+
   if (!activeThread) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-10 text-center space-y-3 bg-white">
@@ -126,51 +126,54 @@ export default function ChatMessageFeed({
           </div>
         </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 text-slate-400 shrink-0">
+        <div className="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 text-slate-400 shrink-0">
           <span className="sm:hidden text-[11px] text-slate-400 truncate">
             {role === "doctor"
-              ? ` yrs • `
+              ? `${activeThread.patientAge} yrs • ${activeThread.patientId || "Guest"}`
               : activeThread.doctorSpecialty || "Cardiologist"}
           </span>
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={onVideoClick}
-            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
-            title="Video Consultation"
-          >
-            <Video className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onVoiceClick}
-            className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
-            title="Voice Call"
-          >
-            <Phone className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onToggleInChatSearch}
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
-              inChatSearchOpen
-                ? "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
-                : "hover:bg-slate-100 hover:text-[var(--color-brand-blue)]"
-            }`}
-            title="Search inside messages"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-          {role === "doctor" && activeThread.patientId && (
-            <Link
-              to={`/doctor/patients/${activeThread.patientId}`}
-              className="ml-1 px-3 py-1.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
-              title="Open Patient Medical Record"
+            <button
+              type="button"
+              onClick={onVideoClick}
+              className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
+              title="Video Consultation"
             >
-              <FileHeart className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
-              Record
-            </Link>
-          )}
+              <Video className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onVoiceClick}
+              className="w-9 h-9 rounded-full hover:bg-slate-100 hover:text-[var(--color-brand-blue)] flex items-center justify-center transition cursor-pointer"
+              title="Voice Call"
+            >
+              <Phone className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInChatSearchOpen((v) => !v);
+                if (inChatSearchOpen) setInChatQuery("");
+              }}
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
+                inChatSearchOpen
+                  ? "bg-[var(--color-brand-tint)] text-[var(--color-brand-blue)]"
+                  : "hover:bg-slate-100 hover:text-[var(--color-brand-blue)]"
+              }`}
+              title="Search inside messages"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            {role === "doctor" && activeThread.patientId && (
+              <Link
+                to={`/doctor/patients/${activeThread.patientId}`}
+                className="ml-1 px-3 py-1.5 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand-navy)] hover:bg-sky-100 text-xs font-bold inline-flex items-center gap-1 transition"
+                title="Open Patient Medical Record"
+              >
+                <FileHeart className="w-3.5 h-3.5 text-[var(--color-brand-blue)]" />
+                Record
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -181,14 +184,17 @@ export default function ChatMessageFeed({
           <input
             type="text"
             value={inChatQuery}
-            onChange={(e) => onInChatQueryChange(e.target.value)}
+            onChange={(e) => setInChatQuery(e.target.value)}
             placeholder="Find text in this conversation..."
             autoFocus
             className="flex-1 text-xs text-[var(--color-brand-navy)] focus:outline-none"
           />
           <button
             type="button"
-            onClick={onCloseInChatSearch}
+            onClick={() => {
+              setInChatSearchOpen(false);
+              setInChatQuery("");
+            }}
             className="text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
           >
             Close
@@ -253,7 +259,7 @@ export default function ChatMessageFeed({
               <p className="text-xs font-extrabold text-[var(--color-brand-navy)]">
                 Consultation Channel Active
               </p>
-              <p className="hidden sm:block text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-400">
                 Send a message, emoji, or upload Images, PDFs, or WFDB/CSV ECG
                 files below.
               </p>
